@@ -54,6 +54,7 @@ exclude:
   - ANLEITUNG.md
   - DESIGN.md
   - SOCIAL-MEDIA.md
+  - UMBAU-PLAN.md
   - Gemfile
   - Gemfile.lock
   - netlify.toml

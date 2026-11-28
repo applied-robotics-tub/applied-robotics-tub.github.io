@@ -128,25 +128,21 @@ a:hover { text-decoration-thickness: 4px; }
 }
 
 /* ---------- Bühne (Startseite oben) ---------- */
-.buehne { padding-block: clamp(3rem, 10vw, 7rem) 0; }
+.buehne { padding-block: clamp(2.5rem, 7vw, 5rem) 0; }
 .anzeige {
-  font-size: clamp(2.75rem, 8.5vw, 5.5rem);
+  font-size: clamp(2.75rem, 7.5vw, 5.25rem);
   line-height: .95;
-  max-width: 14ch;
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  max-width: 12ch;
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
 }
 .anzeige--mittel { font-size: clamp(2.5rem, 6vw, 4rem); max-width: none; margin-bottom: 1rem; }
-.buehne__kopf { display: grid; gap: 1.75rem; justify-items: start; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-.buehne__kopf .anzeige { margin-bottom: 0; }
-.buehne__zeichen { order: -1; height: 4.5rem; width: auto; }
-
-.buehne__unten { display: grid; gap: 2.5rem; }
-@media (min-width: 56rem) {
-  .buehne__zeichen { height: 5.5rem; }
-
-  .buehne__unten { grid-template-columns: repeat(12, 1fr); gap: 2rem; }
-  .buehne__text { grid-column: 1 / 8; }
-  .steckbrief { grid-column: 9 / 13; }
+.buehne__raster { display: grid; gap: 2.5rem; align-items: start; }
+.buehne__zeichen { height: 4rem; width: auto; margin-bottom: 1.75rem; }
+@media (min-width: 64rem) {
+  .buehne__raster { grid-template-columns: repeat(12, 1fr); gap: 0 2rem; }
+  .buehne__text { grid-column: 1 / 6; padding-top: 1rem; }
+  .zeichnung--buehne { grid-column: 6 / 13; }
+  .buehne__zeichen { height: 4.75rem; }
 }
 .einleitung { font-size: clamp(1.125rem, 2vw, 1.3125rem); line-height: 1.5; max-width: 36em; }
 
@@ -157,6 +153,90 @@ a:hover { text-decoration-thickness: 4px; }
 .steckbrief div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--linie); }
 .steckbrief dt { color: var(--text-leise); }
 .steckbrief dd { margin: 0; }
+.steckbrief--leiste { margin-top: clamp(2.5rem, 6vw, 4rem); }
+@media (min-width: 48rem) {
+  .steckbrief--leiste { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--linie); }
+  .steckbrief--leiste div { display: block; border-bottom: 0; padding: .75rem 1rem .875rem 0; }
+  .steckbrief--leiste div + div { border-left: 1px solid var(--linie); padding-left: 1rem; }
+  .steckbrief--leiste dt { font-size: .8125rem; margin-bottom: .125rem; }
+}
+
+/* ---------- Technische Zeichnungen (Arm, Simulation) ---------- */
+.zeichnung { margin: 0; }
+.zeichnung__rahmen { position: relative; border: 1px solid var(--linie); background: var(--hintergrund); }
+.zeichnung__rahmen::before, .zeichnung__rahmen::after {
+  content: ""; position: absolute; width: 10px; height: 10px; pointer-events: none;
+  border-color: var(--text-leise); border-style: solid;
+}
+.zeichnung__rahmen::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.zeichnung__rahmen::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+.zeichnung__kopf {
+  position: absolute; top: .625rem; left: .875rem; right: .875rem; margin: 0;
+  display: flex; gap: 1.25rem; font-size: .75rem; color: var(--text-leise);
+  font-variant-numeric: tabular-nums; letter-spacing: .02em; pointer-events: none;
+}
+.zeichnung__kopf span:last-child { margin-left: auto; }
+.zeichnung__unterschrift { margin-top: .875rem; font-size: .875rem; color: var(--text-leise); }
+.zeichnung__text { margin: .625rem 0 0; max-width: 46rem; font-size: .875rem; color: var(--text-leise); }
+.zeichnung__hinweis { color: var(--text); }
+.zeichnung--arm { margin-bottom: var(--abstand-abschnitt); }
+figure.zeichnung > .sim + .zeichnung__text { margin-top: 1rem; }
+
+.messwerte {
+  display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 0;
+  font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--linie); padding-bottom: .625rem;
+}
+.messwerte div { display: flex; gap: .4rem; align-items: baseline; }
+.messwerte dt { font-size: .8125rem; }
+.messwerte dd { margin: 0; color: var(--text); min-width: 3.2ch; text-align: right; }
+
+.arm { display: block; width: 100%; height: auto; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.arm--aktiv { cursor: none; }
+.arm * { vector-effect: non-scaling-stroke; }
+.arm__raster path { stroke: var(--linie); stroke-width: 1; stroke-dasharray: 1 4; fill: none; opacity: .8; }
+.arm__tischkante { stroke: var(--text-leise); stroke-width: 1.5; fill: none; }
+.arm__schraffur { stroke: var(--linie); stroke-width: 1; fill: none; }
+.arm__brettkoerper { fill: var(--flaeche); stroke: var(--text-leise); stroke-width: 1; }
+.arm__feld { fill: var(--text-leise); opacity: .55; }
+.arm__figur { fill: var(--hintergrund); stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
+.arm__teil, .arm__teil > * { fill: var(--hintergrund); stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
+.arm__detail { fill: none; stroke: var(--text-leise); stroke-width: 1; }
+.arm__detail-flaeche { fill: none; stroke: var(--text-leise); stroke-width: 1; }
+.arm__backe { fill: var(--hintergrund); stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
+.arm__gelenk { fill: var(--hintergrund); stroke: var(--signal); stroke-width: 1.75; }
+.arm__kreuz { stroke: var(--text-leise); stroke-width: 1; }
+.arm__achse { stroke: var(--text-leise); stroke-width: 1; stroke-dasharray: 10 3 2 3; fill: none; }
+.arm__mass path { stroke: var(--text-leise); stroke-width: 1; fill: none; }
+.arm__mass path[data-mass-z] { stroke-dasharray: 3 3; }
+.arm__mass text { fill: var(--text-leise); font: 500 12px var(--schrift); font-variant-numeric: tabular-nums; text-anchor: middle; }
+.arm__mass text[data-mass-z-text] { text-anchor: start; }
+.arm__ziel { opacity: 0; pointer-events: none; }
+.arm__ziel.ist-aktiv { opacity: 1; }
+.arm__ziel circle, .arm__ziel path { fill: none; stroke: var(--signal); stroke-width: 1.5; }
+
+/* ---------- Simulation Linienfolger ---------- */
+.sim__flaeche { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 930; border: 1px solid var(--linie); background: var(--flaeche); }
+.sim__regler {
+  display: grid; gap: 1rem 2rem; align-items: end; margin-top: 1rem;
+  padding-bottom: 1rem; border-bottom: 1px solid var(--linie);
+}
+@media (min-width: 48rem) { .sim__regler { grid-template-columns: 1fr 1fr auto auto; } }
+.sim__regler[hidden] { display: none; }
+.regler { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; font-size: .875rem; }
+.regler__name { color: var(--text-leise); }
+.regler__wert { font-variant-numeric: tabular-nums; }
+.regler input { grid-column: 1 / -1; width: 100%; accent-color: var(--signal); margin: .25rem 0 0; }
+.sim__werte { display: flex; gap: 1.5rem; margin: 0; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.sim__werte dt { color: var(--text-leise); }
+.sim__werte dd { margin: 0; font-size: 1.25rem; font-weight: 600; min-width: 4.5ch; }
+.sim__status { min-height: 1.5em; margin: .5rem 0 0; color: var(--text); font-size: .875rem; }
+.knopf-rahmen {
+  font: inherit; font-size: .875rem; font-weight: 600; color: var(--text); cursor: pointer;
+  background: none; border: 1px solid var(--text-leise); border-radius: 2px; padding: .55rem .9rem;
+  transition: transform 120ms ease-out;
+}
+.knopf-rahmen:hover { border-color: var(--text); }
+.knopf-rahmen:active { transform: translateY(1px); }
 
 /* ---------- Knopf und Mail ---------- */
 .knopf {
@@ -338,3 +418,127 @@ mark.ph { padding: 0 .2em; }
 .sprachen [aria-current] { color: var(--text); font-weight: 600; }
 .sprachen a { color: var(--text-leise); text-decoration: none; }
 .sprachen a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--signal); }
+
+/* ---------- Projektkarten: verlinkt, Zeichnung statt Foto ---------- */
+.projekt__titel a { text-decoration: none; }
+.projekt__titel a::after { content: "\2192"; margin-left: .3em; color: var(--text-leise); transition: transform 140ms ease-out; display: inline-block; }
+.projekt--verlinkt { position: relative; }
+.projekt--verlinkt .projekt__titel a::before { content: ""; position: absolute; inset: 0; }
+.projekt--verlinkt:hover .projekt__titel a { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; }
+.projekt--verlinkt:hover .projekt__titel a::after { transform: translateX(3px); color: var(--text); }
+.projekt--verlinkt:hover .projekt__bild img { opacity: .9; }
+.projekt__zeichnung { height: 100%; border: 1px solid var(--linie); background: var(--hintergrund); display: grid; place-items: end center; overflow: hidden; }
+.projekt__zeichnung .arm { width: 112%; max-width: none; margin-bottom: -6%; }
+.projekt__bild img { transition: opacity 140ms ease-out; }
+
+/* ---------- Projektseite ---------- */
+.kopfzeile--projekt { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.zurueck { font-size: .875rem; margin-bottom: 1.5rem; }
+.zurueck a { color: var(--text-leise); }
+.zurueck a::before { content: "\2190\00a0"; }
+.projekt__status--gross { font-size: 1rem; margin: -.75rem 0 1.25rem; }
+.projektseite > .zeichnung { margin-bottom: var(--abstand-abschnitt); }
+.projektseite .abschnitt:first-of-type { padding-top: 0; }
+.projektfoto img { width: 100%; }
+.projekt__mitmachen { padding-top: var(--abstand-abschnitt); }
+.projekt__mitmachen .einleitung { margin-bottom: 1.25rem; }
+.projektfoto { margin: 0; padding-top: 2.5rem; }
+.zeichnung--arm .zeichnung__rahmen, .zeichnung--arm .zeichnung__unterschrift { max-width: 60rem; }
+
+/* Systemkette: Teile von links nach rechts, mobil untereinander */
+.kette { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; counter-reset: k; }
+.kette__glied { position: relative; padding: 0 0 1.5rem 2.75rem; }
+.kette__glied::before {
+  content: ""; position: absolute; left: .9rem; top: 2rem; bottom: .25rem; width: 1px; background: var(--text-leise);
+  transform-origin: top; transition: transform 500ms ease-out;
+}
+.kette__glied:last-child::before { display: none; }
+.kette__nr {
+  position: absolute; left: 0; top: 0; width: 1.875rem; height: 1.875rem; display: grid; place-items: center;
+  border: 1.5px solid var(--signal); border-radius: 50%; font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: var(--hintergrund);
+}
+.kette__titel { display: block; font-weight: 600; line-height: 1.875rem; }
+.kette__text { display: block; color: var(--text-leise); font-size: .9375rem; line-height: 1.45; }
+@media (min-width: 56rem) {
+  .kette { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.25rem; }
+  .kette__glied { padding: 2.75rem 0 0; }
+  .kette__glied::before { left: 2.4rem; right: -1.25rem; top: .9rem; bottom: auto; width: auto; height: 1px; transform-origin: left; }
+  .kette__glied::after {
+    content: ""; position: absolute; top: calc(.9rem - 4px); right: -1.25rem; width: 0; height: 0;
+    border: 4px solid transparent; border-left: 7px solid var(--text-leise); border-right: 0;
+  }
+  .kette__glied:last-child::after { display: none; }
+}
+/* Zeichnen beim ersten Erscheinen */
+.wird-gezeichnet .kette__glied::before { transform: scale(0); }
+.wird-gezeichnet .kette__glied, .wird-gezeichnet .stand__schritt { opacity: 0; transition: opacity 300ms ease-out; }
+.wird-gezeichnet.ist-sichtbar .kette__glied::before { transform: none; }
+.wird-gezeichnet.ist-sichtbar .kette__glied, .wird-gezeichnet.ist-sichtbar .stand__schritt { opacity: 1; }
+.wird-gezeichnet.ist-sichtbar > :nth-child(2), .wird-gezeichnet.ist-sichtbar > :nth-child(2)::before { transition-delay: 120ms; }
+.wird-gezeichnet.ist-sichtbar > :nth-child(3), .wird-gezeichnet.ist-sichtbar > :nth-child(3)::before { transition-delay: 240ms; }
+.wird-gezeichnet.ist-sichtbar > :nth-child(4), .wird-gezeichnet.ist-sichtbar > :nth-child(4)::before { transition-delay: 360ms; }
+.wird-gezeichnet.ist-sichtbar > :nth-child(5), .wird-gezeichnet.ist-sichtbar > :nth-child(5)::before { transition-delay: 480ms; }
+.wird-gezeichnet.ist-sichtbar > :nth-child(6), .wird-gezeichnet.ist-sichtbar > :nth-child(6)::before { transition-delay: 600ms; }
+
+/* Datenblatt */
+.zeilen--daten dd { color: var(--text); }
+.zeilen--daten dt { font-weight: 400; color: var(--text-leise); }
+
+/* Fortschritt */
+.fortschritt__zahl { margin-bottom: .625rem; color: var(--text-leise); }
+.fortschritt__zahl strong { color: var(--text); font-size: 1.5rem; font-stretch: 72%; }
+.balken { display: flex; gap: 3px; height: 8px; margin-bottom: 1.5rem; }
+.balken__teil { flex: 1; background: var(--linie); }
+.balken__teil--erledigt { background: var(--text); }
+.balken__teil--laeuft { background: repeating-linear-gradient(-45deg, var(--signal) 0 3px, transparent 3px 6px); outline: 1px solid var(--signal); outline-offset: -1px; }
+.meilensteine { list-style: none; padding: 0; margin: 0; counter-reset: m; }
+.meilenstein {
+  counter-increment: m; display: grid; grid-template-columns: 2rem 1fr auto; gap: 1rem; align-items: baseline;
+  padding: .7rem 0; border-top: 1px solid var(--linie);
+}
+.meilenstein::before { content: counter(m); color: var(--text-leise); font-variant-numeric: tabular-nums; font-size: .875rem; }
+.meilenstein__status { font-size: .8125rem; color: var(--text-leise); white-space: nowrap; }
+.meilenstein--erledigt .meilenstein__titel { color: var(--text-leise); }
+.meilenstein--erledigt .meilenstein__status::before { content: "\2713\00a0"; color: var(--text); }
+.meilenstein--laeuft .meilenstein__titel { font-weight: 600; }
+.meilenstein--laeuft .meilenstein__status { color: var(--text); }
+.meilenstein--laeuft .meilenstein__status::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; background: var(--signal); border-radius: 50%; animation: puls 1.6s ease-in-out infinite; }
+@keyframes puls { 50% { opacity: .25; } }
+
+/* Baujournal */
+.journal { list-style: none; padding: 0; margin: 0; }
+.eintrag { display: grid; gap: .125rem 2rem; padding: .875rem 0; border-top: 1px solid var(--linie); }
+.eintrag:first-child { border-top: 0; padding-top: 0; }
+.eintrag__datum { color: var(--text-leise); font-variant-numeric: tabular-nums; font-size: .9375rem; }
+.eintrag__text p { margin: 0; }
+.eintrag__projekt { font-size: .875rem; margin-bottom: .125rem !important; }
+.eintrag__projekt a { color: var(--text-leise); }
+@media (min-width: 40rem) { .eintrag { grid-template-columns: 11rem 1fr; } }
+
+/* Gründungsstand */
+.stand { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; }
+.stand__schritt { position: relative; display: grid; align-content: start; gap: .125rem; padding: 0 0 1.25rem 2rem; }
+.stand__schritt::before { content: ""; position: absolute; left: .4rem; top: 1rem; bottom: -.1rem; width: 1px; background: var(--linie); }
+.stand__schritt--erledigt::before { background: var(--text); }
+.stand__schritt:last-child::before { display: none; }
+.stand__punkt { position: absolute; left: 0; top: .3rem; width: .875rem; height: .875rem; border: 1.5px solid var(--text-leise); background: var(--hintergrund); }
+.stand__schritt--erledigt .stand__punkt { background: var(--text); border-color: var(--text); }
+.stand__schritt--erledigt + .stand__schritt:not(.stand__schritt--erledigt) .stand__punkt { border-color: var(--signal); }
+.stand__datum { font-size: .875rem; color: var(--text-leise); font-variant-numeric: tabular-nums; }
+.stand__titel { line-height: 1.4; }
+.stand__schritt:not(.stand__schritt--erledigt) .stand__titel { color: var(--text-leise); }
+@media (min-width: 56rem) {
+  .stand { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.25rem; }
+  .stand__schritt { padding: 1.75rem 0 0; }
+  .stand__schritt::before { left: 1.25rem; right: -1.25rem; top: .4rem; bottom: auto; width: auto; height: 1px; }
+  .stand__punkt { top: 0; }
+}
+
+/* Countdown beim Termin */
+.termin__countdown { font-size: .8125rem; color: var(--text); }
+.termin__countdown::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .4rem; background: var(--signal); border-radius: 50%; vertical-align: .1em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .meilenstein--laeuft .meilenstein__status::before { animation: none; }
+}

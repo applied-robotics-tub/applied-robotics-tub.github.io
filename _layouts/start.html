@@ -6,42 +6,60 @@ layout: default
 {%- assign termine = site.data.termine.liste | sort: "datum" -%}
 {%- assign r = site.data.termine.regelmaessig -%}
 {%- assign projekte = site.projekte | sort: "reihenfolge" -%}
+{%- assign journal = site.data.journal | sort: "datum" | reverse -%}
+{%- assign schritte = site.data.gruendung.schritte -%}
 
 <section class="rahmen buehne" aria-labelledby="buehne-titel">
-  <div class="buehne__kopf">
-    <h1 id="buehne-titel" class="anzeige">{{ page.titel_gross }}</h1>
-    <img class="buehne__zeichen" src="{{ '/assets/logo/logo.png' | relative_url }}" alt="" width="824" height="764">
-  </div>
-  <div class="buehne__unten">
+  <div class="buehne__raster">
     <div class="buehne__text">
+      <img class="buehne__zeichen" src="{{ '/assets/logo/logo.png' | relative_url }}" alt="" width="824" height="764">
+      <h1 id="buehne-titel" class="anzeige">{{ page.titel_gross }}</h1>
       <p class="einleitung">{{ page.einleitung }}</p>
       <div class="aktion">
         {% include mailbox.html label=page.knopf_mail %}
       </div>
     </div>
-    <dl class="steckbrief">
-      {%- for zeile in page.steckbrief %}
-      <div><dt>{{ zeile.bezeichnung }}</dt><dd>{% include text.html t=zeile.wert %}</dd></div>
-      {%- endfor %}
-    </dl>
+    <figure class="zeichnung zeichnung--buehne">
+      <div class="zeichnung__rahmen">
+        {% include arm.html %}
+        <p class="zeichnung__kopf" aria-hidden="true"><span>AR-01</span><span>SO-101</span><span>{{ t.arm_masse }}</span></p>
+      </div>
+      {% include arm-anzeige.html %}
+    </figure>
   </div>
+  <dl class="steckbrief steckbrief--leiste">
+    {%- for zeile in page.steckbrief %}
+    <div><dt>{{ zeile.bezeichnung }}</dt><dd>{% include text.html t=zeile.wert %}</dd></div>
+    {%- endfor %}
+  </dl>
 </section>
 
-<section class="rahmen abschnitt" aria-labelledby="treffen-titel">
-  <h2 id="treffen-titel" class="abschnitt__titel">{{ t.naechstes_treffen }}</h2>
+{%- if projekte.size > 0 %}
+<section class="rahmen abschnitt abschnitt--breit" aria-labelledby="projekte-titel">
+  <h2 id="projekte-titel" class="abschnitt__titel">{{ page.projekte.titel }}</h2>
   <div class="abschnitt__inhalt">
-    <ul class="termine" data-termine data-nur-naechster>
-      {%- for termin in termine %}
-      {% include termin.html termin=termin %}
+    <ul class="projekte projekte--start">
+      {%- for projekt in projekte limit: 3 %}
+      {% include projektkarte.html projekt=projekt %}
       {%- endfor %}
     </ul>
-    <p class="termine__leer" data-termine-leer hidden>{{ t.kein_termin }}</p>
-    {%- if r.rhythmus %}
-    <p class="leise">{{ t.regelmaessig }}: {% include feld.html obj=r f="rhythmus" %}, {% include feld.html obj=r f="uhrzeit" %}, {% include feld.html obj=r f="ort" %}. <a href="{{ t.pfad_mitmachen | relative_url }}#termine">{{ t.alle_termine }}</a></p>
-    {%- endif %}
-    <p>{{ page.treffen_hinweis }} {%- capture mailto -%}{% include mailto.html %}{%- endcapture %} <a href="{{ mailto | strip }}">{{ page.treffen_link }}</a></p>
+    <p><a href="{{ t.pfad_projekte | relative_url }}">{{ page.projekte.link }}</a></p>
   </div>
 </section>
+{%- endif %}
+
+{%- if journal.size > 0 %}
+<section class="rahmen abschnitt" aria-labelledby="werkstatt-titel">
+  <h2 id="werkstatt-titel" class="abschnitt__titel">{{ t.aus_der_werkstatt }}</h2>
+  <div class="abschnitt__inhalt">
+    <ol class="journal">
+      {%- for e in journal limit: 3 %}
+      {% include journaleintrag.html e=e mit_projekt=true %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- endif %}
 
 <section class="rahmen abschnitt" aria-labelledby="fuerwen-titel">
   <h2 id="fuerwen-titel" class="abschnitt__titel">{{ page.fuer_wen.titel }}</h2>
@@ -71,16 +89,48 @@ layout: default
   </div>
 </section>
 
-{%- if projekte.size > 0 %}
-<section class="rahmen abschnitt abschnitt--breit" aria-labelledby="projekte-titel">
-  <h2 id="projekte-titel" class="abschnitt__titel">{{ page.projekte.titel }}</h2>
+<section class="rahmen abschnitt" aria-labelledby="treffen-titel">
+  <h2 id="treffen-titel" class="abschnitt__titel">{{ t.naechstes_treffen }}</h2>
   <div class="abschnitt__inhalt">
-    <ul class="projekte">
-      {%- for projekt in projekte limit: 3 %}
-      {% include projektkarte.html projekt=projekt %}
+    <ul class="termine" data-termine data-nur-naechster>
+      {%- for termin in termine %}
+      {% include termin.html termin=termin %}
       {%- endfor %}
     </ul>
-    <p><a href="{{ t.pfad_projekte | relative_url }}">{{ page.projekte.link }}</a></p>
+    <p class="termine__leer" data-termine-leer hidden>{{ t.kein_termin }}</p>
+    {%- if r.rhythmus %}
+    <p class="leise">{{ t.regelmaessig }}: {% include feld.html obj=r f="rhythmus" %}, {% include feld.html obj=r f="uhrzeit" %}, {% include feld.html obj=r f="ort" %}. <a href="{{ t.pfad_mitmachen | relative_url }}#termine">{{ t.alle_termine }}</a></p>
+    {%- endif %}
+    <p>{{ page.treffen_hinweis }} {%- capture mailto -%}{% include mailto.html %}{%- endcapture %} <a href="{{ mailto | strip }}">{{ page.treffen_link }}</a></p>
+    {%- if termine.size > 0 %}
+    <p class="leise"><a href="{{ '/termine.ics' | relative_url }}">{{ t.kalender }}</a></p>
+    {%- endif %}
+  </div>
+</section>
+
+{%- if schritte and schritte.size > 0 %}
+<section class="rahmen abschnitt" aria-labelledby="stand-titel">
+  <h2 id="stand-titel" class="abschnitt__titel">{{ t.stand }}</h2>
+  <div class="abschnitt__inhalt">
+    <p class="leise">{{ t.stand_einleitung }}</p>
+    <ol class="stand">
+      {%- assign monate = t.monate | split: "," -%}
+      {%- for s in schritte %}
+      <li class="stand__schritt{% if s.erledigt %} stand__schritt--erledigt{% endif %}">
+        <span class="stand__punkt" aria-hidden="true"></span>
+        <span class="stand__datum">
+          {%- if s.datum and s.datum != "" -%}
+            {%- assign mn = s.datum | date: "%-m" | minus: 1 -%}
+            <time datetime="{{ s.datum | date: '%Y-%m-%d' }}">{% if lang == "de" %}{{ s.datum | date: "%-d" }}. {{ monate[mn] }} {{ s.datum | date: "%Y" }}{% else %}{{ s.datum | date: "%-d" }} {{ monate[mn] }} {{ s.datum | date: "%Y" }}{% endif %}</time>
+          {%- else -%}
+            {% include feld.html obj=s f="datum_text" %}
+          {%- endif -%}
+        </span>
+        <span class="stand__titel">{% include feld.html obj=s f="titel" %}</span>
+        <span class="sr-only">({% if s.erledigt %}{{ t.erledigt }}{% else %}{{ t.offen }}{% endif %})</span>
+      </li>
+      {%- endfor %}
+    </ol>
   </div>
 </section>
 {%- endif %}

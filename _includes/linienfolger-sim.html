@@ -1,0 +1,29 @@
+{%- comment -%}
+  Linienfolger-Simulation (Projektseite Linienfolger).
+  assets/js/linienfolger.js zeichnet und rechnet. Ohne JavaScript
+  erscheint der Hinweistext allein.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.texte[lang] -%}
+<div class="sim" data-sim data-lang="{{ lang }}" data-text-raus="{{ t.sim_raus }}">
+  <canvas class="sim__flaeche" width="960" height="560" role="img" aria-label="{{ t.sim_beschreibung }}"></canvas>
+  <div class="sim__regler" data-sim-regler hidden>
+    <label class="regler">
+      <span class="regler__name">{{ t.sim_tempo }}</span>
+      <input type="range" min="0.15" max="1.6" step="0.01" value="0.45" data-sim-tempo>
+      <output class="regler__wert" data-sim-tempo-wert>0,45 m/s</output>
+    </label>
+    <label class="regler">
+      <span class="regler__name">{{ t.sim_lenkung }}</span>
+      <input type="range" min="1" max="14" step="0.1" value="5" data-sim-lenkung>
+      <output class="regler__wert" data-sim-lenkung-wert>5,0 rad/s</output>
+    </label>
+    <dl class="sim__werte">
+      <div><dt>{{ t.sim_runde }}</dt><dd data-sim-runde>–</dd></div>
+      <div><dt>{{ t.sim_bestzeit }}</dt><dd data-sim-best>–</dd></div>
+    </dl>
+    <button class="knopf-rahmen" type="button" data-sim-neustart>{{ t.sim_neustart }}</button>
+  </div>
+  <p class="sim__status" role="status" data-sim-status></p>
+</div>
+<script src="{{ '/assets/js/linienfolger.js' | relative_url }}" defer></script>

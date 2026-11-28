@@ -1,0 +1,35 @@
+# ------------------------------------------------------------------
+#  BAUJOURNAL („Aus der Werkstatt“)
+#  Kurze, datierte Einträge, was an den Projekten passiert ist.
+#  Die neuesten erscheinen auf der Startseite, alle eines Projekts
+#  auf der jeweiligen Projektseite.
+#
+#  datum:   JJJJ-MM-TT
+#  projekt: Dateiname der Projektdatei in _projekte/ ohne ".md"
+#           (z. B. schachroboter)
+#  text:    ein bis zwei Sätze, was passiert ist
+#  text_en: dasselbe auf Englisch (leer = deutscher Text)
+#
+#  Neue Einträge einfach oben anfügen. Die Reihenfolge in der Datei
+#  ist egal, sortiert wird nach Datum.
+# ------------------------------------------------------------------
+
+- datum: 2026-11-05
+  projekt: schachroboter
+  text: "Kinematik fertig: Der Arm rechnet Millimeter-Koordinaten in Gelenkwinkel um und fährt Punkte gezielt an. Getestet in der Simulation, der Test am echten Arm steht aus."
+  text_en: "Kinematics done: the arm converts millimetre coordinates into joint angles and moves to points on purpose. Tested in simulation, the test on the real arm is next."
+
+- datum: 2026-10-13
+  projekt: schachroboter
+  text: "Erstes neuronales Netz trainiert (ACT, Imitation Learning). Der Arm greift selbstständig, noch ungenau, aber die ganze Kette von der Aufnahme bis zur Ausführung läuft."
+  text_en: "First neural network trained (ACT, imitation learning). The arm grasps on its own, still imprecisely, but the whole chain from recording to execution works."
+
+- datum: 2026-10-12
+  projekt: schachroboter
+  text: "20 Demonstrationen aufgenommen: Arm von Hand geführt, Kamerabild und Gelenkwinkel mitgeschnitten. Aufgabe: einen Korken greifen und anheben."
+  text_en: "Recorded 20 demonstrations: guided the arm by hand while recording camera images and joint angles. Task: pick up a cork and lift it."
+
+- datum: 2026-09-27
+  projekt: schachroboter
+  text: "Arm zusammengebaut, alle sechs Servos kalibriert, erste Bewegung."
+  text_en: "Arm assembled, all six servos calibrated, first movement."

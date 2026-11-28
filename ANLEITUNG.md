@@ -22,7 +22,10 @@ jede Änderung zurücknehmen.
 |-----------------------------------------|-------------------------------|
 | einen Termin eintragen                  | `_data/termine.yml`           |
 | das regelmäßige Treffen ändern          | `_data/termine.yml` (oben)    |
-| ein Projekt hinzufügen                  | neue Datei in `_projekte/`    |
+| ein Projekt hinzufügen                  | neue Datei in `_projekte/` (siehe unten) |
+| Werkstatt-Eintrag schreiben             | `_data/journal.yml`           |
+| Projekt-Fortschritt abhaken             | `meilensteine` in `_projekte/…` |
+| Gründungsstand aktualisieren            | `_data/gruendung.yml`         |
 | ein Projektbild hochladen               | Ordner `assets/bilder/projekte/` |
 | den Vorstand ändern                     | `_data/vorstand.yml`          |
 | Texte der Startseite ändern             | `index.md`                    |
@@ -58,7 +61,9 @@ In `_data/termine.yml` unter `liste:` einen Block wie diesen ergänzen:
 ```
 
 Das Datum immer als Jahr-Monat-Tag schreiben. Vergangene Termine verschwinden
-automatisch von der Seite. Den Platzhalter-Termin mit dem Datum 2099-01-01
+automatisch von der Seite. Beim nächsten Termin zeigt die Startseite „in 5
+Tagen“ o. Ä., und unter der Adresse `/termine.ics` gibt es alle Termine als
+Kalender zum Abonnieren. Den Platzhalter-Termin mit dem Datum 2099-01-01
 löschen, sobald es einen echten gibt.
 
 ## Projekt hinzufügen
@@ -75,8 +80,39 @@ löschen, sobald es einen echten gibt.
    du es jemandem am Telefon erklären. Das lesen Screenreader vor.
 5. Die Zeile `platzhalter: true` löschen.
 
-Die Platzhalter-Projekte `platzhalter-projekt-1.md` bis `-3.md` löschen,
-sobald echte Projekte da sind.
+### Projektseite
+
+Jedes Projekt hat zusätzlich eine eigene Seite (z. B.
+`/projekte/schachroboter/`). Deren Inhalte stehen ebenfalls in der
+Projektdatei, unter der Zeile „Projektseite“:
+
+- `system:` die Teile von links nach rechts für „So funktioniert es“
+- `datenblatt:` Bezeichnung und Wert
+- `meilensteine:` mit `status: "erledigt"`, `"laeuft"` oder `"offen"`.
+  Der Fortschrittsbalken zählt sich daraus selbst.
+- `zeichnung:` `"arm"` zeigt den Roboterarm, `"linienfolger"` die Simulation,
+  leer lassen für keine
+- `seite_de:` / `seite_en:` die Adressen der Projektseite
+
+Für ein **neues** Projekt außerdem zwei kleine Dateien anlegen: eine in
+`projekte/` und eine in `en/projects/`. Am einfachsten
+`projekte/linienfolger.md` kopieren und `projekt:`, `permalink:`, `ref:`,
+`titel:` und `beschreibung:` anpassen.
+
+## Werkstatt-Eintrag (Baujournal)
+
+In `_data/journal.yml` oben einen Block ergänzen:
+
+```yaml
+- datum: 2026-12-03
+  projekt: schachroboter
+  text: "Brett vermessen, alle 64 Felder in Armkoordinaten eingetragen."
+  text_en: "Measured the board, all 64 squares entered in arm coordinates."
+```
+
+Die drei neuesten Einträge stehen auf der Startseite unter „Aus der
+Werkstatt“, alle eines Projekts auf dessen Seite. Ein Satz pro Fortschritt
+reicht. Regelmäßige kleine Einträge wirken lebendiger als seltene große.
 
 ## Vorstand veröffentlichen
 
@@ -110,7 +146,8 @@ Seite kann man zwischen DE und EN wechseln.
 
 ## Wenn die Registrierung durch ist
 
-In `_data/texte.yml` `status` und `status_text` ändern (Deutsch und
+In `_data/gruendung.yml` die erledigten Schritte auf `erledigt: true`
+setzen. In `_data/texte.yml` `status` und `status_text` ändern (Deutsch und
 Englisch), in `ueber-uns.md` und `en/about.md` den Abschnitt „Organisation“
 anpassen und in `index.md` und `en/index.md` den Steckbrief. Am
 einfachsten: auf GitHub nach „Gründung“ und „formation“ suchen.

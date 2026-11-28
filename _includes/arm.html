@@ -1,0 +1,99 @@
+{%- comment -%}
+  Technische Zeichnung des Roboterarms (SO-101, Seitenansicht).
+  Maße in mm, Gliedlängen aus dem URDF-Modell des Arms:
+  Schulter→Ellbogen 116, Ellbogen→Handgelenk 135, Handgelenk→Greiferspitze 159.
+  assets/js/arm.js bewegt die Zeichnung. Ohne JavaScript bleibt sie stehen.
+  Aufruf: {% include arm.html %}             (interaktiv, Startseite)
+          {% include arm.html statisch=true %}  (nur Bild, z. B. Projektkarte)
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.texte[lang] -%}
+{%- assign id = include.id | default: "arm" -%}
+<svg class="arm" viewBox="0 0 600 400" role="img" aria-labelledby="{{ id }}-titel {{ id }}-beschr"
+     {% unless include.statisch %}data-arm data-lang="{{ lang }}"{% endunless %}>
+  <title id="{{ id }}-titel">{{ t.arm_titel }}</title>
+  <desc id="{{ id }}-beschr">{{ t.arm_beschreibung }}</desc>
+
+  <g data-welt transform="translate(140 350) scale(1.1 -1.1)">
+    <!-- Raster 50 mm -->
+    <g class="arm__raster">
+      <path d="M-100 50H430M-100 100H430M-100 150H430M-100 200H430M-100 250H430M-100 300H430M-50 0V310M0 0V310M50 0V310M100 0V310M150 0V310M200 0V310M250 0V310M300 0V310M350 0V310M400 0V310"/>
+    </g>
+
+    <!-- Tisch mit Schraffur -->
+    <g class="arm__tisch">
+      <path class="arm__tischkante" d="M-115 0H435"/>
+      <path class="arm__schraffur" d="M-110 0l-10 -10M-90 0l-10 -10M-70 0l-10 -10M-50 0l-10 -10M-30 0l-10 -10M-10 0l-10 -10M10 0l-10 -10M30 0l-10 -10M50 0l-10 -10M70 0l-10 -10M90 0l-10 -10M110 0l-10 -10M130 0l-10 -10M150 0l-10 -10M170 0l-10 -10M190 0l-10 -10M210 0l-10 -10M230 0l-10 -10M250 0l-10 -10M270 0l-10 -10M290 0l-10 -10M310 0l-10 -10M330 0l-10 -10M350 0l-10 -10M370 0l-10 -10M390 0l-10 -10M410 0l-10 -10M430 0l-10 -10"/>
+    </g>
+
+    <!-- Schachbrett: 8 Felder à 30 mm -->
+    <g class="arm__brett">
+      <rect class="arm__brettkoerper" x="90" y="0" width="240" height="8"/>
+      <path class="arm__feld" d="M90 4h30v4h-30zM150 4h30v4h-30zM210 4h30v4h-30zM270 4h30v4h-30z"/>
+    </g>
+
+    <!-- Figuren (Bauer, Turm, Bauer) -->
+    <g class="arm__figur" data-figur data-feld="1" transform="translate(135 8)">
+      <path d="M-11 0H11V4H8L4.5 20H6.5V23H-6.5V20H-4.5L-8 4H-11Z"/><circle cx="0" cy="28.5" r="5.5"/>
+    </g>
+    <g class="arm__figur" data-figur data-feld="3" transform="translate(195 8)">
+      <path d="M-11 0H11V4H8L7 24H9V33H5.5V29.5H2V33H-2V29.5H-5.5V33H-9V24H-7L-8 4H-11Z"/>
+    </g>
+    <g class="arm__figur" data-figur data-feld="4" transform="translate(225 8)">
+      <path d="M-11 0H11V4H8L4.5 20H6.5V23H-6.5V20H-4.5L-8 4H-11Z"/><circle cx="0" cy="28.5" r="5.5"/>
+    </g>
+
+    <!-- Sockel mit Drehachse -->
+    <g class="arm__teil">
+      <rect x="-42" y="0" width="84" height="12" rx="2"/>
+      <rect x="-34" y="12" width="68" height="52" rx="4"/>
+      <path class="arm__detail" d="M-34 40H34M-20 64V40M20 64V40"/>
+      <path d="M10 64H50L44 132H18Z"/>
+    </g>
+    <path class="arm__achse" d="M0 -14V78"/>
+
+    <!-- Kette: Schulter → Ellbogen → Handgelenk → Greifer -->
+    <g data-glied="1" transform="translate(30.4 119) rotate(90)">
+      <rect class="arm__teil" x="-15" y="-14" width="146" height="28" rx="14"/>
+      <rect class="arm__detail-flaeche" x="14" y="-9" width="44" height="18" rx="2"/>
+      <g data-glied="2" transform="translate(116 0) rotate(-94.1)">
+        <rect class="arm__teil" x="-13" y="-12" width="161" height="24" rx="12"/>
+        <rect class="arm__detail-flaeche" x="80" y="-8" width="38" height="16" rx="2"/>
+        <g data-glied="3" transform="translate(135 0) rotate(-85.9)">
+          <rect class="arm__teil" x="-11" y="-11" width="76" height="22" rx="11"/>
+          <rect class="arm__detail-flaeche" x="18" y="-7" width="30" height="14" rx="2"/>
+          <path class="arm__teil" d="M62 -15H78V15H62Z"/>
+          <g data-backe="oben" transform="translate(0 7)">
+            <path class="arm__backe" d="M78 0H159.4V3.5L84 8H78Z"/>
+          </g>
+          <g data-backe="unten" transform="translate(0 -7)">
+            <path class="arm__backe" d="M78 0H159.4V-3.5L84 -8H78Z"/>
+          </g>
+          <circle class="arm__gelenk" cx="0" cy="0" r="7"/>
+          <path class="arm__kreuz" d="M-4 0H4M0 -4V4"/>
+        </g>
+        <circle class="arm__gelenk" cx="0" cy="0" r="8"/>
+        <path class="arm__kreuz" d="M-4.5 0H4.5M0 -4.5V4.5"/>
+      </g>
+      <circle class="arm__gelenk" cx="0" cy="0" r="9"/>
+      <path class="arm__kreuz" d="M-5 0H5M0 -5V5"/>
+    </g>
+  </g>
+
+  {%- unless include.statisch %}
+  <!-- Maßlinien und Ziel, von arm.js gesetzt (Bildschirmkoordinaten) -->
+  <g class="arm__mass" aria-hidden="true">
+    <path data-mass-x d="M140 382H321.5"/>
+    <path data-mass-x-enden d="M140 376V388M321.5 376V388"/>
+    <text data-mass-x-text x="230" y="376">x 165</text>
+    <path data-mass-z d="M321.5 350V277.4"/>
+  </g>
+  <g class="arm__ziel" data-ziel aria-hidden="true">
+    <circle r="7"/>
+    <path d="M-13 0H-4M4 0H13M0 -13V-4M0 4V13"/>
+  </g>
+  {%- endunless %}
+</svg>
+{%- unless include.statisch %}
+<script src="{{ '/assets/js/arm.js' | relative_url }}" defer></script>
+{%- endunless %}

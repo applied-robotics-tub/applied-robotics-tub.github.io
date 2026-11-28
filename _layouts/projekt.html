@@ -1,0 +1,112 @@
+---
+layout: default
+---
+{%- comment -%}
+  Projektseite. Die Inhalte kommen aus der Projektdatei in _projekte/,
+  deren Dateiname (ohne .md) in "projekt:" der Seite steht.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.texte[lang] -%}
+{%- assign p = nil -%}
+{%- for d in site.projekte -%}{%- if d.slug == page.projekt -%}{%- assign p = d -%}{%- endif -%}{%- endfor -%}
+{%- assign eintraege = site.data.journal | where: "projekt", page.projekt | sort: "datum" | reverse -%}
+
+<article class="rahmen projektseite">
+  <header class="kopfzeile kopfzeile--projekt">
+    <p class="zurueck"><a href="{{ t.pfad_projekte | relative_url }}">{{ t.alle_projekte }}</a></p>
+    <h1>{% include feld.html obj=p f="titel" %}</h1>
+    <p class="projekt__status projekt__status--gross">{% include feld.html obj=p f="status" %}</p>
+    <p class="einleitung">{% include feld.html obj=p f="kurzbeschreibung" %}</p>
+  </header>
+
+  {%- if p.zeichnung == "arm" %}
+  <figure class="zeichnung zeichnung--arm">
+    <div class="zeichnung__rahmen">{% include arm.html id="arm-projekt" %}</div>
+    {% include arm-anzeige.html %}
+  </figure>
+  {%- elsif p.zeichnung == "linienfolger" %}
+  <figure class="zeichnung">
+    {% include linienfolger-sim.html %}
+    <figcaption class="zeichnung__text">{{ t.sim_hinweis }}</figcaption>
+  </figure>
+  {%- endif %}
+
+  {%- if p.system and p.system.size > 0 %}
+  <section class="abschnitt" aria-labelledby="system-titel">
+    <h2 id="system-titel" class="abschnitt__titel">{{ t.so_funktionierts }}</h2>
+    <div class="abschnitt__inhalt">
+      <ol class="kette" data-zeichnen>
+        {%- for teil in p.system %}
+        <li class="kette__glied">
+          <span class="kette__nr" aria-hidden="true">{{ forloop.index }}</span>
+          <strong class="kette__titel">{% include feld.html obj=teil f="titel" %}</strong>
+          <span class="kette__text">{% include feld.html obj=teil f="text" %}</span>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if p.bild and p.bild != "" %}
+  <figure class="abschnitt abschnitt--ohne-titel projektfoto">
+    <div class="abschnitt__inhalt">
+      <img src="{{ '/assets/bilder/projekte/' | append: p.bild | relative_url }}" alt="{% include feld.html obj=p f="bild_alt" roh=true %}" width="1200" height="800" loading="lazy">
+    </div>
+  </figure>
+  {%- endif %}
+
+  {%- if p.datenblatt and p.datenblatt.size > 0 %}
+  <section class="abschnitt" aria-labelledby="daten-titel">
+    <h2 id="daten-titel" class="abschnitt__titel">{{ t.datenblatt }}</h2>
+    <div class="abschnitt__inhalt">
+      <dl class="zeilen zeilen--daten">
+        {%- for zeile in p.datenblatt %}
+        <div><dt>{% include feld.html obj=zeile f="bezeichnung" %}</dt><dd>{% include feld.html obj=zeile f="wert" %}</dd></div>
+        {%- endfor %}
+      </dl>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if p.meilensteine and p.meilensteine.size > 0 %}
+  {%- assign fertig = p.meilensteine | where: "status", "erledigt" -%}
+  <section class="abschnitt" aria-labelledby="fortschritt-titel">
+    <h2 id="fortschritt-titel" class="abschnitt__titel">{{ t.fortschritt }}</h2>
+    <div class="abschnitt__inhalt">
+      <p class="fortschritt__zahl"><strong>{{ fertig.size }}</strong> {{ t.von }} {{ p.meilensteine.size }} {{ t.schritten_erledigt }}</p>
+      <div class="balken" aria-hidden="true">
+        {%- for m in p.meilensteine %}<span class="balken__teil balken__teil--{{ m.status }}"></span>{%- endfor %}
+      </div>
+      <ol class="meilensteine">
+        {%- for m in p.meilensteine %}
+        <li class="meilenstein meilenstein--{{ m.status }}">
+          <span class="meilenstein__titel">{% include feld.html obj=m f="titel" %}</span>
+          <span class="meilenstein__status">{{ t[m.status] }}</span>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if eintraege.size > 0 %}
+  <section class="abschnitt" aria-labelledby="journal-titel">
+    <h2 id="journal-titel" class="abschnitt__titel">{{ t.baujournal }}</h2>
+    <div class="abschnitt__inhalt">
+      <ol class="journal">
+        {%- for e in eintraege %}
+        {% include journaleintrag.html e=e %}
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="abschnitt abschnitt--ohne-titel projekt__mitmachen">
+    <div class="abschnitt__inhalt">
+      <p class="einleitung">{{ t.mitmachen_projekt }}</p>
+      {% include mailbox.html %}
+    </div>
+  </section>
+</article>

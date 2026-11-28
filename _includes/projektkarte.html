@@ -1,15 +1,22 @@
 {%- assign lang = page.lang | default: site.lang -%}
 {%- assign t = site.data.texte[lang] -%}
 {%- assign p = include.projekt -%}
-<li class="projekt">
+{%- assign seite = p.seite_de -%}
+{%- if lang == "en" and p.seite_en -%}{%- assign seite = p.seite_en -%}{%- endif -%}
+<li class="projekt{% if seite %} projekt--verlinkt{% endif %}">
   <div class="projekt__bild">
     {%- if p.bild and p.bild != "" %}
     <img src="{{ '/assets/bilder/projekte/' | append: p.bild | relative_url }}" alt="{% include feld.html obj=p f="bild_alt" roh=true %}" width="1200" height="800" loading="lazy">
+    {%- elsif p.zeichnung == "arm" %}
+    <div class="projekt__zeichnung">{% include arm.html statisch=true id=p.slug %}</div>
     {%- else %}
     <p class="projekt__bild-ph">{{ t.projektbild_folgt }}</p>
     {%- endif %}
   </div>
-  <h3 class="projekt__titel">{% include feld.html obj=p f="titel" %}</h3>
+  <h3 class="projekt__titel">
+    {%- if seite -%}<a href="{{ seite | relative_url }}">{% include feld.html obj=p f="titel" %}</a>
+    {%- else -%}{% include feld.html obj=p f="titel" %}{%- endif -%}
+  </h3>
   <p class="projekt__status">{% include feld.html obj=p f="status" %}</p>
   <p class="projekt__text">{% include feld.html obj=p f="kurzbeschreibung" %}</p>
   {%- if p.technologien and p.technologien.size > 0 %}

@@ -16,14 +16,21 @@ _data/
   vorstand.yml        Vorstand (Veröffentlichung pro Person schaltbar)
   navigation.yml      Menüs je Sprache
   texte.yml           Status, Mail-Vorlage, UI-Beschriftungen je Sprache
-_projekte/            eine Markdown-Datei pro Projektkarte
+  journal.yml         Baujournal („Aus der Werkstatt“), Einträge mit Projektbezug
+  gruendung.yml       Gründungsstand (Zeitleiste auf der Startseite)
+_projekte/            eine Datei pro Projekt: Karte + Inhalte der Projektseite
+projekte/             je Projekt eine kleine Seite, die Adresse und Projekt verbindet
 index.md, ueber-uns.md, projekte.md, mitmachen.md
-en/                   englische Seiten (index, about, projects, join)
+en/                   englische Seiten (index, about, projects, join, projects/…)
+termine.ics           Kalenderdatei, wird aus termine.yml erzeugt
 impressum.md, datenschutz.md, 404.md
 _layouts/             Seitenvorlagen (HTML + Liquid)
-_includes/            Bausteine: Kopf, Fuß, Projektkarte, Termin, Mailbox
+_includes/            Bausteine: Kopf, Fuß, Projektkarte, Termin, Mailbox,
+                      arm.html (Arm-Zeichnung), linienfolger-sim.html, journaleintrag.html
 assets/css/style.css  gesamtes Styling; Farben als Variablen oben
-assets/js/seite.js    Farbschema, vergangene Termine ausblenden, Mail kopieren
+assets/js/seite.js    Farbschema, Termine, Countdown, Mail kopieren, Einblenden
+assets/js/arm.js      Roboterarm: inverse Kinematik, Demo-Programm, Maus/Touch
+assets/js/linienfolger.js  Linienfolger-Simulation (Canvas)
 ```
 
 Seiteninhalte stehen im Front Matter bzw. Markdown-Teil der Seiten, die
@@ -76,3 +83,24 @@ bundle exec jekyll serve
   einbaut, muss `datenschutz.md` anpassen.
 - Kontraste mindestens WCAG AA, alle Funktionen per Tastatur erreichbar,
   Seite funktioniert ohne JavaScript.
+
+## Roboterarm und Simulation
+
+Die Arm-Zeichnung (`_includes/arm.html`, `assets/js/arm.js`) ist eine
+Seitenansicht des SO-101 in Millimetern. Die Gliedlängen (Schulter→Ellbogen
+116 mm, Ellbogen→Handgelenk 135 mm, Handgelenk→Greiferspitze 159 mm) und die
+Gelenkanschläge stammen aus dem URDF-Modell, das auch die Kinematik des
+Schachroboters nutzt. Gerechnet wird planar (2D) mit analytischer inverser
+Kinematik; bevorzugt greift der Arm senkrecht von oben und neigt den Greifer
+nur, wenn ein Punkt anders nicht erreichbar ist. Ohne JavaScript bleibt die
+Zeichnung als Standbild stehen, bei `prefers-reduced-motion` läuft kein
+Demo-Programm, die Maussteuerung bleibt.
+
+Die Linienfolger-Simulation (`assets/js/linienfolger.js`) rechnet in mm,
+Draufsicht, mit zwei Infrarotsensoren und Bang-Bang-Regelung. Die Strecke ist
+aus Geraden und Kreisbögen zusammengesetzt (`TEILE`). Bei zu hoher
+Querbeschleunigung rutscht der Wagen, so fliegt er bei zu viel Tempo raus.
+
+Beide Skripte pausieren, wenn sie nicht sichtbar sind, und laden nur auf den
+Seiten, die sie brauchen. Externe Ressourcen gibt es keine; die
+Content-Security-Policy in `default.html` bleibt unverändert.

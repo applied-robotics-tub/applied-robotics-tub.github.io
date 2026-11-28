@@ -1,0 +1,24 @@
+{%- comment -%}
+  Ein Eintrag aus _data/journal.yml.
+  Aufruf: {% include journaleintrag.html e=eintrag mit_projekt=true %}
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.texte[lang] -%}
+{%- assign e = include.e -%}
+{%- assign monate = t.monate | split: "," -%}
+{%- assign monat_nr = e.datum | date: "%-m" | minus: 1 -%}
+<li class="eintrag">
+  <time class="eintrag__datum" datetime="{{ e.datum | date: '%Y-%m-%d' }}">
+    {%- if lang == "de" -%}{{ e.datum | date: "%-d" }}. {{ monate[monat_nr] }} {{ e.datum | date: "%Y" }}
+    {%- else -%}{{ e.datum | date: "%-d" }} {{ monate[monat_nr] }} {{ e.datum | date: "%Y" }}{%- endif -%}
+  </time>
+  <div class="eintrag__text">
+    {%- if include.mit_projekt -%}
+    {%- for d in site.projekte -%}{%- if d.slug == e.projekt -%}
+    {%- assign seite = d.seite_de -%}{%- if lang == "en" and d.seite_en -%}{%- assign seite = d.seite_en -%}{%- endif -%}
+    <p class="eintrag__projekt"><a href="{{ seite | relative_url }}">{% include feld.html obj=d f="titel" %}</a></p>
+    {%- endif -%}{%- endfor -%}
+    {%- endif %}
+    <p>{% include feld.html obj=e f="text" %}</p>
+  </div>
+</li>

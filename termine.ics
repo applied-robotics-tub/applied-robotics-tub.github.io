@@ -1,0 +1,29 @@
+---
+# Kalenderdatei mit allen Terminen aus _data/termine.yml.
+# Wird automatisch erzeugt, hier nichts ändern.
+layout: null
+permalink: /termine.ics
+sitemap: false
+---
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Applied Robotics TU Berlin//Termine//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:{{ site.title }}
+{%- for termin in site.data.termine.liste %}
+{%- unless termin.platzhalter %}
+BEGIN:VEVENT
+UID:{{ termin.datum | date: "%Y%m%d" }}-{{ forloop.index }}@applied-robotics-tub.github.io
+DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%SZ" }}
+DTSTART;VALUE=DATE:{{ termin.datum | date: "%Y%m%d" }}
+SUMMARY:{{ termin.titel }}{% if termin.uhrzeit %} ({{ termin.uhrzeit }}){% endif %}
+{%- if termin.ort %}
+LOCATION:{{ termin.ort | replace: ",", "\," }}
+{%- endif %}
+{%- if termin.beschreibung %}
+DESCRIPTION:{{ termin.beschreibung | replace: ",", "\," | strip_newlines }}
+{%- endif %}
+END:VEVENT
+{%- endunless %}
+{%- endfor %}
+END:VCALENDAR

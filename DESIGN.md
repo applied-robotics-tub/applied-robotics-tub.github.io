@@ -1,6 +1,7 @@
 # Design-Richtung
 
-Stand: umgesetzt am 08.11.2026.
+Stand: umgesetzt am 08.11.2026, erweitert am 28.11.2026 (Zeichnungen,
+Projektseiten, Werkstatt, Stand).
 
 ## Idee
 
@@ -22,7 +23,7 @@ Dunkel ist das Standard-Design. Hell bleibt als umschaltbare Variante.
 | Linie               | `#33322c`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
 | Text                | `#ebeae3`         | `#171611` | Fließtext und Überschriften |
 | Text leise          | `#a29f93`         | `#5a584e` | Bezeichnungen, Metadaten |
-| Signal (Akzent)     | `#d62839`         | `#d62839` | nur Primär-Knopf, Fokusrahmen, Linkunterstreichung, aktiver Menüpunkt |
+| Signal (Akzent)     | `#d62839`         | `#d62839` | Primär-Knopf, Fokusrahmen, Linkunterstreichung, aktiver Menüpunkt; in Zeichnungen Gelenke, Zielkreuz, Fahrspur, „läuft“ |
 | Platzhalter         | `#ff7a93`         | `#b0123a` | gestrichelte Markierung fehlender Inhalte (verschwindet mit den Inhalten) |
 
 Das Signalrot nimmt das Rot des Logos auf, ist aber aufgehellt: Das
@@ -62,9 +63,16 @@ Kein Monospace mehr als Deko.
 - **Linksbündig, asymmetrisch.** Ab Tablet-Breite ein 12er-Raster:
   Abschnittstitel in Spalte 1–3, Inhalt in 4–12 (Datenblatt-Prinzip).
   Mobil steht der Titel über dem Inhalt.
-- **Startseite:** große schmale Überschrift über die volle Breite,
-  Einleitung darunter in der Inhaltsspalte. Ein Primär-Knopf, daneben ein
-  einfacher Textlink.
+- **Startseite:** links Überschrift, Einleitung und Mail-Knopf (Spalten 1–5),
+  rechts die Arm-Zeichnung (6–12). Darunter der Steckbrief als waagerechte
+  Leiste über die volle Breite.
+- **Technische Zeichnungen statt Fotos**, solange es keine eigenen Fotos gibt:
+  Linien in Textfarbe auf dem Seitengrund, Raster gepunktet, Maßketten,
+  Eckmarken am Rahmen wie bei einem Zeichnungsblatt. Sie zeigen echte
+  Projektdaten (Gliedlängen aus dem URDF, Messwerte live), keine Deko.
+- **Projektseiten:** Zeichnung bzw. Simulation oben, dann „So funktioniert es“
+  als nummerierte Kette, Datenblatt (Zeilen), Fortschritt (Balken aus
+  Segmenten + Liste), Baujournal (Datum | Text).
 - **Tabellen und Zeilen statt Karten**, wo Inhalte tabellarisch sind:
   Termine (Datum | Zeit | Ort | Was), Vorstand (Funktion | Name | Aufgaben),
   Lernbereiche (Begriff | Erklärung), Abgrenzungen als einfache Liste.
@@ -89,10 +97,19 @@ Dichte Inhalte wie Termine und Vorstand stehen enger.
 
 ## Bewegung
 
-Nur als Reaktion auf eine Nutzeraktion, nur `transform` und `opacity`,
-120–160 ms `ease-out`. Beispiele: Knopf beim Drücken 1 px nach unten,
-Unterstreichung beim Hover. Keine Einblend-Animationen beim Scrollen.
-Bei `prefers-reduced-motion` gar keine.
+Grundsatz: Bewegung nur, wenn sie etwas erklärt.
+
+- **Bedienelemente:** nur als Reaktion auf eine Nutzeraktion, nur
+  `transform` und `opacity`, 120–160 ms `ease-out`. Knopf beim Drücken 1 px
+  nach unten, Unterstreichung beim Hover.
+- **Zeichnungen dürfen sich selbst bewegen**, weil die Bewegung der Inhalt
+  ist: Der Arm setzt Figuren um, der Linienfolger fährt. Beides pausiert,
+  sobald es nicht im Bild ist.
+- **Systemkette** baut sich einmal auf, wenn sie ins Bild kommt (Linien
+  ziehen sich, ca. 500 ms). Sonst keine Einblend-Animationen beim Scrollen.
+- Ein einziges Dauersignal: der pulsierende Punkt bei „läuft“.
+- Bei `prefers-reduced-motion`: kein Demo-Programm, kein Aufbauen, kein
+  Pulsieren; die Simulation startet erst auf Knopfdruck.
 
 ## Abgleich mit typischen KI-Mustern
 
@@ -103,7 +120,10 @@ Bei `prefers-reduced-motion` gar keine.
   keine 3-Feature-Karten.
 - Keine Karten außer bei Projekten, keine einheitlichen Radien/Schatten,
   keine farbigen Kartenränder.
-- Keine Icons über Überschriften, keine Zahlenreihen, keine Scroll-Animationen.
+- Keine Icons über Überschriften, keine Zahlenreihen, keine Scroll-Animationen
+  außer dem einmaligen Aufbau der Systemkette.
+- Keine Partikel-/Sternenhintergründe, keine 3D-Renderings, keine KI-Bilder:
+  Wo Fotos fehlen, stehen Zeichnungen mit echten Daten.
 
 ## Selbstkontrolle nach der Umsetzung
 
@@ -119,3 +139,14 @@ Die drei generischsten Stellen nach dem ersten Durchgang und was geändert wurde
    gleichförmig.
 3. **Einleitungssatz unter „Was du lernst“**, der nur die Überschrift
    wiederholte („Praktische Grundlagen in vier Bereichen …“). Gestrichen.
+
+## Selbstkontrolle Erweiterung 28.11.2026
+
+1. **Arm-Zeichnung zweimal auf der Startseite** (Bühne und Projektkarte).
+   Bewusst so gelassen, bis ein Foto des Arms da ist: Die Karte zeigt dann
+   automatisch das Foto. Die Karte ist ein Standbild ohne Maße.
+2. **Senkrechte Maßzahl „z“ in der Zeichnung** überdeckte die Figuren.
+   Entfernt; z steht nur noch in der Messwertzeile darunter.
+3. **Einblenden der Zeitleiste „Stand“** am Seitenende: Sie lag so tief, dass
+   der Auslöser nicht zuverlässig griff. Die Zeitleiste steht jetzt ohne
+   Animation da.

@@ -1,0 +1,41 @@
+# ------------------------------------------------------------------
+#  GRÜNDUNGSSTAND (Startseite, Abschnitt „Stand“)
+#  Jeder Schritt hat:
+#    datum:   JJJJ-MM-TT, oder leer lassen ("") wenn noch offen
+#    datum_text: optional, statt des Datums angezeigt (z. B. "Dezember 2026")
+#    titel / titel_en
+#    erledigt: true oder false
+#
+#  Wenn die Registrierung durch ist: erledigt auf true setzen und in
+#  _data/texte.yml den Status ändern (siehe ANLEITUNG.md).
+# ------------------------------------------------------------------
+
+schritte:
+  - datum: 2026-11-13
+    titel: "Gründungsversammlung, Satzung beschlossen, Vorstand gewählt"
+    titel_en: "Founding meeting, constitution adopted, board elected"
+    erledigt: true
+
+  - datum: 2026-11-17
+    titel: "Unterlagen bei der TU Berlin eingereicht und geprüft"
+    titel_en: "Documents submitted to TU Berlin and reviewed"
+    erledigt: true
+
+  - datum: 2026-12-09
+    titel: "Kenntnisnahme durch den Akademischen Senat"
+    titel_en: "Acknowledgement by the Academic Senate"
+    erledigt: false
+
+  - datum: ""
+    datum_text: "Dezember 2026"
+    datum_text_en: "December 2026"
+    titel: "Registrierung als studentische Vereinigung"
+    titel_en: "Registration as a student association"
+    erledigt: false
+
+  - datum: ""
+    datum_text: "Termin folgt"
+    datum_text_en: "date to follow"
+    titel: "Erstes offenes Treffen"
+    titel_en: "First open meeting"
+    erledigt: false
