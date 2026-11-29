@@ -62,6 +62,10 @@ abgrenzung:
 treffen_hinweis: "Den genauen Ort nennen wir per Mail."
 treffen_link: "Mail schreiben"
 
+# Abschnitt „Aus der Werkstatt“ (neueste Einträge aus _data/journal.yml)
+# auf der Startseite zeigen? true = ja, false = nein
+werkstatt_zeigen: false
+
 projekte:
   titel: "Projekte"
   link: "Alle Projekte ansehen"

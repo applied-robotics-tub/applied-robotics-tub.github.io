@@ -48,7 +48,7 @@ layout: default
 </section>
 {%- endif %}
 
-{%- if journal.size > 0 %}
+{%- if journal.size > 0 and page.werkstatt_zeigen %}
 <section class="rahmen abschnitt" aria-labelledby="werkstatt-titel">
   <h2 id="werkstatt-titel" class="abschnitt__titel">{{ t.aus_der_werkstatt }}</h2>
   <div class="abschnitt__inhalt">

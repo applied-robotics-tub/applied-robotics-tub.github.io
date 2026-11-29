@@ -60,6 +60,9 @@ abgrenzung:
 treffen_hinweis: "We give the exact location by email."
 treffen_link: "Write an email"
 
+# Show the "From the workshop" section? (see index.md)
+werkstatt_zeigen: false
+
 projekte:
   titel: "Projects"
   link: "See all projects"
