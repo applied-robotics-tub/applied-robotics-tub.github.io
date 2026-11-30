@@ -288,6 +288,8 @@
   }
 
   var klickProgramm = false;
+  // Maus/Finger nur, wenn in _config.yml arm_interaktiv: true gesetzt ist
+  if (svg.hasAttribute("data-interaktiv")) {
   svg.addEventListener("pointermove", function (e) {
     if (e.pointerType === "touch") return;
     zeiger = inMm(e);
@@ -326,6 +328,7 @@
       wecke();
     }
   });
+  }
 
   /* ---------- Schleife ---------- */
   var laeuft = false, sichtbar = true, zuletzt = 0;
@@ -377,7 +380,7 @@
   }
   document.addEventListener("visibilitychange", function () { if (document.hidden) schlafe(); else wecke(); });
 
-  svg.classList.add("arm--aktiv");
+  if (svg.hasAttribute("data-interaktiv")) svg.classList.add("arm--aktiv");
   zeichne();
   wecke();
 })();

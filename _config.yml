@@ -20,6 +20,10 @@ email: "appliedrobotics.tub@gmail.com"
 # true  = Besucher können auf Hell umschalten.
 farbschema_umschalter: false
 
+# Roboterarm auf der Startseite mit Maus/Finger steuerbar?
+# false = läuft nur als Animation (aktueller Stand), true = interaktiv.
+arm_interaktiv: false
+
 # Hauptsprache
 lang: de
 

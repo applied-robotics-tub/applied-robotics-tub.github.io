@@ -94,7 +94,11 @@ Schachroboters nutzt. Gerechnet wird planar (2D) mit analytischer inverser
 Kinematik; bevorzugt greift der Arm senkrecht von oben und neigt den Greifer
 nur, wenn ein Punkt anders nicht erreichbar ist. Ohne JavaScript bleibt die
 Zeichnung als Standbild stehen, bei `prefers-reduced-motion` läuft kein
-Demo-Programm, die Maussteuerung bleibt.
+Demo-Programm.
+
+Die Steuerung mit Maus und Finger ist vorerst abgeschaltet (`arm_interaktiv:
+false` in `_config.yml`), der Arm läuft nur als Animation. Mit `true` sind
+Zielkreuz, Greifen per Klick und der Bedienhinweis wieder da.
 
 Die Linienfolger-Simulation (`assets/js/linienfolger.js`) rechnet in mm,
 Draufsicht, mit zwei Infrarotsensoren und Bang-Bang-Regelung. Die Strecke ist

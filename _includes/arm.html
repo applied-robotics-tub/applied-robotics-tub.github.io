@@ -10,9 +10,9 @@
 {%- assign t = site.data.texte[lang] -%}
 {%- assign id = include.id | default: "arm" -%}
 <svg class="arm" viewBox="0 0 600 400" role="img" aria-labelledby="{{ id }}-titel {{ id }}-beschr"
-     {% unless include.statisch %}data-arm data-lang="{{ lang }}"{% endunless %}>
+     {% unless include.statisch %}data-arm data-lang="{{ lang }}"{% if site.arm_interaktiv %} data-interaktiv{% endif %}{% endunless %}>
   <title id="{{ id }}-titel">{{ t.arm_titel }}</title>
-  <desc id="{{ id }}-beschr">{{ t.arm_beschreibung }}</desc>
+  <desc id="{{ id }}-beschr">{{ t.arm_beschreibung }}{% if site.arm_interaktiv and include.statisch != true %} {{ t.arm_bedienung }}{% endif %}</desc>
 
   <g data-welt transform="translate(140 350) scale(1.1 -1.1)">
     <!-- Raster 50 mm -->
