@@ -96,9 +96,12 @@ nur, wenn ein Punkt anders nicht erreichbar ist. Ohne JavaScript bleibt die
 Zeichnung als Standbild stehen, bei `prefers-reduced-motion` läuft kein
 Demo-Programm.
 
-Die Steuerung mit Maus und Finger lässt sich mit `arm_interaktiv` in
-`_config.yml` abschalten (`false`); dann läuft der Arm nur als Animation,
-ohne Zielkreuz, Greifen per Klick und Bedienhinweis.
+Die Steuerung mit Maus und Finger ist abgeschaltet (`arm_interaktiv: false` in
+`_config.yml`), der Arm läuft nur als Animation. Mit `true` sind Zielkreuz,
+Greifen per Klick und Bedienhinweis wieder da.
+
+CSS und Skripte werden mit `?v=<Bauzeit>` eingebunden, damit Browser nach
+jedem Push sofort die neue Fassung laden.
 
 Die Linienfolger-Simulation (`assets/js/linienfolger.js`) rechnet in mm,
 Draufsicht, mit zwei Infrarotsensoren und Bang-Bang-Regelung. Die Strecke ist

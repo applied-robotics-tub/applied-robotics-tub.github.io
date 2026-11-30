@@ -95,5 +95,5 @@
   {%- endunless %}
 </svg>
 {%- unless include.statisch %}
-<script src="{{ '/assets/js/arm.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/arm.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {%- endunless %}
