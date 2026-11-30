@@ -54,7 +54,10 @@ exclude:
   - ANLEITUNG.md
   - DESIGN.md
   - SOCIAL-MEDIA.md
-  - UMBAU-PLAN.md
+  - assets/logo/entwuerfe
+  - assets/logo/dreierset-original.png
+  - assets/logo/kopf-original.png
+  - assets/logo/gross-original.webp
   - Gemfile
   - Gemfile.lock
   - netlify.toml

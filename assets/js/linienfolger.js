@@ -66,7 +66,7 @@
 
   /* ---------- Wagen ---------- */
   var SENSOR_VOR = 62, SENSOR_SEITE = 14, SPUR = 96, RAUS = 85;
-  var wagen, spur, rundenStart, letzteRunde, bestzeit = null, fortschritt, idxAlt, ausZeit;
+  var wagen, spur, rundenStart, letzteRunde, bestzeit = null, fortschritt, idxAlt, ausZeit, simZeit = 0;
 
   function start() {
     var p = strecke[0], q = strecke[3];
@@ -133,11 +133,12 @@
     spur.push(wagen.x, wagen.y);
     if (spur.length > 600) spur.splice(0, 2);
 
-    var jetzt = performance.now();
+    simZeit += dt;
+    var jetzt = simZeit;
     if (rundenStart === null && fortschritt > 2) rundenStart = jetzt;
     if (fortschritt >= N) {
       fortschritt -= N;
-      letzteRunde = (jetzt - rundenStart) / 1000;
+      letzteRunde = jetzt - rundenStart;
       rundenStart = jetzt;
       if (bestzeit === null || letzteRunde < bestzeit) bestzeit = letzteRunde;
     }
@@ -250,7 +251,7 @@
     ctx.restore();
 
     rundeEl.textContent = rundenStart !== null && !wagen.raus
-      ? zahl1.format((performance.now() - rundenStart) / 1000) + " s"
+      ? zahl1.format(simZeit - rundenStart) + " s"
       : (letzteRunde !== null ? zahl1.format(letzteRunde) + " s" : "–");
     bestEl.textContent = bestzeit !== null ? zahl1.format(bestzeit) + " s" : "–";
   }
@@ -286,6 +287,7 @@
     box.querySelector("[data-sim-neustart]").addEventListener("click", function () { gestartet = true; wecke(); });
   }
 
+  canvas.hidden = false;
   leseFarben();
   groesse();
   start();

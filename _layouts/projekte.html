@@ -10,6 +10,7 @@ layout: default
   </header>
 
   {%- if projekte.size > 0 %}
+  <h2 class="sr-only">{{ page.titel }}</h2>
   <ul class="projekte projekte--seite">
     {%- for projekt in projekte %}
     {% include projektkarte.html projekt=projekt %}

@@ -56,6 +56,16 @@
           knopf.textContent = knopf.dataset.labelKopiert;
           if (status) status.textContent = knopf.dataset.labelKopiert;
           setTimeout(function () { knopf.textContent = original; if (status) status.textContent = ""; }, 2000);
+        }).catch(function () {
+          // Zugriff verweigert: Adresse zum manuellen Kopieren markieren
+          var adresse = knopf.parentNode.querySelector("span");
+          if (adresse && window.getSelection) {
+            var bereich = document.createRange();
+            bereich.selectNodeContents(adresse);
+            var auswahl = window.getSelection();
+            auswahl.removeAllRanges();
+            auswahl.addRange(bereich);
+          }
         });
       });
     });

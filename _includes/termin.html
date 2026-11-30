@@ -5,7 +5,7 @@
 {%- assign monate = t.monate | split: "," -%}
 {%- assign tag_nr = termin.datum | date: "%w" | plus: 0 -%}
 {%- assign monat_nr = termin.datum | date: "%-m" | minus: 1 -%}
-<li class="termin" data-heute="{{ t.heute }}" data-morgen="{{ t.morgen }}" data-in-tagen="{{ t.in_tagen }}" data-termin="{{ termin.datum | date: '%Y-%m-%d' }}">
+<li class="termin" data-heute="{{ t.heute | escape }}" data-morgen="{{ t.morgen | escape }}" data-in-tagen="{{ t.in_tagen | escape }}" data-termin="{{ termin.datum | date: '%Y-%m-%d' }}">
   <div class="termin__wann">
   <time class="termin__datum" datetime="{{ termin.datum | date: '%Y-%m-%d' }}">
     {%- if termin.platzhalter -%}

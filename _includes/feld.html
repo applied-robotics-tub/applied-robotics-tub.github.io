@@ -12,7 +12,7 @@
 {%- endif -%}
 {%- if _wert == nil or _wert == "" -%}{%- assign _wert = include.obj[include.f] -%}{%- endif -%}
 {%- if include.roh -%}
-{{ _wert }}
+{{ _wert | escape }}
 {%- else -%}
 {% include text.html t=_wert %}
 {%- endif -%}

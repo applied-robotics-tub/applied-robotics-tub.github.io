@@ -8,5 +8,5 @@
     <div><dt>x</dt><dd data-arm-wert="x">165</dd></div>
     <div><dt>z</dt><dd data-arm-wert="z">66</dd></div>
   </dl>
-  <p class="zeichnung__text">{{ t.arm_unterschrift }} <span class="zeichnung__hinweis" data-arm-hinweis hidden data-touch="{{ t.arm_hinweis_touch }}">{{ t.arm_hinweis }}</span></p>
+  <p class="zeichnung__text">{{ t.arm_unterschrift }} <span class="zeichnung__hinweis" data-arm-hinweis hidden data-touch="{{ t.arm_hinweis_touch | escape }}">{{ t.arm_hinweis }}</span></p>
 </figcaption>

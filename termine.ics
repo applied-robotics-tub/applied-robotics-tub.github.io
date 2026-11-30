@@ -13,15 +13,15 @@ X-WR-CALNAME:{{ site.title }}
 {%- for termin in site.data.termine.liste %}
 {%- unless termin.platzhalter %}
 BEGIN:VEVENT
-UID:{{ termin.datum | date: "%Y%m%d" }}-{{ forloop.index }}@applied-robotics-tub.github.io
+UID:{{ termin.datum | date: "%Y%m%d" }}-{{ termin.titel | slugify }}@applied-robotics-tub.github.io
 DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%SZ" }}
 DTSTART;VALUE=DATE:{{ termin.datum | date: "%Y%m%d" }}
-SUMMARY:{{ termin.titel }}{% if termin.uhrzeit %} ({{ termin.uhrzeit }}){% endif %}
+SUMMARY:{{ termin.titel | replace: ";", "\;" | replace: ",", "\," }}{% if termin.uhrzeit %} ({{ termin.uhrzeit | replace: ";", "\;" | replace: ",", "\," }}){% endif %}
 {%- if termin.ort %}
-LOCATION:{{ termin.ort | replace: ",", "\," }}
+LOCATION:{{ termin.ort | replace: ";", "\;" | replace: ",", "\," }}
 {%- endif %}
 {%- if termin.beschreibung %}
-DESCRIPTION:{{ termin.beschreibung | replace: ",", "\," | strip_newlines }}
+DESCRIPTION:{{ termin.beschreibung | strip | replace: ";", "\;" | replace: ",", "\," | newline_to_br | replace: "<br />", "\n" | strip_newlines }}
 {%- endif %}
 END:VEVENT
 {%- endunless %}

@@ -49,11 +49,14 @@ layout: default
   {%- endif %}
 
   {%- if p.bild and p.bild != "" %}
-  <figure class="abschnitt abschnitt--ohne-titel projektfoto">
-    <div class="abschnitt__inhalt">
+  <div class="abschnitt abschnitt--ohne-titel projektfoto">
+    <figure class="abschnitt__inhalt">
       <img src="{{ '/assets/bilder/projekte/' | append: p.bild | relative_url }}" alt="{% include feld.html obj=p f="bild_alt" roh=true %}" width="1200" height="800" loading="lazy">
-    </div>
-  </figure>
+      {%- if p.bild_hinweis %}
+      <figcaption class="projektfoto__hinweis">{% include feld.html obj=p f="bild_hinweis" %}</figcaption>
+      {%- endif %}
+    </figure>
+  </div>
   {%- endif %}
 
   {%- if p.datenblatt and p.datenblatt.size > 0 %}

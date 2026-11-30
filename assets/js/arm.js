@@ -66,6 +66,8 @@
     if (ez > 290 || wz > 300) return null;           // im Bild bleiben
     if (g1 > 122) return null;                        // Oberarm nicht weit nach hinten kippen
     if (wx < 0 && wz < 150) return null;             // nicht durch den Sockel
+    if (x < 70 && z < 150) return null;              // Greiferspitze nicht in Sockel und Schulterbock
+    if (getragen && (x < 70 || x > 345) && z < 70) return null;  // Figur nur über dem Brett absenken
     return { a1: g1, a2: g2, a3: phi, schulter: schulter, ellbogen: ellbogen, hand: hand };
   }
 
@@ -125,7 +127,7 @@
       massZ.setAttribute("d", "M" + sx.toFixed(1) + " " + Z0 + "V" + sz.toFixed(1));
     }
     if (ziel) {
-      var zeigen = modus === "folgen" && zeiger;
+      var zeigen = !!zeiger;
       ziel.classList.toggle("ist-aktiv", !!zeigen);
       if (zeigen) ziel.setAttribute("transform", "translate(" + (X0 + zeiger.x * M).toFixed(1) + " " + (Z0 - zeiger.z * M).toFixed(1) + ")");
     }
@@ -251,7 +253,9 @@
     if (!ctm) return null;
     punkt.x = e.clientX; punkt.y = e.clientY;
     var p = punkt.matrixTransform(ctm.inverse());
-    return { x: Math.max(-60, Math.min(420, p.x)), z: Math.max(BRETT_Z + GRIFF - 4, Math.min(320, p.y)) };
+    // Mit Figur im Greifer über den anderen Figuren bleiben (Figurhöhe 34 mm)
+    var zMin = getragen ? BRETT_Z + 34 + GRIFF + 4 : BRETT_Z + GRIFF - 4;
+    return { x: Math.max(-60, Math.min(420, p.x)), z: Math.max(zMin, Math.min(320, p.y)) };
   }
 
   var klickProgramm = false;
@@ -303,6 +307,7 @@
     zuletzt = jetzt;
 
     if (modus === "folgen" && zeiger && !klickProgramm) {
+      if (getragen) zeiger.z = Math.max(zeiger.z, BRETT_Z + 34 + GRIFF + 4);
       var k = ruhig ? 1 : 1 - Math.pow(0.0015, dt / 1000);
       setzeSpitze(spitze.x + (zeiger.x - spitze.x) * k, spitze.z + (zeiger.z - spitze.z) * k);
     } else if (modus === "folgen" && !zeiger && jetzt - letzteEingabe > (getragen ? 5000 : 2500)) {

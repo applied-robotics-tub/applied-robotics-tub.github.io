@@ -21,6 +21,10 @@ kurzbeschreibung_en: "A small car that follows a black line on the floor: two mo
 bild_alt_en: "Small robot car following a track marked out with black tape"
 status_en: "planned"
 
+# Bildunterschrift auf der Projektseite (Herkunft, Lizenz)
+bild_hinweis: "Beispielfoto, nicht unser Wagen. Foto: Celesta IITPatna, Wikimedia Commons, CC BY-SA 4.0, Ausschnitt."
+bild_hinweis_en: "Example photo, not our car. Photo: Celesta IITPatna, Wikimedia Commons, CC BY-SA 4.0, cropped."
+
 # ---------- Projektseite (/projekte/linienfolger/) ----------
 zeichnung: "linienfolger"
 seite_de: "/projekte/linienfolger/"

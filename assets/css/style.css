@@ -442,7 +442,8 @@ mark.ph { padding: 0 .2em; }
 .projektfoto img { width: 100%; }
 .projekt__mitmachen { padding-top: var(--abstand-abschnitt); }
 .projekt__mitmachen .einleitung { margin-bottom: 1.25rem; }
-.projektfoto { margin: 0; padding-top: 2.5rem; }
+.projektfoto { padding-top: 2.5rem; }
+.projektfoto figure { margin: 0; }
 .zeichnung--arm .zeichnung__rahmen, .zeichnung--arm .zeichnung__unterschrift { max-width: 60rem; }
 
 /* Systemkette: Teile von links nach rechts, mobil untereinander */
@@ -542,3 +543,4 @@ mark.ph { padding: 0 .2em; }
 @media (prefers-reduced-motion: reduce) {
   .meilenstein--laeuft .meilenstein__status::before { animation: none; }
 }
+.projektfoto__hinweis { margin-top: .5rem; font-size: .8125rem; color: var(--text-leise); }

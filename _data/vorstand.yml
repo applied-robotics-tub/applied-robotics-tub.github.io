@@ -3,7 +3,7 @@
 #  Aufgaben orientieren sich an § 6 Abs. 2 der Satzung; die technische
 #  Leitung kommt als tatsächliche Aufgabe hinzu und steht nicht dort.
 #
-#  veroeffentlichen: true -> statt des Namens erscheint ein Platzhalter.
+#  veroeffentlichen: false -> statt des Namens erscheint ein Platzhalter.
 #  Erst auf true setzen, wenn
 #    1. die Gründungsversammlung den Vorstand gewählt hat und
 #    2. die Person der Veröffentlichung ihres Namens zugestimmt hat.
