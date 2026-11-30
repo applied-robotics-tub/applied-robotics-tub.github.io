@@ -20,7 +20,7 @@
   var BRETT_Z = 8, GRIFF = 18;          // Brettoberkante, Greifhöhe über dem Brett
   var FELD_0 = 135, FELD = 30;          // Mitte von Feld 0, Feldbreite
   var ERREICHBAR = [0, 1, 2, 3, 4, 5];  // Felder, die der Arm bedient (die zwei hinteren liegen zu weit weg)
-  var OFFEN = 13, ZU = 7;               // halbe Greiferöffnung
+  var OFFEN = 10, ZU = 6;               // halbe Greiferöffnung
   var X0 = 140, Z0 = 350, M = 1.1;      // mm → Bildschirm
 
   function feldX(k) { return FELD_0 + k * FELD; }
