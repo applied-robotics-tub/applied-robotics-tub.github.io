@@ -18,8 +18,8 @@
   var L1 = 116.0, L2 = 135.0, L3 = 159.4;
   var NULL_1 = 76.0, NULL_2 = 2.2, NULL_3 = -2.8;   // Gliedwinkel in der Nullstellung des Modells
   var BRETT_Z = 8, GRIFF = 18;          // Brettoberkante, Greifhöhe über dem Brett
-  var FELD_0 = 105, FELD = 30;          // Mitte von Feld 0, Feldbreite
-  var ERREICHBAR = [0, 1, 2, 3, 4, 5];  // Felder, die senkrecht von oben erreichbar sind
+  var FELD_0 = 135, FELD = 30;          // Mitte von Feld 0, Feldbreite
+  var ERREICHBAR = [0, 1, 2, 3, 4, 5];  // Felder, die der Arm bedient (die zwei hinteren liegen zu weit weg)
   var OFFEN = 13, ZU = 7;               // halbe Greiferöffnung
   var X0 = 140, Z0 = 350, M = 1.1;      // mm → Bildschirm
 
@@ -67,22 +67,21 @@
     if (g1 > 122) return null;                        // Oberarm nicht weit nach hinten kippen
     if (wx < 0 && wz < 150) return null;             // nicht durch den Sockel
     if (x < 70 && z < 150) return null;              // Greiferspitze nicht in Sockel und Schulterbock
-    if (getragen && (x < 70 || x > 345) && z < 70) return null;  // Figur nur über dem Brett absenken
+    if (getragen && (x < 100 || x > 375) && z < 70) return null; // Figur nur über dem Brett absenken
     return { a1: g1, a2: g2, a3: phi, schulter: schulter, ellbogen: ellbogen, hand: hand };
   }
 
-  // Bevorzugt den Greifer senkrecht nach unten; weicht zur Seite aus, wenn nötig.
-  var NEIGUNGEN = [-90, -80, -100, -70, -110, -60, -50, -40, -30, -20, -10, 0, 10, 20, 30];
-  function loese(x, z, phiVorher) {
-    var beste = null, besteKosten = Infinity;
-    for (var i = 0; i < NEIGUNGEN.length; i++) {
-      var phi = NEIGUNGEN[i];
-      var l = ik(x, z, phi);
-      if (!l) continue;
-      var kosten = Math.abs(phi + 90) + 0.6 * Math.abs(phi - phiVorher);
-      if (kosten < besteKosten) { besteKosten = kosten; beste = l; }
-    }
-    return beste;
+  // Greiferneigung als feste Funktion des Orts: senkrecht bis 200 mm, danach neigt
+  // sich der Greifer gleichmäßig nach vorn. Weil die Neigung nur vom Ziel abhängt
+  // (und nicht von der vorigen Stellung), bleibt die Bewegung stetig: kleine Wege
+  // der Spitze ergeben kleine Wege in allen Gelenken.
+  function neigungFuer(x) { return -90 + Math.max(0, x - 200) * 0.5; }
+  function loese(x, z) {
+    var bevorzugt = neigungFuer(x);
+    var l = ik(x, z, bevorzugt);
+    // Nur falls die Wunschneigung nicht geht: nächstgelegene mögliche Neigung suchen
+    for (var d = 1; !l && d <= 80; d++) l = ik(x, z, bevorzugt + d) || ik(x, z, bevorzugt - d);
+    return l;
   }
 
   /* ---------- Zustand ---------- */
@@ -90,7 +89,7 @@
   var phi = -90;
   var greifer = OFFEN, greiferZiel = OFFEN;
   var getragen = null;                   // Figur im Greifer
-  var loesung = loese(spitze.x, spitze.z, phi);
+  var loesung = loese(spitze.x, spitze.z);
 
   var zeiger = null;                     // Zeigerposition in mm
   var modus = "programm";                // "programm" | "folgen"
@@ -102,28 +101,55 @@
   var zahl = new Intl.NumberFormat(svg.dataset.lang === "en" ? "en-GB" : "de-DE", { maximumFractionDigits: 0 });
   function f(n) { return zahl.format(Math.round(n)).replace("-", "−"); }
 
+  /* Geglättete Gelenkwinkel: Gezeichnet wird nicht die IK-Lösung selbst, sondern
+     Winkel, die ihr mit begrenzter Geschwindigkeit folgen. So springt der Arm nie,
+     auch wenn die Lösung wechselt (andere Greiferneigung, Rand des Arbeitsraums). */
+  var glatt = loesung ? { a1: loesung.a1, a2: loesung.a2, a3: loesung.a3 } : null;
+  var MAX_GRAD_PRO_S = 180;
+  function winkelDiff(a, b) { return ((a - b + 540) % 360) - 180; }
+  function glaette(dt) {
+    if (!loesung) return;
+    if (!glatt || ruhig) { glatt = { a1: loesung.a1, a2: loesung.a2, a3: loesung.a3 }; return; }
+    var k = 1 - Math.pow(0.00002, dt / 1000);      // Zeitkonstante ca. 90 ms
+    var max = MAX_GRAD_PRO_S * dt / 1000;
+    ["a1", "a2", "a3"].forEach(function (w) {
+      var d = winkelDiff(loesung[w], glatt[w]) * k;
+      glatt[w] += Math.max(-max, Math.min(max, d));
+    });
+  }
+  // Greiferspitze aus den geglätteten Winkeln (Vorwärtskinematik)
+  function spitzeGlatt() {
+    if (!glatt) return spitze;
+    var r1 = rad(glatt.a1), r2 = rad(glatt.a2), r3 = rad(glatt.a3);
+    return {
+      x: S.x + L1 * Math.cos(r1) + L2 * Math.cos(r2) + L3 * Math.cos(r3),
+      z: S.z + L1 * Math.sin(r1) + L2 * Math.sin(r2) + L3 * Math.sin(r3)
+    };
+  }
+
   function zeichne() {
-    if (loesung) {
-      glied1.setAttribute("transform", "translate(30.4 119) rotate(" + loesung.a1.toFixed(2) + ")");
-      glied2.setAttribute("transform", "translate(116 0) rotate(" + (loesung.a2 - loesung.a1).toFixed(2) + ")");
-      glied3.setAttribute("transform", "translate(135 0) rotate(" + (loesung.a3 - loesung.a2).toFixed(2) + ")");
+    var sp = spitzeGlatt();
+    if (glatt) {
+      glied1.setAttribute("transform", "translate(30.4 119) rotate(" + glatt.a1.toFixed(2) + ")");
+      glied2.setAttribute("transform", "translate(116 0) rotate(" + (glatt.a2 - glatt.a1).toFixed(2) + ")");
+      glied3.setAttribute("transform", "translate(135 0) rotate(" + (glatt.a3 - glatt.a2).toFixed(2) + ")");
     }
     backeOben.setAttribute("transform", "translate(0 " + greifer.toFixed(2) + ")");
     backeUnten.setAttribute("transform", "translate(0 " + (-greifer).toFixed(2) + ")");
 
     figuren.forEach(function (fig) {
       var x, z;
-      if (fig === getragen) { x = spitze.x; z = spitze.z - GRIFF; }
+      if (fig === getragen) { x = sp.x; z = sp.z - GRIFF; }
       else { x = feldX(fig.feld); z = BRETT_Z; }
       fig.el.setAttribute("transform", "translate(" + x.toFixed(2) + " " + z.toFixed(2) + ")");
     });
 
-    var sx = X0 + spitze.x * M, sz = Z0 - spitze.z * M;
+    var sx = X0 + sp.x * M, sz = Z0 - sp.z * M;
     if (massX) {
       massX.setAttribute("d", "M" + X0 + " 382H" + sx.toFixed(1));
       massXEnden.setAttribute("d", "M" + X0 + " 376V388M" + sx.toFixed(1) + " 376V388");
       massXText.setAttribute("x", ((X0 + sx) / 2).toFixed(1));
-      massXText.textContent = "x " + f(spitze.x);
+      massXText.textContent = "x " + f(sp.x);
       massZ.setAttribute("d", "M" + sx.toFixed(1) + " " + Z0 + "V" + sz.toFixed(1));
     }
     if (ziel) {
@@ -131,10 +157,13 @@
       ziel.classList.toggle("ist-aktiv", !!zeigen);
       if (zeigen) ziel.setAttribute("transform", "translate(" + (X0 + zeiger.x * M).toFixed(1) + " " + (Z0 - zeiger.z * M).toFixed(1) + ")");
     }
-    if (loesung) {
+    if (glatt) {
       anzeige.forEach(function (el) {
         var w = el.dataset.armWert;
-        var v = w === "x" ? spitze.x : w === "z" ? spitze.z : loesung[w];
+        var v = w === "x" ? sp.x : w === "z" ? sp.z
+          : w === "schulter" ? glatt.a1 - NULL_1
+          : w === "ellbogen" ? (glatt.a2 - glatt.a1) - (NULL_2 - NULL_1)
+          : (glatt.a3 - glatt.a2) - (NULL_3 - NULL_2);
         el.textContent = (w === "x" || w === "z") ? f(v) : f(v) + "°";
       });
     }
@@ -142,7 +171,7 @@
 
   /* ---------- Bewegung ---------- */
   function setzeSpitze(x, z) {
-    var l = loese(x, z, phi);
+    var l = loese(x, z);
     if (!l) {
       // Nicht erreichbar: so weit wie möglich in Richtung Ziel fahren, notfalls nur
       // waagerecht oder nur senkrecht (gleitet so an der Grenze des Arbeitsraums entlang)
@@ -151,7 +180,7 @@
         var zx = wege[w][0], zz = wege[w][1], unten = 0, oben = 1, gut = null;
         for (var i = 0; i < 12; i++) {
           var mitte = (unten + oben) / 2;
-          var probe = loese(spitze.x + (zx - spitze.x) * mitte, spitze.z + (zz - spitze.z) * mitte, phi);
+          var probe = loese(spitze.x + (zx - spitze.x) * mitte, spitze.z + (zz - spitze.z) * mitte);
           if (probe) { unten = mitte; gut = probe; } else oben = mitte;
         }
         if (gut && unten > 0.002) {
@@ -324,6 +353,7 @@
 
     var g = ruhig ? 1 : 1 - Math.pow(0.0005, dt / 1000);
     greifer += (greiferZiel - greifer) * g;
+    glaette(dt);
 
     zeichne();
 
