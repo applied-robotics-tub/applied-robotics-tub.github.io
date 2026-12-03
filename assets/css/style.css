@@ -561,3 +561,134 @@ mark.ph { padding: 0 .2em; }
 .arm3d__bedienung .messwerte { border-bottom: 0; padding-bottom: 0; }
 .arm3d__knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; }
 .arm3d__knoepfe [aria-pressed="true"] { border-color: var(--signal); }
+/* 3D-Arm auf der Bühne der Startseite: Die 3D-Fläche ist größer als der Rahmen und
+   durchsichtig. Boden und Schatten laufen über den Rahmen hinaus, Text bleibt bedienbar. */
+.arm3d--buehne { position: relative; margin-bottom: 0; }
+.arm3d--buehne .arm3d__rahmen { aspect-ratio: 1 / 1; overflow: visible; }
+.arm3d--buehne .arm3d__ersatz { display: grid; place-items: end center; height: 100%; transition: opacity 450ms ease-out; }
+.arm3d--buehne.arm3d--bereit .arm3d__ersatz { opacity: 0; }   /* Zeichnung blendet aus, während das 3D-Bild einblendet */
+.arm3d--buehne .arm3d__ersatz[hidden] { display: none; }
+.arm3d--buehne .arm3d__flaeche {
+  position: absolute; z-index: 1; inset: -2rem calc(-1 * var(--rand)) -5rem; width: auto; height: auto;
+  opacity: 0; transition: opacity 700ms ease-out;
+  /* Ränder weich ausblenden, damit Boden und Lichtkegel nicht an einer Kante enden */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+.arm3d--buehne.arm3d--bereit .arm3d__flaeche { opacity: 1; }
+.arm3d--buehne .arm3d__flaeche canvas { position: absolute; inset: 0; }
+.arm3d--buehne figcaption, .buehne__text { position: relative; z-index: 2; }
+/* Beide Bildunterschriften liegen übereinander und reservieren ihren Platz: kein Sprung beim Tausch 2D gegen 3D */
+.arm3d--buehne .messwerte div[hidden] { display: none; }   /* „Basis“ gibt es nur im 3D-Bild */
+.arm3d__texte { display: grid; }
+.arm3d__texte > p { grid-area: 1 / 1; }
+.arm3d__texte > p[hidden] { display: block; visibility: hidden; }
+@media (min-width: 40rem) { .arm3d--buehne .arm3d__rahmen { aspect-ratio: 3 / 2; } }
+@media (min-width: 64rem) {
+  .arm3d--buehne .arm3d__rahmen { aspect-ratio: 10 / 9; }
+  .arm3d--buehne .arm3d__flaeche {
+    inset: -5.5rem calc(-1 * var(--rand)) -7rem -30%;
+    -webkit-mask-image: linear-gradient(to right, transparent 2%, #000 24%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 84%, transparent);
+    mask-image: linear-gradient(to right, transparent 2%, #000 24%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 84%, transparent);
+  }
+}
+
+/* ---------- Arbeitsraum (Projektseite Schachroboter, Draufsicht) ---------- */
+.raum { display: grid; gap: 1.25rem 2rem; grid-template-areas: "wahl" "bild" "daten" "text"; }
+.raum__wahl { grid-area: wahl; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .875rem; }
+.raum__wahl[hidden] { display: none; }
+.raum__wahl-name { flex-basis: 100%; font-size: .8125rem; color: var(--text-leise); }
+.raum__knopf {
+  font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-leise); cursor: pointer;
+  background: none; border: 1px solid var(--linie); border-radius: 2px; padding: .4rem .75rem;
+  transition: transform 120ms ease-out;
+}
+.raum__knopf:hover { color: var(--text); border-color: var(--text-leise); }
+.raum__knopf:active { transform: translateY(1px); }
+.raum__knopf[aria-pressed="true"] { color: var(--hintergrund); background: var(--text); border-color: var(--text); }
+.raum__zeichnung { grid-area: bild; min-width: 0; max-width: 38rem; }
+.raum__zeichnung .messwerte { margin-top: .875rem; font-size: .875rem; color: var(--text-leise); }
+.raum__wert-feld { min-width: 2ch; text-align: left; }
+.raum__wert-greifer { min-width: 9ch; text-align: left; }
+.raum__daten { grid-area: daten; min-width: 0; display: grid; gap: 1.5rem 2rem; align-content: start; }
+.raum__unterschrift { grid-area: text; margin-top: 0; }
+.raum__unterschrift .zeichnung__text { margin-top: 0; }
+@media (min-width: 40rem) and (max-width: 69.99rem) {
+  .raum__daten { grid-template-columns: 1fr 1fr; align-items: end; }
+}
+@media (min-width: 70rem) {
+  .raum { grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "bild wahl" "bild daten" "text text"; }
+  .raum__zeichnung { max-width: none; }
+}
+
+.raum__bild { display: block; width: 100%; height: auto; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.raum--aktiv .raum__bild { cursor: crosshair; }
+.raum__bild *, .raum__skizze *, .raum__legende svg * { vector-effect: non-scaling-stroke; }
+.raum__ring { fill: var(--text); fill-opacity: .06; }
+.raum__raster { fill: none; stroke: var(--text-leise); stroke-opacity: .34; stroke-width: 1; stroke-dasharray: 1 4; }
+.raum__achse { fill: none; stroke: var(--text-leise); stroke-width: 1; stroke-dasharray: 10 3 2 3; opacity: .6; }
+.raum__grenze { fill: none; stroke: var(--text-leise); stroke-width: 1.25; }
+.raum__name {
+  fill: var(--text-leise); font: 500 12px var(--schrift); font-variant-numeric: tabular-nums; text-anchor: middle;
+  paint-order: stroke; stroke: var(--hintergrund); stroke-width: 3px; stroke-linejoin: round;
+}
+.raum__name--links { text-anchor: start; }
+.raum__name--rechts { text-anchor: end; }
+.raum__name--bogen { letter-spacing: .04em; }
+.raum__feld { fill: none; stroke: var(--linie); stroke-width: 1; }
+.raum__feld--hell.ist-greifbar { fill: var(--text); fill-opacity: .82; }
+.raum__feld--dunkel.ist-greifbar { fill: var(--text-leise); fill-opacity: .42; }
+.raum__schraffur { fill: none; stroke: var(--text-leise); stroke-width: 1; opacity: .5; }
+.raum__brettrand { fill: none; stroke: var(--text-leise); stroke-width: 1.25; }
+.raum__mass { fill: none; stroke: var(--text-leise); stroke-width: 1; }
+.raum__sockel rect { fill: var(--hintergrund); stroke: var(--text-leise); stroke-width: 1; }
+.raum__teil, .raum__teil > * { fill: var(--hintergrund); stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
+.raum__detail { fill: none; stroke: var(--text-leise); stroke-width: 1; }
+.raum__gelenk { fill: var(--hintergrund); stroke: var(--signal); stroke-width: 1.75; }
+.raum__gelenkachse { fill: none; stroke: var(--signal); stroke-width: 1.75; }
+.raum__kreuz { fill: none; stroke: var(--text-leise); stroke-width: 1; }
+.raum__ziel circle, .raum__ziel path { fill: none; stroke: var(--signal); stroke-width: 1.5; }
+@media (max-width: 39.99rem) {
+  .raum__bild .raum__name { font-size: 19px; }
+  .raum__bild .raum__name--bogen { font-size: 17px; }
+}
+
+.raum__legende { list-style: none; padding: 0; margin: .625rem 0 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: .8125rem; color: var(--text-leise); }
+.raum__legende li { display: flex; align-items: center; gap: .5rem; }
+.raum__legende svg { width: .875rem; height: .875rem; flex: none; }
+
+.raum__kern, .raum__neigung { min-width: 0; }
+.raum__zahl { margin: 0 0 1.25rem; font-size: .9375rem; line-height: 1.35; color: var(--text-leise); }
+.raum__zahl strong {
+  display: block; color: var(--text); font-size: clamp(3.75rem, 9vw, 5.25rem); font-weight: 700; font-stretch: 72%;
+  line-height: .9; letter-spacing: -.01em; font-variant-numeric: tabular-nums; margin-bottom: .375rem;
+}
+.raum__tabelle { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.raum__tabelle th, .raum__tabelle td { padding: .55rem 0; border-top: 1px solid var(--linie); text-align: left; font-weight: 400; vertical-align: baseline; }
+.raum__tabelle th + td, .raum__tabelle th + th { padding-inline: .75rem; width: 100%; }
+.raum__tabelle td:last-child, .raum__tabelle th:last-child { text-align: right; white-space: nowrap; }
+.raum__tabelle thead th { border-top: 0; padding-top: 0; font-size: .8125rem; color: var(--text-leise); }
+.raum__tabelle tbody tr { color: var(--text-leise); }
+.raum__tabelle tbody th { white-space: nowrap; }
+.raum__tabelle tbody tr.ist-aktiv { color: var(--text); }
+.raum__tabelle tbody tr.ist-aktiv th, .raum__tabelle tbody tr.ist-aktiv td { font-weight: 600; }
+.raum__marke { display: block; font-size: .75rem; font-weight: 400; color: var(--text-leise); }
+.raum__anteil { display: flex; align-items: center; gap: .625rem; }
+.raum__anteil span { min-width: 2ch; text-align: right; }
+.raum__balken { flex: 1 1 0; width: 0; min-width: 1.5rem; height: 6px; display: block; }
+.raum__balken-spur { fill: var(--linie); }
+.raum__balken-wert { fill: var(--text-leise); }
+.ist-aktiv .raum__balken-wert { fill: var(--text); }
+
+.raum__neigung { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: .75rem 1rem; align-items: end; }
+.raum__skizze { display: block; width: 100%; height: auto; }
+.raum__brettkoerper { fill: var(--flaeche); stroke: var(--text-leise); stroke-width: 1; }
+.raum__brettfeld { fill: var(--text-leise); opacity: .55; }
+.raum__schraffurlinie { fill: none; stroke: var(--linie); stroke-width: 1; }
+.raum__winkelbogen { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.raum__winkel { margin: 0 0 .25rem; font-size: .8125rem; line-height: 1.4; color: var(--text-leise); }
+.raum__winkel strong { display: block; color: var(--text); font-size: 2rem; font-weight: 700; font-stretch: 72%; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: .125rem; }
+.raum__winkel span { display: block; }
+.raum__winkel-text { grid-column: 1 / -1; margin: 0; font-size: .8125rem; line-height: 1.45; color: var(--text-leise); }

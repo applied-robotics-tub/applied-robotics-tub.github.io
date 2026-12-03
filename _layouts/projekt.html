@@ -48,6 +48,15 @@ layout: default
   </section>
   {%- endif %}
 
+  {%- if p.arbeitsraum and p.arbeitsraum.groessen.size > 0 %}
+  <section class="abschnitt" aria-labelledby="raum-titel">
+    <h2 id="raum-titel" class="abschnitt__titel">{{ t.raum_abschnitt }}</h2>
+    <div class="abschnitt__inhalt">
+      {% include arbeitsraum.html daten=p.arbeitsraum %}
+    </div>
+  </section>
+  {%- endif %}
+
   {%- if p.bild and p.bild != "" %}
   <div class="abschnitt abschnitt--ohne-titel projektfoto">
     <figure class="abschnitt__inhalt">

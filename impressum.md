@@ -56,3 +56,9 @@ Projektbild „Linienfolger": Celesta IITPatna,
 Ausschnitt, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 Der hier gezeigte Ausschnitt steht unter derselben Lizenz. Das Bild zeigt
 nicht unseren eigenen Roboter.
+
+3D-Modell des Roboterarms (Startseite): SO-101 von TheRobotStudio,
+[SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100),
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+Für diese Website vereinfacht und neu eingefärbt, siehe
+[Hinweis zum Modell](/assets/modell/LIZENZ.txt).

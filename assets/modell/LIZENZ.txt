@@ -5,5 +5,6 @@ Quelle: TheRobotStudio, SO-ARM100, https://github.com/TheRobotStudio/SO-ARM100
 Lizenz: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
 
 Änderungen: Alle Teile zu einer Datei mit Gelenkbaum zusammengefasst
-(werkzeuge/arm3d/export_glb.py), mit gltfpack auf etwa 4 % der Dreiecke
-vereinfacht und quantisiert. Farben vereinfacht.
+(werkzeuge/arm3d/export_glb.py), mit gltfpack auf etwa 10 % der Dreiecke
+vereinfacht und quantisiert. Farben vereinfacht; auf der Website werden die
+Teile neu eingefärbt und die Flächennormalen neu berechnet.

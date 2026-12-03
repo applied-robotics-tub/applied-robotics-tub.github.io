@@ -24,6 +24,15 @@ farbschema_umschalter: false
 # false = läuft nur als Animation (aktueller Stand), true = interaktiv.
 arm_interaktiv: false
 
+# Roboterarm auf der Startseite als 3D-Modell?
+# true  = 3D-Modell in Bewegung; die 2D-Zeichnung steht nur, bis es geladen
+#         ist, und bleibt auf Geräten ohne WebGL.
+# false = nur die 2D-Zeichnung.
+arm_3d: true
+# Farbe des 3D-Arms: "hell" (helle Druckteile, hebt sich am besten ab)
+# oder "dunkel" (schwarz wie PETG-CF, mit feinen hellen Kanten).
+arm_3d_stil: "hell"
+
 # Hauptsprache
 lang: de
 

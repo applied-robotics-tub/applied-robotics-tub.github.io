@@ -46,6 +46,36 @@ system:
     text: "6 × Feetech STS3215 über USB"
     text_en: "6 × Feetech STS3215 via USB"
 
+# Arbeitsraum-Zeichnung (Draufsicht). Zahlen aus der Brett-Analyse
+# (demos/demo_schach.py, Ergebnis in outputs/planung/schach_analyse.json).
+#   ring_innen, ring_aussen: Abstand von der Drehachse in mm, in dem der
+#                            Greifer senkrecht von oben greifen kann
+#   brett_abstand:           Drehachse bis zur nahen Brettkante in mm
+#   greifhoehe:              Höhe der Greiferspitze beim Greifen in mm
+#   groessen:                je Feldgröße (mm) die Zahl senkrecht greifbarer
+#                            Felder und der Anstellwinkel am schlechtesten
+#                            Feld (-90 wäre senkrecht von oben)
+# Abschnitt ausblenden: den ganzen Block "arbeitsraum:" löschen.
+arbeitsraum:
+  ring_innen: 80
+  ring_aussen: 260
+  brett_abstand: 90
+  greifhoehe: 25
+  schlechtestes_feld: "a8"
+  groessen:
+    - feld: 30
+      erreichbar: 44
+      winkel: -66.2
+      empfohlen: true
+    - feld: 35
+      erreichbar: 36
+      winkel: -50.9
+    - feld: 40
+      erreichbar: 30
+      winkel: -30.6
+  hinweis: "Deshalb planen wir mit einem kleinen Brett: Ein Turnierbrett mit 50 mm Feldern ist für diesen Arm zu groß."
+  hinweis_en: "That is why we are planning with a small board: a tournament board with 50 mm squares is too large for this arm."
+
 # Datenblatt: Bezeichnung und Wert
 datenblatt:
   - bezeichnung: "Arm"

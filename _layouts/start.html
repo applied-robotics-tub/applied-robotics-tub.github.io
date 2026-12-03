@@ -19,6 +19,9 @@ layout: default
         {% include mailbox.html label=page.knopf_mail %}
       </div>
     </div>
+    {%- if site.arm_3d %}
+    {% include arm3d.html %}
+    {%- else %}
     <figure class="zeichnung zeichnung--buehne">
       <div class="zeichnung__rahmen">
         {% include arm.html %}
@@ -26,6 +29,7 @@ layout: default
       </div>
       {% include arm-anzeige.html %}
     </figure>
+    {%- endif %}
   </div>
   <dl class="steckbrief steckbrief--leiste">
     {%- for zeile in page.steckbrief %}

@@ -1,0 +1,192 @@
+{%- comment -%}
+  Arbeitsraum des Roboterarms von oben (Projektseite Schachroboter).
+  Zeigt den Ring um die Drehachse, in dem der Greifer senkrecht von oben
+  greifen kann, und welche Felder des Schachbretts darin liegen.
+  Die Zahlen stehen im Front Matter des Projekts unter "arbeitsraum:".
+  assets/js/arbeitsraum.js bewegt die Zeichnung und schaltet die Feldgröße um.
+  Ohne JavaScript bleibt das Standbild für 30 mm Feldgröße stehen (die Pfade
+  im Abschnitt "Standbild" sind dafür fest eingetragen), die Tabelle zeigt
+  trotzdem alle Größen.
+  Koordinaten in der Zeichnung: Ursprung in der Drehachse, vorn ist oben,
+  1 Einheit = 1 mm.
+  Aufruf: {% include arbeitsraum.html daten=p.arbeitsraum %}
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.texte[lang] -%}
+{%- assign rd = include.daten -%}
+{%- assign raum_erste = rd.groessen | first -%}
+{%- assign raum_aussen2 = rd.ring_aussen | times: 2 -%}
+{%- assign raum_innen2 = rd.ring_innen | times: 2 -%}
+{%- capture raum_w -%}{{ raum_erste.winkel | replace: "-", "−" }}{%- endcapture -%}
+{%- if lang == "de" -%}{%- assign raum_w = raum_w | replace: ".", "," -%}{%- endif -%}
+{%- comment -%} Platzhalter hier ersetzen, nicht in der Ausgabe: Eine geschweifte Klammer zu innerhalb der doppelten Klammern beendet in Liquid die Ausgabe. {%- endcomment -%}
+{%- assign raum_spalte_winkel = t.raum_spalte_winkel | replace: "{feld}", rd.schlechtestes_feld -%}
+{%- assign raum_neigung_titel = t.raum_neigung_titel | replace: "{feld}", rd.schlechtestes_feld -%}
+{%- assign raum_neigung_bild = t.raum_neigung_bild | replace: "{feld}", rd.schlechtestes_feld -%}
+{%- assign raum_unterschrift = t.raum_unterschrift | replace: "{innen}", rd.ring_innen | replace: "{aussen}", rd.ring_aussen -%}
+<figure class="zeichnung raum" data-raum data-lang="{{ lang }}"
+        data-ring-innen="{{ rd.ring_innen }}" data-ring-aussen="{{ rd.ring_aussen }}"
+        data-abstand="{{ rd.brett_abstand }}" data-greifhoehe="{{ rd.greifhoehe }}"
+        data-groessen="{% for g in rd.groessen %}{{ g.feld }}:{{ g.erreichbar }}:{{ g.winkel }}{% unless forloop.last %};{% endunless %}{% endfor %}"
+        data-text-senkrecht="{{ t.raum_senkrecht | escape }}" data-text-geneigt="{{ t.raum_geneigt | escape }}"
+        data-text-status="{{ t.raum_status | escape }}">
+
+  <div class="raum__wahl" role="group" aria-label="{{ t.raum_feldgroesse | escape }}" data-raum-zeigen hidden>
+    <span class="raum__wahl-name" aria-hidden="true">{{ t.raum_feldgroesse }}</span>
+    {%- for g in rd.groessen %}
+    <button class="raum__knopf" type="button" data-raum-feld aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ g.feld }} mm</button>
+    {%- endfor %}
+  </div>
+
+  <div class="raum__zeichnung">
+    <div class="zeichnung__rahmen">
+      <svg class="raum__bild" viewBox="-300 -490 600 585" role="img" aria-labelledby="raum-bild-titel raum-bild-beschr" data-raum-bild>
+        <title id="raum-bild-titel">{{ t.raum_titel }}</title>
+        <desc id="raum-bild-beschr">{{ t.raum_beschreibung }}</desc>
+        <defs>
+          <path id="raum-bogen" d="M-242.3 42.7A246 246 0 0 1 -182.8 -164.6"/>
+        </defs>
+
+        <!-- Ring, in dem der Greifer senkrecht greifen kann -->
+        <path class="raum__ring" fill-rule="evenodd" d="M-{{ rd.ring_aussen }} 0a{{ rd.ring_aussen }} {{ rd.ring_aussen }} 0 1 0 {{ raum_aussen2 }} 0a{{ rd.ring_aussen }} {{ rd.ring_aussen }} 0 1 0 -{{ raum_aussen2 }} 0ZM-{{ rd.ring_innen }} 0a{{ rd.ring_innen }} {{ rd.ring_innen }} 0 1 0 {{ raum_innen2 }} 0a{{ rd.ring_innen }} {{ rd.ring_innen }} 0 1 0 -{{ raum_innen2 }} 0Z"/>
+
+        <!-- Polarraster: Kreise alle 50 mm, Strahlen alle 15 Grad -->
+        <g class="raum__raster">
+          <circle r="50"/><circle r="100"/><circle r="150"/><circle r="200"/><circle r="250"/><circle r="300"/><circle r="350"/><circle r="400"/><circle r="450"/><circle r="500"/><circle r="550"/>
+          <path d="M48.3 12.9L618.2 165.6M43.3 25L554.3 320M35.4 35.4L452.5 452.5M25 43.3L320 554.3M12.9 48.3L165.6 618.2M-12.9 48.3L-165.6 618.2M-25 43.3L-320 554.3M-35.4 35.4L-452.5 452.5M-43.3 25L-554.3 320M-48.3 12.9L-618.2 165.6M-48.3 -12.9L-618.2 -165.6M-43.3 -25L-554.3 -320M-35.4 -35.4L-452.5 -452.5M-25 -43.3L-320 -554.3M-12.9 -48.3L-165.6 -618.2M12.9 -48.3L165.6 -618.2M25 -43.3L320 -554.3M35.4 -35.4L452.5 -452.5M43.3 -25L554.3 -320M48.3 -12.9L618.2 -165.6"/>
+        </g>
+        <path class="raum__achse" d="M-300 0H300M0 95V-490"/>
+        <circle class="raum__grenze" r="{{ rd.ring_aussen }}"/>
+        <circle class="raum__grenze" r="{{ rd.ring_innen }}"/>
+        <g aria-hidden="true">
+          <text class="raum__name raum__name--links" x="{{ rd.ring_innen | plus: 6 }}" y="-6">r {{ rd.ring_innen }}</text>
+          <text class="raum__name raum__name--rechts" x="{{ rd.ring_aussen | minus: 6 }}" y="-6">r {{ rd.ring_aussen }}</text>
+          <text class="raum__name raum__name--bogen"><textPath href="#raum-bogen" startOffset="50%">{{ t.raum_ring }}</textPath></text>
+        </g>
+
+        <!-- Brett. Standbild für 30 mm Feldgröße; arbeitsraum.js baut es neu auf. -->
+        <g data-raum-brett aria-hidden="true">
+          <path class="raum__feld" d="M-120 -90H120M-120 -90V-330M-120 -120H120M-90 -90V-330M-120 -150H120M-60 -90V-330M-120 -180H120M-30 -90V-330M-120 -210H120M0 -90V-330M-120 -240H120M30 -90V-330M-120 -270H120M60 -90V-330M-120 -300H120M90 -90V-330M-120 -330H120M120 -90V-330"/>
+          <path class="raum__feld raum__feld--hell ist-greifbar" d="M-90 -120h30v30h-30zM-30 -120h30v30h-30zM30 -120h30v30h-30zM90 -120h30v30h-30zM-120 -150h30v30h-30zM-60 -150h30v30h-30zM0 -150h30v30h-30zM60 -150h30v30h-30zM-90 -180h30v30h-30zM-30 -180h30v30h-30zM30 -180h30v30h-30zM90 -180h30v30h-30zM-120 -210h30v30h-30zM-60 -210h30v30h-30zM0 -210h30v30h-30zM60 -210h30v30h-30zM-90 -240h30v30h-30zM-30 -240h30v30h-30zM30 -240h30v30h-30zM90 -240h30v30h-30zM-60 -270h30v30h-30zM0 -270h30v30h-30z"/>
+          <path class="raum__feld raum__feld--dunkel ist-greifbar" d="M-120 -120h30v30h-30zM-60 -120h30v30h-30zM0 -120h30v30h-30zM60 -120h30v30h-30zM-90 -150h30v30h-30zM-30 -150h30v30h-30zM30 -150h30v30h-30zM90 -150h30v30h-30zM-120 -180h30v30h-30zM-60 -180h30v30h-30zM0 -180h30v30h-30zM60 -180h30v30h-30zM-90 -210h30v30h-30zM-30 -210h30v30h-30zM30 -210h30v30h-30zM90 -210h30v30h-30zM-120 -240h30v30h-30zM-60 -240h30v30h-30zM0 -240h30v30h-30zM60 -240h30v30h-30zM-30 -270h30v30h-30zM30 -270h30v30h-30z"/>
+          <path class="raum__schraffur" d="M-90 -260L-80 -270M-90 -250L-70 -270M-90 -240L-60 -270M-80 -240L-60 -260M-70 -240L-60 -250M90 -260L100 -270M90 -250L110 -270M90 -240L120 -270M100 -240L120 -260M110 -240L120 -250M-120 -290L-110 -300M-120 -280L-100 -300M-120 -270L-90 -300M-110 -270L-90 -290M-100 -270L-90 -280M-60 -290L-50 -300M-60 -280L-40 -300M-60 -270L-30 -300M-50 -270L-30 -290M-40 -270L-30 -280M0 -290L10 -300M0 -280L20 -300M0 -270L30 -300M10 -270L30 -290M20 -270L30 -280M60 -290L70 -300M60 -280L80 -300M60 -270L90 -300M70 -270L90 -290M80 -270L90 -280M-90 -320L-80 -330M-90 -310L-70 -330M-90 -300L-60 -330M-80 -300L-60 -320M-70 -300L-60 -310M-30 -320L-20 -330M-30 -310L-10 -330M-30 -300L0 -330M-20 -300L0 -320M-10 -300L0 -310M30 -320L40 -330M30 -310L50 -330M30 -300L60 -330M40 -300L60 -320M50 -300L60 -310M90 -320L100 -330M90 -310L110 -330M90 -300L120 -330M100 -300L120 -320M110 -300L120 -310"/>
+          <rect class="raum__brettrand" x="-120" y="-330" width="240" height="240"/>
+          <text class="raum__name" x="-105" y="-339">a</text><text class="raum__name" x="-75" y="-339">b</text><text class="raum__name" x="-45" y="-339">c</text><text class="raum__name" x="-15" y="-339">d</text><text class="raum__name" x="15" y="-339">e</text><text class="raum__name" x="45" y="-339">f</text><text class="raum__name" x="75" y="-339">g</text><text class="raum__name" x="105" y="-339">h</text>
+          <text class="raum__name" x="-132" y="-101">1</text><text class="raum__name" x="-132" y="-131">2</text><text class="raum__name" x="-132" y="-161">3</text><text class="raum__name" x="-132" y="-191">4</text><text class="raum__name" x="-132" y="-221">5</text><text class="raum__name" x="-132" y="-251">6</text><text class="raum__name" x="-132" y="-281">7</text><text class="raum__name" x="-132" y="-311">8</text>
+          <path class="raum__mass" d="M124 -90H144M138 0V-90M133 0H143"/>
+          <text class="raum__name raum__name--links" x="146" y="-41">90</text>
+        </g>
+
+        <!-- Sockel und Arm, von oben -->
+        <g class="raum__sockel">
+          <rect x="-38" y="-42" width="76" height="84" rx="3"/>
+          <rect x="-30" y="-34" width="60" height="68" rx="4"/>
+        </g>
+        <circle class="raum__teil" r="24"/>
+        <g data-raum-arm transform="rotate(-18.4)">
+          <rect class="raum__teil" data-raum-hand x="-8" y="-340" width="16" height="84.2" rx="8"/>
+          <rect class="raum__teil" data-raum-oberarm x="-14" y="-143.2" width="28" height="126.8" rx="14"/>
+          <rect class="raum__teil" data-raum-unterarm x="-12" y="-275.8" width="24" height="158.6" rx="12"/>
+          <rect class="raum__detail" data-raum-detail-oberarm x="-8" y="-99.6" width="16" height="39.5" rx="2"/>
+          <rect class="raum__detail" data-raum-detail-unterarm x="-6.5" y="-223.4" width="13" height="53.8" rx="2"/>
+          <path class="raum__gelenkachse" d="M-17 -30.4H17"/>
+          <path class="raum__gelenkachse" data-raum-achse-ellbogen d="M-15 -129.2H15"/>
+          <path class="raum__gelenkachse" data-raum-achse-hand d="M-12 -263.8H12"/>
+          <g class="raum__ziel" data-raum-ziel transform="translate(0 -332)">
+            <circle r="7"/>
+            <path d="M-13 0H-4M4 0H13M0 -13V-4M0 4V13"/>
+          </g>
+        </g>
+        <circle class="raum__gelenk" r="9"/>
+        <path class="raum__kreuz" d="M-5 0H5M0 -5V5"/>
+      </svg>
+      <p class="zeichnung__kopf" aria-hidden="true"><span>AR-02</span><span>SO-101</span><span>{{ t.raum_ansicht }} · {{ t.arm_masse }}</span></p>
+    </div>
+
+    <dl class="messwerte" aria-hidden="true">
+      <div><dt>{{ t.raum_feld }}</dt><dd class="raum__wert-feld" data-raum-wert="feld">{{ rd.schlechtestes_feld }}</dd></div>
+      <div><dt>{{ t.raum_abstand }}</dt><dd data-raum-wert="abstand">332</dd></div>
+      <div><dt>{{ t.raum_schwenk }}</dt><dd data-raum-wert="schwenk">18°</dd></div>
+      <div><dt>{{ t.raum_greifer }}</dt><dd class="raum__wert-greifer" data-raum-wert="greifer">{{ t.raum_geneigt }}</dd></div>
+    </dl>
+    <ul class="raum__legende">
+      <li><svg viewBox="0 0 14 14" aria-hidden="true"><rect class="raum__feld raum__feld--hell ist-greifbar" x=".5" y=".5" width="13" height="13"/></svg>{{ t.raum_legende_greifbar }}</li>
+      <li><svg viewBox="0 0 14 14" aria-hidden="true"><rect class="raum__feld" x=".5" y=".5" width="13" height="13"/><path class="raum__schraffur" d="M.5 5L5 .5M.5 9.5L9.5 .5M.5 13.5L13.5 .5M5 13.5L13.5 5M9.5 13.5L13.5 9.5"/></svg>{{ t.raum_legende_fern }}</li>
+    </ul>
+  </div>
+
+  <div class="raum__daten">
+    <div class="raum__kern">
+      <p class="raum__zahl"><strong data-raum-zahl>{{ raum_erste.erreichbar }}</strong> {{ t.raum_von_feldern }}</p>
+      <p class="sr-only" role="status" data-raum-status></p>
+
+      <table class="raum__tabelle">
+        <caption class="sr-only">{{ t.raum_tabelle }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ t.raum_feldgroesse }}</th>
+            <th scope="col">{{ t.raum_spalte_greifbar }}</th>
+            <th scope="col">{{ raum_spalte_winkel }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for g in rd.groessen %}
+          {%- capture raum_gw -%}{{ g.winkel | replace: "-", "−" }}{%- endcapture -%}
+          {%- if lang == "de" -%}{%- assign raum_gw = raum_gw | replace: ".", "," -%}{%- endif %}
+          <tr data-raum-zeile{% if forloop.first %} class="ist-aktiv"{% endif %}>
+            <th scope="row">{{ g.feld }} mm{% if g.empfohlen %} <span class="raum__marke">{{ t.raum_empfohlen }}</span>{% endif %}</th>
+            <td>
+              <span class="raum__anteil">
+                <svg class="raum__balken" viewBox="0 0 64 4" preserveAspectRatio="none" aria-hidden="true"><rect class="raum__balken-spur" width="64" height="4"/><rect class="raum__balken-wert" width="{{ g.erreichbar }}" height="4"/></svg>
+                <span>{{ g.erreichbar }}</span>
+              </span>
+            </td>
+            <td>{{ raum_gw }}°</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="raum__neigung">
+      <svg class="raum__skizze" viewBox="20 0 180 126" role="img" aria-label="{{ raum_neigung_bild | escape }}">
+        <!-- Seitenansicht am schlechtesten Feld: Tisch, Brettkante, Figur, Greifer -->
+        <g transform="translate(150 100) scale(.62 -.62)">
+          <path class="raum__mass" d="M-215 -26H82"/>
+          <path class="raum__schraffurlinie" d="M-200 -26l-10 -10M-170 -26l-10 -10M-140 -26l-10 -10M-110 -26l-10 -10M-80 -26l-10 -10M-50 -26l-10 -10M-20 -26l-10 -10M10 -26l-10 -10M40 -26l-10 -10M70 -26l-10 -10"/>
+          <rect class="raum__brettkoerper" x="-215" y="-26" width="230" height="8"/>
+          <path class="raum__brettfeld" d="M-45 -22h30v4h-30zM-105 -22h30v4h-30zM-165 -22h30v4h-30z"/>
+          <g class="raum__teil" transform="translate(0 -18)">
+            <path d="M-11 0H11V4H8L4.5 20H6.5V23H-6.5V20H-4.5L-8 4H-11Z"/><circle cx="0" cy="28.5" r="5.5"/>
+          </g>
+        </g>
+        <g transform="translate(150 100)">
+          <!-- Winkelmesser: 0° waagerecht, −90° senkrecht von oben -->
+          <path class="raum__mass" d="M-70 0A70 70 0 0 1 0 -70M-70 0L-76 0M-67.6 -18.1L-73.4 -19.7M-60.6 -35L-65.8 -38M-49.5 -49.5L-53.7 -53.7M-35 -60.6L-38 -65.8M-18.1 -67.6L-19.7 -73.4M0 -70L0 -76"/>
+          <path class="raum__achse" d="M0 0V-88M0 0H-78"/>
+          <text class="raum__name raum__name--rechts" x="-83" y="4" aria-hidden="true">0°</text>
+          <text class="raum__name raum__name--links" x="6" y="-80" aria-hidden="true">−90°</text>
+          <path class="raum__winkelbogen" data-raum-bogen d="M-34 0A34 34 0 0 1 -13.7 -31.1"/>
+          <g data-raum-greifer transform="rotate({{ raum_erste.winkel | times: -1 }}) scale(.62)">
+            <path class="raum__achse" d="M-215 0H0"/>
+            <rect class="raum__teil" x="-169.4" y="-9" width="82" height="18" rx="9"/>
+            <path class="raum__teil" d="M-89.4 -11H-75.4V11H-89.4Z"/>
+            <path class="raum__teil" d="M-75.4 6H0V8.5L-69.4 11.5H-75.4Z"/>
+            <path class="raum__teil" d="M-75.4 -6H0V-8.5L-69.4 -11.5H-75.4Z"/>
+            <circle class="raum__gelenk" cx="-159.4" cy="0" r="6"/>
+          </g>
+        </g>
+      </svg>
+      <p class="raum__winkel">
+        <span>{{ raum_neigung_titel }}</span>
+        <strong data-raum-winkel>{{ raum_w }}°</strong>
+      </p>
+      <p class="raum__winkel-text">{{ t.raum_neigung_text }}</p>
+    </div>
+  </div>
+
+  <figcaption class="zeichnung__unterschrift raum__unterschrift">
+    <p class="zeichnung__text">{{ raum_unterschrift }}{% if rd.hinweis %} {% include feld.html obj=rd f="hinweis" %}{% endif %} <span class="zeichnung__hinweis" data-raum-hinweis data-raum-zeigen hidden data-touch="{{ t.raum_hinweis_touch | escape }}">{{ t.raum_hinweis }}</span></p>
+  </figcaption>
+</figure>
+<script src="{{ '/assets/js/arbeitsraum.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

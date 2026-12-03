@@ -9,7 +9,7 @@ permalink: /labor/arm-3d/
 lang: de
 titel: "Labor: Roboterarm in 3D"
 noindex: true
-einleitung: "Prototyp. Der Arm spielt die ersten Züge einer Italienischen Partie und danach rückwärts zurück. Ziehen mit der Maus dreht die Ansicht, das Mausrad zoomt; auf dem Handy mit zwei Fingern."
+einleitung: "Prototyp. Der Arm spielt sechs Mattbilder im Wechsel nach: Narrenmatt, Schäfermatt, Seekadettenmatt, Blackburne-Shilling-Gambit, Grundreihenmatt und ersticktes Matt. Ziehen mit der Maus dreht die Ansicht, das Mausrad zoomt; auf dem Handy mit zwei Fingern."
 ---
 
 <div class="arm3d" data-arm3d data-modell="{{ '/assets/modell/so101.glb' | relative_url }}">
@@ -40,5 +40,5 @@ einleitung: "Prototyp. Der Arm spielt die ersten Züge einer Italienischen Parti
 3D-Modell: SO-101 von TheRobotStudio
 ([SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100)), Lizenz
 [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), für die Website
-vereinfacht (etwa 4 % der Dreiecke). Gelenkwinkel werden live im Browser
+vereinfacht (etwa 10 % der Dreiecke). Gelenkwinkel werden live im Browser
 berechnet (inverse Kinematik über die Gelenkkette des URDF-Modells).

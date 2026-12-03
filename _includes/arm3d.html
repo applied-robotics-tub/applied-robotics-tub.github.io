@@ -1,0 +1,41 @@
+{%- comment -%}
+  Bühne der Startseite: der Roboterarm SO-101 als 3D-Modell in Bewegung.
+  Zuerst steht die 2D-Zeichnung (arm.html) da. assets/js/arm3d-lader.js lädt
+  danach das 3D-Skript und das Modell nach; sobald beides da ist, tauscht
+  das Skript die Zeichnung gegen das 3D-Bild. Ohne JavaScript, ohne WebGL
+  oder im Datensparmodus bleibt die 2D-Zeichnung stehen.
+  Die 3D-Fläche ist größer als der Rahmen: Boden und Schatten laufen über
+  den Rahmen hinaus aus, der Arm selbst richtet sich am Rahmen aus.
+  Ein- und ausschalten: arm_3d in _config.yml.
+  Skript bauen: werkzeuge/arm3d (siehe README dort).
+  Aufruf: {% include arm3d.html %}
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.texte[lang] -%}
+{%- assign stand = site.time | date: '%s' -%}
+<figure class="zeichnung zeichnung--buehne arm3d arm3d--buehne" data-arm3d="buehne"
+        data-modell="{{ '/assets/modell/so101.glb' | relative_url }}?v={{ stand }}"
+        data-skript="{{ '/assets/js/arm3d.js' | relative_url }}?v={{ stand }}"
+        data-figuren="{{ t.arm3d_figuren | escape }}" data-szenen="{{ t.arm3d_szenen | escape }}" data-titel="{{ t.arm3d_titel | escape }}"
+        data-stil="{% if site.arm_3d_stil == 'dunkel' %}studio{% else %}matt{% endif %}">
+  <div class="arm3d__flaeche" data-arm3d-flaeche hidden></div>
+  <div class="zeichnung__rahmen arm3d__rahmen" data-arm3d-anker>
+    <div class="arm3d__ersatz" data-arm3d-ersatz="bild">{% include arm.html %}</div>
+    <p class="zeichnung__kopf" aria-hidden="true"><span>AR-01</span><span>SO-101</span><span data-arm3d-ersatz>{{ t.arm_masse }}</span><span data-arm3d-zeigen hidden data-arm3d-zug>–</span></p>
+  </div>
+  <figcaption class="zeichnung__unterschrift">
+    <dl class="messwerte" aria-hidden="true">
+      <div data-arm3d-zeigen hidden><dt>{{ t.arm3d_basis }}</dt><dd data-arm3d-wert="0">0°</dd></div>
+      <div><dt>{{ t.arm_schulter }}</dt><dd data-arm-wert="schulter" data-arm3d-wert="1">14°</dd></div>
+      <div><dt>{{ t.arm_ellbogen }}</dt><dd data-arm-wert="ellbogen" data-arm3d-wert="2">−20°</dd></div>
+      <div><dt>{{ t.arm_hand }}</dt><dd data-arm-wert="hand" data-arm3d-wert="3">−81°</dd></div>
+      <div><dt>x</dt><dd data-arm-wert="x" data-arm3d-wert="x">165</dd></div>
+      <div><dt>z</dt><dd data-arm-wert="z" data-arm3d-wert="z">66</dd></div>
+    </dl>
+    <div class="arm3d__texte">
+    <p class="zeichnung__text" data-arm3d-ersatz>{{ t.arm_unterschrift }}</p>
+    <p class="zeichnung__text" data-arm3d-zeigen hidden>{{ t.arm3d_unterschrift }} <span class="zeichnung__hinweis" data-arm3d-hinweis data-touch="{{ t.arm3d_hinweis_touch | escape }}">{{ t.arm3d_hinweis }}</span> <button class="knopf-text" type="button" data-arm3d-abspielen data-start="{{ t.arm3d_abspielen | escape }}" data-pause="{{ t.arm3d_anhalten | escape }}" aria-pressed="true">{{ t.arm3d_anhalten }}</button></p>
+    </div>
+  </figcaption>
+</figure>
+<script src="{{ '/assets/js/arm3d-lader.js' | relative_url }}?v={{ stand }}" defer></script>

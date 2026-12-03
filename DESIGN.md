@@ -122,8 +122,9 @@ Grundsatz: Bewegung nur, wenn sie etwas erklärt.
   keine farbigen Kartenränder.
 - Keine Icons über Überschriften, keine Zahlenreihen, keine Scroll-Animationen
   außer dem einmaligen Aufbau der Systemkette.
-- Keine Partikel-/Sternenhintergründe, keine 3D-Renderings, keine KI-Bilder:
-  Wo Fotos fehlen, stehen Zeichnungen mit echten Daten.
+- Keine Partikel-/Sternenhintergründe, keine KI-Bilder, keine 3D-Renderings
+  als Dekoration: Wo Fotos fehlen, stehen Zeichnungen mit echten Daten.
+  Einzige Ausnahme ist der eigene Arm als 3D-Modell (siehe „3D-Bühne“).
 
 ## Selbstkontrolle nach der Umsetzung
 
@@ -150,3 +151,37 @@ Die drei generischsten Stellen nach dem ersten Durchgang und was geändert wurde
 3. **Einblenden der Zeitleiste „Stand“** am Seitenende: Sie lag so tief, dass
    der Auslöser nicht zuverlässig griff. Die Zeitleiste steht jetzt ohne
    Animation da.
+
+## 3D-Bühne (03.12.2026)
+
+Auf der Startseite steht der eigene Arm als 3D-Modell in Bewegung. Das ist die
+eine Stelle, an der die Seite ein Schaustück zeigt statt einer Zeichnung. Damit
+es zur Seite gehört und nicht wie ein eingebettetes Fremdteil wirkt:
+
+- **Echtes Objekt, echte Rechnung.** Modell des SO-101 aus den Originaldaten,
+  Gelenkwinkel aus derselben inversen Kinematik wie im Projekt. Die
+  Bildunterschrift sagt, dass es eine Simulation ist.
+- **Kein Kasten.** Die 3D-Fläche ist durchsichtig und größer als der Rahmen.
+  Der Boden ist nur ein Lichtkegel mit Punktraster, der ausläuft; der Arm darf
+  über den Rahmen hinausragen. Rahmen, Eckmarken und Kopfzeile bleiben wie bei
+  den Zeichnungen.
+- **Farben der Seite.** Druckteile im Hell der Schrift, Servos und Brett in
+  Graphit, Rot nur für die markierten Felder. Kein Leuchten, keine
+  Farbverläufe, keine Nachbearbeitung.
+- **Nichts am Arm.** Keine Marken, keine Schilder: Die Winkel stehen nur in der
+  Messwertzeile unter dem Bild, der Name des Mattbilds und der laufende Zug in
+  der Kopfzeile.
+- **Kurze Geschichten statt einer Schleife.** Der Arm spielt sechs bekannte
+  Mattbilder im Wechsel nach: vier Kurzpartien ab der Grundstellung
+  (Narrenmatt, Schäfermatt, Seekadettenmatt, Blackburne-Shilling-Gambit) und
+  zwei Stellungen mit wenigen Figuren (Grundreihenmatt, ersticktes Matt). Nach
+  dem Matt bleibt die Stellung kurz stehen, dann folgt das nächste. Er spielt
+  keine Züge rückwärts.
+- **Erkennbare Figuren.** Die Figuren sind schlicht gedrechselt, aber
+  gegenständlich: Der Springer hat einen Pferdekopf.
+- **Bewegung.** Der Arm fährt ruckarm und mit runden Ecken; die Kamera pendelt
+  langsam. Das Mausrad scrollt die Seite, gedreht wird durch Ziehen. Bei
+  `prefers-reduced-motion` steht das Bild still.
+- **Rückfall.** Erst steht die 2D-Zeichnung da, dann blendet das 3D-Bild über.
+  Ohne WebGL, ohne JavaScript oder im Datensparmodus bleibt die Zeichnung.
+  Schalter: `arm_3d` und `arm_3d_stil` in `_config.yml`.
