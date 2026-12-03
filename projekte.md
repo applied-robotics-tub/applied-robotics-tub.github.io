@@ -10,7 +10,7 @@ ref: projekte
 lang: de
 titel: "Projekte"
 beschreibung: "Robotik-Projekte von Applied Robotics TU Berlin: Anwendungen im Alltag und spielerische Umsetzungen."
-einleitung: "Woran wir bauen. Die Projekte entstehen in den gemeinsamen Treffen, und jede und jeder kann einsteigen."
+einleitung: "Woran wir bauen. Die Projekte entstehen in den gemeinsamen Treffen."
 ---
 
 ## Eigene Idee?

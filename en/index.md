@@ -11,7 +11,7 @@ lang: en
 titel: "Home"
 beschreibung: "Student initiative in Berlin: we build and program robots for everyday life together. Open to everyone, no prior experience needed."
 
-titel_gross: "We build robots. Anyone can join."
+titel_gross: "We build robots."
 einleitung: "We meet regularly and develop robotic systems together, for everyday applications and playful projects. Whatever you need for that, you learn with us, hands-on."
 knopf_mail: "Write us an email"
 

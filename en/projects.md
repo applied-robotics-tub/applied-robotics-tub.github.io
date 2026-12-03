@@ -10,7 +10,7 @@ ref: projekte
 lang: en
 titel: "Projects"
 beschreibung: "Robotics projects by Applied Robotics TU Berlin: everyday applications and playful builds."
-einleitung: "What we're building. Projects come out of our regular meetings, and anyone can join in."
+einleitung: "What we're building. Projects come out of our regular meetings."
 ---
 
 ## Got an idea?
