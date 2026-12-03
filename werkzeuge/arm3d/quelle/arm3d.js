@@ -118,8 +118,31 @@ function start(box) {
   const GELENKE = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex"];
   const GRENZEN = [[-1.92, 1.92], [-1.745, 1.745], [-1.69, 1.69], [-1.658, 1.658]];
   const knoten = {};
-  let tcp = null, q = [0, 0, 0, 0], qGlatt = [0, 0, 0, 0], greifer = 0.9, greiferZiel = 0.9;
-  const GREIFER_AUF = 0.75, GREIFER_ZU = 0.2;
+  let tcp = null, q = [0, 0, 0, 0], qGlatt = [0, 0, 0, 0], greifer = 0.6, greiferZiel = 0.6;
+  // Der TCP des Modells liegt an der Innenseite der festen Backe. Gegriffen wird mit einem
+  // Punkt daneben: um den Figurradius Richtung bewegliche Backe (-x im TCP-System) und
+  // 11 mm hinter der Spitze, wo die Backen flach aufliegen.
+  const GREIF_Z = -0.011;
+  const greifPunkt = new Vector3(-0.005, 0, GREIF_Z);
+  let spaltTabelle = [];                         // [Greiferwinkel, Backenabstand] gemessen am Modell
+  function winkelFuerSpalt(spalt) {
+    const t = spaltTabelle;
+    if (!t.length) return 0.3;
+    if (spalt <= t[0][1]) return t[0][0];
+    for (let i = 1; i < t.length; i++) if (spalt <= t[i][1]) {
+      const [w0, s0] = t[i - 1], [w1, s1] = t[i];
+      return w0 + (w1 - w0) * (spalt - s0) / (s1 - s0);
+    }
+    return t[t.length - 1][0];
+  }
+  function radiusBei(typ, hoeheMm) {
+    const pr = PROFILE[typ];
+    for (let i = 1; i < pr.length; i++) if (hoeheMm <= pr[i][1]) {
+      const [x0, y0] = pr[i - 1], [x1, y1] = pr[i];
+      return (x0 + (x1 - x0) * (hoeheMm - y0) / Math.max(1e-6, y1 - y0)) / 1000;
+    }
+    return 0.004;
+  }
 
   const tmp = new Vector3(), tmpM = new Matrix4(), weltInv = new Matrix4();
   // Vorwärtskinematik über den Szenengraphen: Lage der Greiferspitze und Anfahrrichtung im URDF-System
@@ -128,7 +151,7 @@ function start(box) {
     welt.updateMatrixWorld(true);
     weltInv.copy(welt.matrixWorld).invert();
     tmpM.multiplyMatrices(weltInv, tcp.matrixWorld);
-    ausPos.setFromMatrixPosition(tmpM);
+    ausPos.copy(greifPunkt).applyMatrix4(tmpM);
     if (ausAchse) ausAchse.set(tmpM.elements[8], tmpM.elements[9], tmpM.elements[10]).normalize();
   }
 
@@ -186,22 +209,27 @@ function start(box) {
     const von = rueckwaerts ? z.slice(2) : z.slice(0, 2), nach = rueckwaerts ? z.slice(0, 2) : z.slice(2);
     zugNr += rueckwaerts ? -1 : 1;
     const fig = figuren[von];
-    const griff = OBEN + fig.userData.hoehe * 0.62;
+    const griffHoehe = fig.userData.hoehe * 0.62;
+    const griff = OBEN + griffHoehe;
+    const radius = radiusBei(fig.userData.typ, griffHoehe * 1000);
+    const zu = winkelFuerSpalt(2 * radius - 0.0006);          // leicht gedrückt
+    const auf = winkelFuerSpalt(2 * radius + 0.014);
     const wunsch = griff + 0.046;                // getragene Figur schwebt über den höchsten Figuren (41 mm)
     const a = feldMitte(von), b = feldMitte(nach);
     // Über weit entfernten Feldern schafft der Arm die volle Höhe nicht: dort so hoch wie möglich
     const SICHER = Math.min(hoeheFuer(a, griff, wunsch), hoeheFuer(b, griff, wunsch));
     return [
       { art: "markiere", von, nach },
-      { art: "greifer", wert: GREIFER_AUF },
+      { art: "greifpunkt", x: -radius },
+      { art: "greifer", wert: auf },
       { art: "fahre", ziel: new Vector3(a.x, a.y, SICHER) },
       { art: "fahre", ziel: new Vector3(a.x, a.y, griff), dauer: 700 },
-      { art: "greifer", wert: GREIFER_ZU, nimm: von },
+      { art: "greifer", wert: zu, nimm: von },
       { art: "warte", dauer: 250 },
       { art: "fahre", ziel: new Vector3(a.x, a.y, SICHER), dauer: 700 },
       { art: "fahre", ziel: new Vector3(b.x, b.y, SICHER) },
       { art: "fahre", ziel: new Vector3(b.x, b.y, griff), dauer: 700 },
-      { art: "greifer", wert: GREIFER_AUF, setze: nach },
+      { art: "greifer", wert: auf, setze: nach },
       { art: "warte", dauer: 250 },
       { art: "fahre", ziel: new Vector3(b.x, b.y, SICHER), dauer: 700 },
       { art: "markiere" },
@@ -235,6 +263,13 @@ function start(box) {
       greiferZiel = s.wert; s.dauer = 350;
       if (s.nimm) { getragen = figuren[s.nimm]; getragen.userData.griff = spitze.z - getragen.position.z; delete figuren[s.nimm]; }
       if (s.setze && getragen) { getragen.position.copy(feldMitte(s.setze)); figuren[s.setze] = getragen; getragen = null; }
+    } else if (s.art === "greifpunkt") {
+      // Zielpunkt wechselt: Spitze so umrechnen, dass der Arm dabei nicht springt
+      s.dauer = 0;
+      const vorher = new Vector3(); fk(q, vorher);
+      greifPunkt.x = s.x;
+      const nachher = new Vector3(); fk(q, nachher);
+      spitze.add(nachher.sub(vorher));
     } else if (s.art === "markiere") {
       s.dauer = 0;
       marken.forEach(m => (m.visible = false));
@@ -331,7 +366,7 @@ function start(box) {
     welt.updateMatrixWorld(true);
     if (getragen) {
       weltInv.copy(welt.matrixWorld).invert();
-      tmp.setFromMatrixPosition(tmpM.multiplyMatrices(weltInv, tcp.matrixWorld));
+      tmp.copy(greifPunkt).applyMatrix4(tmpM.multiplyMatrices(weltInv, tcp.matrixWorld));
       getragen.position.set(tmp.x, tmp.y, tmp.z - getragen.userData.griff);
     }
     zeigeWerte();
@@ -341,6 +376,28 @@ function start(box) {
   }
   function wecke() { if (laeuft || !sichtbar || document.hidden || !abspielen) return; laeuft = true; zuletzt = 0; requestAnimationFrame(bild); }
   function schlafe() { laeuft = false; }
+
+  // Backenabstand je Greiferwinkel aus den Modellpunkten: feste Backe liegt bei x ≥ 0
+  // im TCP-System, gemessen wird die Innenkante der beweglichen Backe im Greifbereich.
+  function messeSpalt(arm) {
+    let backe = null;
+    arm.traverse(o => { if (o.isMesh && o.parent && /moving_jaw/.test(o.parent.name)) backe = o; });
+    if (!backe || !knoten.gripper) return [];
+    const tabelle = [], v = new Vector3(), inv = new Matrix4(), pos = backe.geometry.attributes.position;
+    for (let w = -0.17; w <= 1.0001; w += 0.05) {
+      knoten.gripper.rotation.z = w;
+      welt.updateMatrixWorld(true);
+      inv.copy(tcp.matrixWorld).invert();
+      let innen = -1;
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(backe.matrixWorld).applyMatrix4(inv);
+        if (v.z > GREIF_Z - 0.006 && v.z < GREIF_Z + 0.006 && Math.abs(v.y) < 0.006) innen = Math.max(innen, v.x);
+      }
+      if (innen > -1) tabelle.push([w, Math.max(0, -innen)]);
+    }
+    tabelle.sort((a, b) => a[1] - b[1]);
+    return tabelle;
+  }
 
   /* ---------- Laden ---------- */
   new GLTFLoader().load(box.dataset.modell, (gltf) => {
@@ -358,6 +415,8 @@ function start(box) {
     });
     if (!tcp || GELENKE.some(g => !knoten[g])) return;     // Modell unvollständig: 2D bleibt
     welt.add(arm);
+    welt.updateMatrixWorld(true);
+    spaltTabelle = messeSpalt(arm);
 
     // Startstellung: mehrere Startwerte, die beste Lösung mit Ellbogen oben nehmen
     spitze.set(ACHSE.x + 0.15, 0, SICHER);
@@ -390,7 +449,7 @@ function start(box) {
       new IntersectionObserver(e => { sichtbar = e[0].isIntersecting; if (sichtbar) wecke(); else schlafe(); }).observe(box);
     }
     document.addEventListener("visibilitychange", () => { if (document.hidden) schlafe(); else wecke(); });
-    window.__arm3d = { ik, fk, q: () => q, spitze: () => spitze.clone(), figuren: () => Object.keys(figuren).length + (getragen ? 1 : 0) };
+    window.__arm3d = { ik, fk, q: () => q, spitze: () => spitze.clone(), figuren: () => Object.keys(figuren).length + (getragen ? 1 : 0), welt, tcp, knoten, arm, spalt: () => spaltTabelle, greifPunkt, kamera, steuerung, getragen: () => getragen, greifer: () => greifer, setzeAbspielen: (w) => { abspielen = w; } };
     wecke();
   }, undefined, () => { /* Laden fehlgeschlagen: 2D-Zeichnung bleibt */ });
 }
