@@ -62,6 +62,7 @@ exclude:
   - assets/logo/dreierset-original.png
   - assets/logo/kopf-original.png
   - assets/logo/gross-original.webp
+  - werkzeuge
   - Gemfile
   - Gemfile.lock
   - netlify.toml

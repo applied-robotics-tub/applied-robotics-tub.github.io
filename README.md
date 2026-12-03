@@ -111,3 +111,10 @@ Querbeschleunigung rutscht der Wagen, so fliegt er bei zu viel Tempo raus.
 Beide Skripte pausieren, wenn sie nicht sichtbar sind, und laden nur auf den
 Seiten, die sie brauchen. Externe Ressourcen gibt es keine; die
 Content-Security-Policy in `default.html` bleibt unverändert.
+
+## Labor: Roboterarm in 3D
+
+Prototyp unter `/labor/arm-3d/` (nicht verlinkt, `noindex`). Quellcode und
+Modell-Pipeline in `werkzeuge/arm3d/` (dort README). Ohne WebGL bleibt die
+2D-Zeichnung stehen, bei „reduzierte Bewegung“ startet der Arm erst auf
+Knopfdruck.

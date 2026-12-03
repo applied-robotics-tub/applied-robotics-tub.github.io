@@ -1,0 +1,12 @@
+{
+  "name": "arm3d",
+  "private": true,
+  "description": "3D-Roboterarm für /labor/arm-3d/. Baut assets/js/arm3d.js.",
+  "scripts": {
+    "bauen": "esbuild quelle/arm3d.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=../../assets/js/arm3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "three": "0.160.0"
+  }
+}
