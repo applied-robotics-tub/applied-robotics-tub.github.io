@@ -63,6 +63,11 @@ treffen_link: "Write an email"
 # Show the "From the workshop" section? (see index.md)
 werkstatt_zeigen: false
 
+# Abschnitt „Was wir nicht sind“ neben „Für wen“ zeigen? true = ja, false = nein
+abgrenzung_zeigen: false
+# Zeitleiste „Stand“ (Gründungsschritte aus _data/gruendung.yml) zeigen?
+stand_zeigen: false
+
 projekte:
   titel: "Projects"
   link: "See all projects"

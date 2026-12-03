@@ -8,12 +8,13 @@
   den Rahmen hinaus aus, der Arm selbst richtet sich am Rahmen aus.
   Ein- und ausschalten: arm_3d in _config.yml.
   Skript bauen: werkzeuge/arm3d (siehe README dort).
-  Aufruf: {% include arm3d.html %}
+  Aufruf: {% include arm3d.html %}  (Startseite)
+          {% include arm3d.html variante="projekt" %}  (Projektseite, breiter Rahmen)
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.lang -%}
 {%- assign t = site.data.texte[lang] -%}
 {%- assign stand = site.time | date: '%s' -%}
-<figure class="zeichnung zeichnung--buehne arm3d arm3d--buehne" data-arm3d="buehne"
+<figure class="zeichnung zeichnung--buehne arm3d arm3d--buehne{% if include.variante %} arm3d--{{ include.variante }}{% endif %}" data-arm3d="buehne"
         data-modell="{{ '/assets/modell/so101.glb' | relative_url }}?v={{ stand }}"
         data-skript="{{ '/assets/js/arm3d.js' | relative_url }}?v={{ stand }}"
         data-figuren="{{ t.arm3d_figuren | escape }}" data-szenen="{{ t.arm3d_szenen | escape }}" data-titel="{{ t.arm3d_titel | escape }}"

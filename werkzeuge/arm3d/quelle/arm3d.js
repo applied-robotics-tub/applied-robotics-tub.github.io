@@ -521,5 +521,5 @@ function start(box) {
       setzeAbspielen: (w) => { abspielen = w; if (w) wecke(); else schlafe(); }, setzeStil, material: MAT
     };
     wecke();
-  }, undefined, () => { /* Laden fehlgeschlagen: 2D-Zeichnung bleibt */ });
+  }, undefined, () => { box.classList.add("arm3d--ersatz"); /* Laden fehlgeschlagen: 2D-Zeichnung bleibt */ });
 }

@@ -54,6 +54,9 @@
     try { if (localStorage.getItem("farbschema") === "hell") document.documentElement.dataset.theme = "light"; } catch (e) {}
   </script>
   {%- endif %}
+  {%- if site.arm_3d %}{%- if page.layout == "start" or page.projekt == "schachroboter" %}
+  <script src="{{ '/assets/js/arm3d-vorab.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {%- endif %}{%- endif %}
   <script src="{{ '/assets/js/seite.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
 <body>

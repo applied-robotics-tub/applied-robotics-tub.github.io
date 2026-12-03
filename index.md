@@ -66,6 +66,11 @@ treffen_link: "Mail schreiben"
 # auf der Startseite zeigen? true = ja, false = nein
 werkstatt_zeigen: false
 
+# Abschnitt „Was wir nicht sind“ neben „Für wen“ zeigen? true = ja, false = nein
+abgrenzung_zeigen: false
+# Zeitleiste „Stand“ (Gründungsschritte aus _data/gruendung.yml) zeigen?
+stand_zeigen: false
+
 projekte:
   titel: "Projekte"
   link: "Alle Projekte ansehen"

@@ -567,6 +567,8 @@ mark.ph { padding: 0 .2em; }
 .arm3d--buehne .arm3d__rahmen { aspect-ratio: 1 / 1; overflow: visible; }
 .arm3d--buehne .arm3d__ersatz { display: grid; place-items: end center; height: 100%; transition: opacity 450ms ease-out; }
 .arm3d--buehne.arm3d--bereit .arm3d__ersatz { opacity: 0; }   /* Zeichnung blendet aus, während das 3D-Bild einblendet */
+/* Kommt 3D voraussichtlich (arm3d-vorab.js), steht die Zeichnung gar nicht erst da; scheitert 3D, blendet sie ein */
+.arm3d-erwartet .arm3d--buehne:not(.arm3d--bereit):not(.arm3d--ersatz) .arm3d__ersatz { opacity: 0; }
 .arm3d--buehne .arm3d__ersatz[hidden] { display: none; }
 .arm3d--buehne .arm3d__flaeche {
   position: absolute; z-index: 1; inset: -2rem calc(-1 * var(--rand)) -5rem; width: auto; height: auto;
@@ -692,3 +694,16 @@ mark.ph { padding: 0 .2em; }
 .raum__winkel strong { display: block; color: var(--text); font-size: 2rem; font-weight: 700; font-stretch: 72%; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: .125rem; }
 .raum__winkel span { display: block; }
 .raum__winkel-text { grid-column: 1 / -1; margin: 0; font-size: .8125rem; line-height: 1.45; color: var(--text-leise); }
+
+/* 3D-Arm auf der Projektseite: volle Breite, flacherer Rahmen als auf der Startseite */
+.arm3d--projekt { margin: 1rem 0 3rem; }
+.arm3d--projekt .arm3d__rahmen { aspect-ratio: 4 / 3; }
+@media (min-width: 40rem) { .arm3d--projekt .arm3d__rahmen { aspect-ratio: 16 / 9; } }
+@media (min-width: 64rem) {
+  .arm3d--projekt .arm3d__rahmen { aspect-ratio: 16 / 8; }
+  .arm3d--projekt .arm3d__flaeche {
+    inset: -2rem 0 -5rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 84%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 84%, transparent);
+  }
+}

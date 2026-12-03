@@ -54,6 +54,7 @@ de:
 
   # ---- Projektseiten, Werkstatt, Stand, Zeichnungen ----
   alle_projekte: "Alle Projekte"
+  projekt_bald: "Die Projektseite ist noch in Planung. Mehr dazu bald."
   projekt_ansehen: "Zum Projekt"
   so_funktionierts: "So funktioniert es"
   datenblatt: "Datenblatt"
@@ -179,6 +180,7 @@ en:
   rechtliches: "Legal"
 
   alle_projekte: "All projects"
+  projekt_bald: "This project page is still being planned. More soon."
   projekt_ansehen: "View project"
   so_funktionierts: "How it works"
   datenblatt: "Specifications"

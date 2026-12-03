@@ -19,7 +19,19 @@ layout: default
     <p class="einleitung">{% include feld.html obj=p f="kurzbeschreibung" %}</p>
   </header>
 
-  {%- if p.zeichnung == "arm" %}
+  {%- comment -%} "bald: true" auf der Seite: nur Kopf und ein Satz, der Rest folgt später.
+       "vereinfacht: true": ohne Arbeitsraum, Fortschritt und Baujournal. {%- endcomment -%}
+  {%- if page.bald %}
+  <section class="abschnitt abschnitt--ohne-titel">
+    <div class="abschnitt__inhalt">
+      <p class="leise">{{ t.projekt_bald }}</p>
+    </div>
+  </section>
+  {%- else %}
+
+  {%- if p.zeichnung == "arm" and site.arm_3d %}
+  {% include arm3d.html variante="projekt" %}
+  {%- elsif p.zeichnung == "arm" %}
   <figure class="zeichnung zeichnung--arm">
     <div class="zeichnung__rahmen">{% include arm.html id="arm-projekt" %}</div>
     {% include arm-anzeige.html %}
@@ -48,7 +60,7 @@ layout: default
   </section>
   {%- endif %}
 
-  {%- if p.arbeitsraum and p.arbeitsraum.groessen.size > 0 %}
+  {%- if p.arbeitsraum and p.arbeitsraum.groessen.size > 0 and page.vereinfacht != true %}
   <section class="abschnitt" aria-labelledby="raum-titel">
     <h2 id="raum-titel" class="abschnitt__titel">{{ t.raum_abschnitt }}</h2>
     <div class="abschnitt__inhalt">
@@ -81,7 +93,7 @@ layout: default
   </section>
   {%- endif %}
 
-  {%- if p.meilensteine and p.meilensteine.size > 0 %}
+  {%- if p.meilensteine and p.meilensteine.size > 0 and page.vereinfacht != true %}
   {%- assign fertig = p.meilensteine | where: "status", "erledigt" -%}
   <section class="abschnitt" aria-labelledby="fortschritt-titel">
     <h2 id="fortschritt-titel" class="abschnitt__titel">{{ t.fortschritt }}</h2>
@@ -102,7 +114,7 @@ layout: default
   </section>
   {%- endif %}
 
-  {%- if eintraege.size > 0 %}
+  {%- if eintraege.size > 0 and page.vereinfacht != true %}
   <section class="abschnitt" aria-labelledby="journal-titel">
     <h2 id="journal-titel" class="abschnitt__titel">{{ t.baujournal }}</h2>
     <div class="abschnitt__inhalt">
@@ -113,6 +125,8 @@ layout: default
       </ol>
     </div>
   </section>
+  {%- endif %}
+
   {%- endif %}
 
   <section class="abschnitt abschnitt--ohne-titel projekt__mitmachen">

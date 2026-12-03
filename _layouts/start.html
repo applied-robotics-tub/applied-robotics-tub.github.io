@@ -67,10 +67,11 @@ layout: default
 
 <section class="rahmen abschnitt" aria-labelledby="fuerwen-titel">
   <h2 id="fuerwen-titel" class="abschnitt__titel">{{ page.fuer_wen.titel }}</h2>
-  <div class="abschnitt__inhalt zweiteilig">
+  <div class="abschnitt__inhalt{% if page.abgrenzung_zeigen %} zweiteilig{% endif %}">
     <div class="fliesstext fliesstext--gross">
       {{ page.fuer_wen.text | markdownify }}
     </div>
+    {%- if page.abgrenzung_zeigen %}
     <div class="nicht">
       <h3>{{ page.abgrenzung.titel }}</h3>
       <ul class="liste">
@@ -79,6 +80,7 @@ layout: default
         {%- endfor %}
       </ul>
     </div>
+    {%- endif %}
   </div>
 </section>
 
@@ -112,7 +114,7 @@ layout: default
   </div>
 </section>
 
-{%- if schritte and schritte.size > 0 %}
+{%- if schritte and schritte.size > 0 and page.stand_zeigen %}
 <section class="rahmen abschnitt" aria-labelledby="stand-titel">
   <h2 id="stand-titel" class="abschnitt__titel">{{ t.stand }}</h2>
   <div class="abschnitt__inhalt">
