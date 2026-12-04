@@ -63,6 +63,7 @@ kramdown:
 
 exclude:
   - README.md
+  - ZWEI-RECHNER.md
   - assets/bilder/vorschau-quelle.html
   - ANLEITUNG.md
   - DESIGN.md
