@@ -726,9 +726,12 @@ mark.ph { padding: 0 .2em; }
   border-top: 0; padding-top: 0; margin: 0 0 1.5rem;
   font-size: clamp(1.875rem, 3.4vw, 2.75rem); line-height: 1.1;
 }
+/* Marke über dem Titel: Punkt links, dünne lange Linie (wie ein Gelenk mit Glied) */
 .abschnitt__titel::before {
-  content: ""; display: block; width: 6rem; height: 3px;
-  background: var(--signal); margin-bottom: 1rem;
+  content: ""; display: block; width: 10rem; height: 9px; margin-bottom: 1rem;
+  background:
+    radial-gradient(circle at 4.5px 50%, var(--signal) 4px, transparent 4.6px),
+    linear-gradient(var(--signal), var(--signal)) 0 50% / 100% 1.5px no-repeat;
 }
 @media (min-width: 56rem) {
   .abschnitt { display: block; }
@@ -756,3 +759,12 @@ mark.ph { padding: 0 .2em; }
 
 /* Regelmäßiges Treffen auf der Startseite */
 .treffen__wann { font-size: clamp(1.375rem, 2.4vw, 1.875rem); font-weight: 600; line-height: 1.2; margin: 0 0 .75rem; }
+
+/* Startseite: Abschnitte mittig (Titel mit Marke, Projektkarten, Fließtext, Treffen) */
+.abschnitt--mittig .abschnitt__titel { text-align: center; }
+.abschnitt--mittig .abschnitt__titel::before { margin-left: auto; margin-right: auto; }
+.abschnitt--mittig .abschnitt__inhalt { text-align: center; }
+.abschnitt--mittig .fliesstext { margin-left: auto; margin-right: auto; }
+.abschnitt--mittig .projekte { text-align: left; justify-content: center; }
+@media (min-width: 40rem) { .abschnitt--mittig .projekte { grid-template-columns: repeat(auto-fit, minmax(16rem, 22rem)); } }
+.abschnitt--mittig .zeilen--kacheln { text-align: left; }

@@ -67,6 +67,8 @@ werkstatt_zeigen: false
 abgrenzung_zeigen: false
 # Zeitleiste „Stand“ (Gründungsschritte aus _data/gruendung.yml) zeigen?
 stand_zeigen: false
+# Info-Leiste (Status, Gegründet, …) unter der Animation zeigen?
+steckbrief_zeigen: false
 
 projekte:
   titel: "Projects"

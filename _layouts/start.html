@@ -31,15 +31,17 @@ layout: default
     </figure>
     {%- endif %}
   </div>
+  {%- if page.steckbrief_zeigen %}
   <dl class="steckbrief steckbrief--leiste">
     {%- for zeile in page.steckbrief %}
     <div><dt>{{ zeile.bezeichnung }}</dt><dd>{% include text.html t=zeile.wert %}</dd></div>
     {%- endfor %}
   </dl>
+  {%- endif %}
 </section>
 
 {%- if projekte.size > 0 %}
-<section class="rahmen abschnitt abschnitt--breit" aria-labelledby="projekte-titel">
+<section class="rahmen abschnitt abschnitt--breit abschnitt--mittig" aria-labelledby="projekte-titel">
   <h2 id="projekte-titel" class="abschnitt__titel">{{ page.projekte.titel }}</h2>
   <div class="abschnitt__inhalt">
     <ul class="projekte projekte--start">
@@ -53,7 +55,7 @@ layout: default
 {%- endif %}
 
 {%- if journal.size > 0 and page.werkstatt_zeigen %}
-<section class="rahmen abschnitt" aria-labelledby="werkstatt-titel">
+<section class="rahmen abschnitt abschnitt--mittig" aria-labelledby="werkstatt-titel">
   <h2 id="werkstatt-titel" class="abschnitt__titel">{{ t.aus_der_werkstatt }}</h2>
   <div class="abschnitt__inhalt">
     <ol class="journal">
@@ -65,7 +67,7 @@ layout: default
 </section>
 {%- endif %}
 
-<section class="rahmen abschnitt" aria-labelledby="fuerwen-titel">
+<section class="rahmen abschnitt abschnitt--mittig" aria-labelledby="fuerwen-titel">
   <h2 id="fuerwen-titel" class="abschnitt__titel">{{ page.fuer_wen.titel }}</h2>
   <div class="abschnitt__inhalt{% if page.abgrenzung_zeigen %} zweiteilig{% endif %}">
     <div class="fliesstext fliesstext--gross">
@@ -84,7 +86,7 @@ layout: default
   </div>
 </section>
 
-<section class="rahmen abschnitt" aria-labelledby="lernen-titel">
+<section class="rahmen abschnitt abschnitt--mittig" aria-labelledby="lernen-titel">
   <h2 id="lernen-titel" class="abschnitt__titel">{{ page.lernen.titel }}</h2>
   <div class="abschnitt__inhalt">
     <dl class="zeilen zeilen--kacheln">
@@ -95,7 +97,7 @@ layout: default
   </div>
 </section>
 
-<section class="rahmen abschnitt" aria-labelledby="treffen-titel">
+<section class="rahmen abschnitt abschnitt--mittig" aria-labelledby="treffen-titel">
   <h2 id="treffen-titel" class="abschnitt__titel">{{ t.naechstes_treffen }}</h2>
   <div class="abschnitt__inhalt">
     {%- if r.kurz %}
@@ -117,7 +119,7 @@ layout: default
 </section>
 
 {%- if schritte and schritte.size > 0 and page.stand_zeigen %}
-<section class="rahmen abschnitt" aria-labelledby="stand-titel">
+<section class="rahmen abschnitt abschnitt--mittig" aria-labelledby="stand-titel">
   <h2 id="stand-titel" class="abschnitt__titel">{{ t.stand }}</h2>
   <div class="abschnitt__inhalt">
     <p class="leise">{{ t.stand_einleitung }}</p>
