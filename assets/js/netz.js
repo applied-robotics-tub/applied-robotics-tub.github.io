@@ -30,7 +30,7 @@
   }
   var BLAU = rgb("--text", "#12223a");
   var ROT = rgb("--signal", "#d62839");
-  var HELLBLAU = "70,130,220";
+  var HELLBLAU = "120,124,132";   // zweite Knotenfarbe: mittleres Grau
 
   var REICHWEITE = 150;          // ab diesem Abstand keine Linie mehr (px)
   var DICHTE = 30000;            // ein Knoten je so viele Quadratpixel

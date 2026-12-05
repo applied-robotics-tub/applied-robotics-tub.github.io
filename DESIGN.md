@@ -19,11 +19,11 @@ Seit 05.12.2026 ist das Standard-Design hell (Hellblau), der 3D-Arm dunkel
 
 | Rolle               | Standard          | alt. Hell | Verwendung |
 |---------------------|-------------------|-----------|------------|
-| Hintergrund         | `#dbe9f8`         | `#f4f4f1` | Seitenfläche. Hellblau (seit 05.12.2026; zuerst `#eef4fb`, davor Nachtblau `#18243a`, davor `#141412`) |
-| Fläche              | `#c8dcf2`         | `#e9e8e2` | abgesetzte Zeilen, Fußbereich, Bildflächen |
-| Linie               | `#a9c4e2`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
-| Text                | `#12223a`         | `#171611` | Fließtext und Überschriften |
-| Text leise          | `#40546f`         | `#5a584e` | Bezeichnungen, Metadaten |
+| Hintergrund         | `#e7e8ea`         | `#f4f4f1` | Seitenfläche. Neutralgrau (seit 05.12.2026; davor Hellblau `#dbe9f8`/`#eef4fb`, Nachtblau `#18243a`, `#141412`) |
+| Fläche              | `#d8dadd`         | `#e9e8e2` | abgesetzte Zeilen, Fußbereich, Bildflächen |
+| Linie               | `#c2c5ca`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
+| Text                | `#1b1d21`         | `#171611` | Fließtext und Überschriften |
+| Text leise          | `#4a4e55`         | `#5a584e` | Bezeichnungen, Metadaten |
 | Signal (Akzent)     | `#d62839`         | `#d62839` | Primär-Knopf, Fokusrahmen, Linkunterstreichung, aktiver Menüpunkt, Linie über Abschnittstiteln und Steckbrief; in Zeichnungen Gelenke, Zielkreuz, Fahrspur, „läuft“ |
 | Signal-Text         | `#ad1a2b`         | –         | Rot für kleine Schrift: Projektstatus, Begriffe in „Was du lernst“ (5,8:1) |
 | Platzhalter         | `#ff7a93`         | `#b0123a` | gestrichelte Markierung fehlender Inhalte (verschwindet mit den Inhalten) |
@@ -214,3 +214,9 @@ Bewusste Ausnahme von „keine Partikelhintergründe“. Regeln: sehr blass, dam
 Text lesbar bleibt (erste Fassung war zu anstrengend); höchstens 45 Knoten;
 steht bei „Bewegung reduzieren“ still; pausiert im Hintergrund-Tab; hinter
 der 3D-Bühne ruhiger Grund.
+
+## Grau (05.12.2026)
+
+Hellblau wirkte Oskar zu bläulich. Grund jetzt neutrales Hellgrau `#e7e8ea`,
+Schrift fast schwarz `#1b1d21`, Netzknoten grau, blauer Farbschein durch einen
+weißen Lichtschein ersetzt, Logo-Dunkelteile `#1b1d21`. Projektkarten weiß.

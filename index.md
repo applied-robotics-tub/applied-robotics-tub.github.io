@@ -59,7 +59,7 @@ abgrenzung:
     - "Keine Einrichtung der TU Berlin, sondern eine Initiative von Studierenden."
 
 # Satz unter dem nächsten Termin
-treffen_hinweis: "Den genauen Ort nennen wir per Mail."
+treffen_hinweis: "Ort auf Nachfrage."
 treffen_link: "Mail schreiben"
 
 # Abschnitt „Aus der Werkstatt“ (neueste Einträge aus _data/journal.yml)

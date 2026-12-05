@@ -57,7 +57,7 @@ abgrenzung:
     - "Not a research lab. We build to learn."
     - "Not an institution of TU Berlin, but a student initiative."
 
-treffen_hinweis: "We give the exact location by email."
+treffen_hinweis: "Location on request."
 treffen_link: "Write an email"
 
 # Show the "From the workshop" section? (see index.md)

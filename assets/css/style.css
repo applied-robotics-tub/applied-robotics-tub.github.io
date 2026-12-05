@@ -18,11 +18,11 @@
 
   /* Hellblau seit 05.12.2026 (zuerst fast weiß #eef4fb, davor Nachtblau #18243a,
      davor fast schwarz #141412). Kontraste auf dem Grund: Text 12,9:1, leise 6,3:1, Rot-Text 5,8:1 */
-  --hintergrund: #dbe9f8;
-  --flaeche: #c8dcf2;
-  --linie: #a9c4e2;
-  --text: #12223a;
-  --text-leise: #40546f;
+  --hintergrund: #e7e8ea;   /* Neutralgrau (Test 05.12.2026; davor Hellblau #dbe9f8 / #c8dcf2 / #a9c4e2 / #12223a / #40546f) */
+  --flaeche: #d8dadd;
+  --linie: #c2c5ca;
+  --text: #1b1d21;
+  --text-leise: #4a4e55;
   --signal: #d62839;
   --signal-text: #ad1a2b;   /* Rot für kleine Schrift */
   --auf-signal: #ffffff;
@@ -84,7 +84,7 @@ h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; margin: 0 0 .25rem
 a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: rgba(18, 34, 58, .35);
+  text-decoration-color: rgba(27, 29, 33, .35);
   text-decoration-thickness: 1px;
   text-underline-offset: .28em;
   transition: color 120ms ease-out, text-decoration-color 120ms ease-out;
@@ -776,7 +776,7 @@ mark.ph { padding: 0 .2em; }
 body {
   background-image:
     radial-gradient(ellipse 60% 50% at 85% 10%, rgba(214, 40, 57, .07), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(60, 120, 220, .12), transparent 70%);
+    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(255, 255, 255, .45), transparent 70%);
   background-size: 100% 100%, 100% 100%;
   background-attachment: fixed;
 }
@@ -789,7 +789,7 @@ body {
   background-color: var(--hintergrund);
   background-image:
     radial-gradient(ellipse 60% 50% at 85% 10%, rgba(214, 40, 57, .07), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(60, 120, 220, .12), transparent 70%);
+    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(255, 255, 255, .45), transparent 70%);
   background-attachment: fixed;
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
@@ -805,7 +805,7 @@ body {
 @media print { .netz { display: none; } }
 
 /* Projektkarten als weiße Flächen, damit sie sich vom blauen Grund abheben */
-.projekt { background: #fff; border-radius: 18px; overflow: hidden; padding-bottom: 1.25rem; box-shadow: 0 1px 2px rgba(18, 34, 58, .06), 0 8px 24px rgba(18, 34, 58, .06); }
+.projekt { background: #fff; border-radius: 18px; overflow: hidden; padding-bottom: 1.25rem; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .06); }
 .projekt > :not(.projekt__bild) { padding-left: 1.25rem; padding-right: 1.25rem; }
 .projekt__bild { margin-bottom: 1rem; }
 .projekt__zeichnung { background: #fff; }

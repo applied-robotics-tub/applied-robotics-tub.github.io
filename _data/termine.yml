@@ -30,8 +30,8 @@ regelmaessig:
   rhythmus_en: "every Thursday"
   uhrzeit: "19:00 Uhr"
   uhrzeit_en: "7 pm"
-  ort: "Ort per Mail"
-  ort_en: "location by email"
+  ort: "Ort auf Nachfrage"
+  ort_en: "location on request"
 
 # Einzelne Termine. Beispiel:
 #   - datum: 2027-01-13
