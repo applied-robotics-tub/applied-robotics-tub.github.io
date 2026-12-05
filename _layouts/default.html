@@ -33,10 +33,10 @@
   <meta property="og:title" content="{% if page.titel and page.ref != 'start' %}{{ page.titel | escape }} · {% endif %}{{ site.title }}">
   <meta property="og:description" content="{{ page.beschreibung | default: site.description | strip_html | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ '/assets/bilder/vorschau.png' | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/bilder/vorschau.jpg' | absolute_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{% if lang == 'en' %}Applied Robotics TU Berlin – student initiative{% else %}Applied Robotics TU Berlin – studentische Initiative{% endif %}">
+  <meta property="og:image:alt" content="{% if lang == 'en' %}Applied Robotics TU Berlin: 3D model of our robot arm at a chessboard, headline “We build robots.”{% else %}Applied Robotics TU Berlin: 3D-Modell unseres Roboterarms am Schachbrett, Überschrift „Wir bauen Roboter.“{% endif %}">
   <meta name="twitter:card" content="summary_large_image">
   {%- if page.ref %}
   {%- assign alternativen = site.pages | where: "ref", page.ref %}

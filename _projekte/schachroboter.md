@@ -8,7 +8,6 @@ kurzbeschreibung: "Ein Roboterarm spielt Schach gegen Online-Gegner: Er setzt ih
 
 technologien:
   - "SO-101 Roboterarm (LeRobot)"
-  - "Feetech-Servos, 3D-Druck"
   - "Python, python-chess"
   - "Lichess Board-API"
 

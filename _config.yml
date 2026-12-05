@@ -7,7 +7,7 @@
 
 title: "Applied Robotics TU Berlin"
 kurzname: "Applied Robotics"
-description: "Studentische Initiative in Berlin: Wir bauen und programmieren gemeinsam Roboter für den Alltag. Offen für alle, auch ohne Vorerfahrung."
+description: "Studentische Initiative in Berlin: Wir bauen und programmieren gemeinsam Roboter. Vom Einstieg ohne Vorwissen bis zu Erfahrenen, alle sind willkommen. Jeden Donnerstag, 19 Uhr."
 
 # Kontakt – wird auf allen Seiten verwendet
 email: "appliedrobotics.tub@gmail.com"
@@ -65,6 +65,7 @@ exclude:
   - README.md
   - ZWEI-RECHNER.md
   - assets/bilder/vorschau-quelle.html
+  - assets/bilder/vorschau-arm.jpg
   - ANLEITUNG.md
   - DESIGN.md
   - SOCIAL-MEDIA.md
@@ -81,7 +82,7 @@ exclude:
 
 # Welches Logo? "kopf" (Roboterkopf, bisher) oder "tu-arm" (Roboterarm um „TU“).
 # Dateien in assets/logo/: logo-96.png/logo-192.png bzw. logo-tu-arm-96.png/-192.png
-logo: "tu-arm"
+logo: "kopf"
 
 # Bewegtes Netz aus Knoten und Linien im Hintergrund (assets/js/netz.js)?
 hintergrund_netz: true

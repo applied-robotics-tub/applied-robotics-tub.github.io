@@ -815,3 +815,8 @@ body {
 .arm__teil, .arm__teil > *, .arm__figur, .arm__backe, .arm__gelenk { fill: #fff; }
 .arm__brettkoerper { fill: #e9ebee; stroke: #6b7280; }
 .arm__feld { fill: #4b5563; opacity: .75; }
+
+/* Technik auf der Projektkarte als technische Marken: dunkel, Monospace, wie
+   Bauteil-Etiketten (statt Textzeile mit Punkten) */
+.projekt__technik { list-style: none; padding: 0; margin: .25rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem; border: 0; }
+.projekt__technik li { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .75rem; line-height: 1.25; letter-spacing: .01em; padding: .3rem .5rem; border-radius: 4px; background: #1b1d21; color: #e9eaec; }

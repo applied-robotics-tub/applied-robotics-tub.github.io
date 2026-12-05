@@ -20,6 +20,8 @@
   <p class="projekt__status">{% include feld.html obj=p f="status" %}</p>
   <p class="projekt__text">{% include feld.html obj=p f="kurzbeschreibung" %}</p>
   {%- if p.technologien and p.technologien.size > 0 %}
-  <p class="projekt__technik"><span class="sr-only">{{ t.technologien }}: </span>{{ p.technologien | join: " · " }}</p>
+  <ul class="projekt__technik" aria-label="{{ t.technologien | escape }}">
+    {%- for tech in p.technologien %}<li>{{ tech }}</li>{%- endfor %}
+  </ul>
   {%- endif %}
 </li>

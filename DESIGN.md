@@ -13,7 +13,7 @@ Rot des Logos auf und kennt man von Not-Halt-Schaltern und Warnmarkierungen.
 Es ist die einzige Farbe auf der Seite, alles andere ist Graphit.
 
 Seit 05.12.2026 ist das Standard-Design hell (Hellblau), der 3D-Arm dunkel
-(`arm_3d_stil: "dunkel"`), das Logo in der dunklen Fassung (`logo-tu-arm-dunkel-*.png`).
+(`arm_3d_stil: "dunkel"`), das Logo wieder der Roboterkopf (`logo: "kopf"`, seit 05.12.2026 abends; die TU-Arm-Fassung liegt weiter in assets/logo/).
 
 ## Farben
 

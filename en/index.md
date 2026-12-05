@@ -9,7 +9,7 @@ permalink: /en/
 ref: start
 lang: en
 titel: "Home"
-beschreibung: "Student initiative in Berlin: we build and program robots for everyday life together. Open to everyone, no prior experience needed."
+beschreibung: "Student initiative in Berlin: we build and program robots together. From complete beginners to experienced makers, everyone is welcome. Every Thursday, 7 pm."
 
 titel_gross: "We build robots."
 einleitung: "We meet regularly and develop robotic systems together, for everyday applications and playful projects. Whatever you need for that, you learn with us, hands-on."
