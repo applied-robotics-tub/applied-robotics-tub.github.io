@@ -45,7 +45,9 @@ layout: default
         {% include termin.html termin=termin %}
         {%- endfor %}
       </ul>
+      {%- unless r.rhythmus %}
       <p class="termine__leer" data-termine-leer hidden>{{ t.kein_termin }}</p>
+      {%- endunless %}
     </div>
   </section>
 

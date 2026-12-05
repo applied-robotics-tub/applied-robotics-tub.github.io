@@ -21,7 +21,17 @@
 #   rhythmus_en: "every Tuesday"
 #   uhrzeit: "18:00–20:00 Uhr"
 #   ort: "Raum MAR 0.001"
-regelmaessig: {}
+regelmaessig:
+  # Groß auf der Startseite unter „Nächstes Treffen“
+  kurz: "Jeden Donnerstag, 19:00 Uhr"
+  kurz_en: "Every Thursday, 7 pm"
+  # Zeile „Regelmäßig: …“ auf der Mitmachen-Seite
+  rhythmus: "jeden Donnerstag"
+  rhythmus_en: "every Thursday"
+  uhrzeit: "19:00 Uhr"
+  uhrzeit_en: "7 pm"
+  ort: "Ort per Mail"
+  ort_en: "location by email"
 
 # Einzelne Termine. Beispiel:
 #   - datum: 2027-01-13

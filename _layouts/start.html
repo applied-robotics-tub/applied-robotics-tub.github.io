@@ -98,15 +98,17 @@ layout: default
 <section class="rahmen abschnitt" aria-labelledby="treffen-titel">
   <h2 id="treffen-titel" class="abschnitt__titel">{{ t.naechstes_treffen }}</h2>
   <div class="abschnitt__inhalt">
+    {%- if r.kurz %}
+    <p class="treffen__wann">{% include feld.html obj=r f="kurz" %}</p>
+    {%- endif %}
     <ul class="termine" data-termine data-nur-naechster>
       {%- for termin in termine %}
       {% include termin.html termin=termin %}
       {%- endfor %}
     </ul>
+    {%- unless r.kurz %}
     <p class="termine__leer" data-termine-leer hidden>{{ t.kein_termin }}</p>
-    {%- if r.rhythmus %}
-    <p class="leise">{{ t.regelmaessig }}: {% include feld.html obj=r f="rhythmus" %}, {% include feld.html obj=r f="uhrzeit" %}, {% include feld.html obj=r f="ort" %}. <a href="{{ t.pfad_mitmachen | relative_url }}#termine">{{ t.alle_termine }}</a></p>
-    {%- endif %}
+    {%- endunless %}
     <p>{{ page.treffen_hinweis }} {%- capture mailto -%}{% include mailto.html %}{%- endcapture %} <a href="{{ mailto | strip }}">{{ page.treffen_link }}</a></p>
     {%- if termine.size > 0 %}
     <p class="leise"><a href="{{ '/termine.ics' | relative_url }}">{{ t.kalender }}</a></p>
