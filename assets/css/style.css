@@ -726,12 +726,10 @@ mark.ph { padding: 0 .2em; }
   border-top: 0; padding-top: 0; margin: 0 0 1.5rem;
   font-size: clamp(1.875rem, 3.4vw, 2.75rem); line-height: 1.1;
 }
-/* Marke über dem Titel: Punkt links, dünne lange Linie (wie ein Gelenk mit Glied) */
+/* Marke über dem Titel: dünne lange rote Linie */
 .abschnitt__titel::before {
-  content: ""; display: block; width: min(18rem, 70%); height: 9px; margin-bottom: 1rem;
-  background:
-    radial-gradient(circle at 4.5px 50%, var(--signal) 4px, transparent 4.6px),
-    linear-gradient(var(--signal), var(--signal)) 0 50% / 100% 1.5px no-repeat;
+  content: ""; display: block; width: min(18rem, 70%); height: 1.5px; margin-bottom: 1.25rem;
+  background: var(--signal);
 }
 @media (min-width: 56rem) {
   .abschnitt { display: block; }
