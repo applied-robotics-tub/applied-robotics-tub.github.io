@@ -6,10 +6,15 @@
    - Farben aus den CSS-Variablen (--text, --signal)
    - "Bewegung reduzieren": Netz treibt nicht, scrollt aber mit
    - Tab im Hintergrund: Animation pausiert
+   - Handy/Touch: kein Netz
    Ein- und ausschalten: hintergrund_netz in _config.yml.
    ================================================================== */
 (function () {
   "use strict";
+
+  // Nicht auf Handys und Touch-Tablets: Dort hinkt das Neuzeichnen beim Scrollen
+  // hinterher und das Netz wackelt.
+  if (window.matchMedia && matchMedia("(max-width: 48rem), (hover: none) and (pointer: coarse)").matches) return;
 
   var flaeche = document.createElement("canvas");
   flaeche.className = "netz";
