@@ -9,6 +9,7 @@ kurzbeschreibung: "Ein Roboterarm spielt Schach gegen Online-Gegner: Er setzt ih
 technologien:
   - "SO-101 Roboterarm (LeRobot)"
   - "Python, python-chess"
+  - "Imitation Learning mit Kamerabildern (ACT)"
   - "Lichess Board-API"
 
 status: "in Arbeit"

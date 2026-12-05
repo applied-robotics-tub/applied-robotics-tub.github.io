@@ -746,7 +746,7 @@ mark.ph { padding: 0 .2em; }
 @media (min-width: 40rem) { .zeilen--kacheln { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 72rem) { .zeilen--kacheln { grid-template-columns: repeat(4, 1fr); } }
 .zeilen--kacheln div,
-.zeilen--kacheln div:first-child { display: block; padding: 1.5rem 1.375rem 1.625rem; background: var(--flaeche); border-radius: 18px; }
+.zeilen--kacheln div:first-child { display: block; padding: 1.5rem 1.375rem 1.625rem; background: var(--flaeche); }
 .zeilen--kacheln dt { font-size: 1.125rem; margin-bottom: .5rem; }
 
 /* Steckbrief-Leiste als weiche Fläche (wie die Kacheln), damit sie nicht lose im Raum steht */
@@ -805,7 +805,7 @@ body {
 @media print { .netz { display: none; } }
 
 /* Projektkarten als weiße Flächen, damit sie sich vom blauen Grund abheben */
-.projekt { background: #fff; border-radius: 18px; overflow: hidden; padding-bottom: 1.25rem; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .06); }
+.projekt { background: #fff; border-top: 3px solid var(--signal); overflow: hidden; padding-bottom: 1.25rem; }   /* eckig, rote Oberkante statt weichem Schatten */
 .projekt > :not(.projekt__bild) { padding-left: 1.25rem; padding-right: 1.25rem; }
 .projekt__bild { margin-bottom: 1rem; }
 .projekt__zeichnung { background: #fff; }
@@ -816,7 +816,13 @@ body {
 .arm__brettkoerper { fill: #e9ebee; stroke: #6b7280; }
 .arm__feld { fill: #4b5563; opacity: .75; }
 
-/* Technik auf der Projektkarte als technische Marken: dunkel, Monospace, wie
-   Bauteil-Etiketten (statt Textzeile mit Punkten) */
-.projekt__technik { list-style: none; padding: 0; margin: .25rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem; border: 0; }
-.projekt__technik li { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .75rem; line-height: 1.25; letter-spacing: .01em; padding: .3rem .5rem; border-radius: 4px; background: #1b1d21; color: #e9eaec; }
+/* Technik auf der Projektkarte als schlichte Liste im Code-Look (Fuß der Karte unter
+   feiner Linie): Schreibmaschinen-Schrift, Spiegelstriche "-" wie in einer Textdatei */
+.projekt__technik {
+  list-style: none; margin: .25rem 0 0; padding: .75rem 1.25rem 0;
+  border-top: 1px solid #d5d7da; color: var(--text);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .75rem; line-height: 1.75;
+}
+.projekt > .projekt__technik { padding: .75rem 1.25rem 0; margin: .25rem 0 0; }
+.projekt__technik li { padding-left: 1.4em; text-indent: -1.4em; }
+.projekt__technik li::before { content: "-\00a0\00a0"; color: var(--text-leise); }
