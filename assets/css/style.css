@@ -18,13 +18,13 @@
 
   /* Hellblau seit 05.12.2026 (zuerst fast weiß #eef4fb, davor Nachtblau #18243a,
      davor fast schwarz #141412). Kontraste auf dem Grund: Text 12,9:1, leise 6,3:1, Rot-Text 5,8:1 */
-  --hintergrund: #e7e8ea;   /* Neutralgrau (Test 05.12.2026; davor Hellblau #dbe9f8 / #c8dcf2 / #a9c4e2 / #12223a / #40546f) */
-  --flaeche: #d8dadd;
-  --linie: #c2c5ca;
+  --hintergrund: #cecfd0;   /* Neutralgrau (05.12.2026; zuerst #e7e8ea, dann #dcdee1; davor Hellblau #dbe9f8 / #c8dcf2 / #a9c4e2 / #12223a / #40546f) */
+  --flaeche: #bfc0c2;
+  --linie: #a7a8ab;
   --text: #1b1d21;
-  --text-leise: #4a4e55;
+  --text-leise: #3d4148;
   --signal: #d62839;
-  --signal-text: #ad1a2b;   /* Rot für kleine Schrift */
+  --signal-text: #951424;   /* Rot für kleine Schrift */
   --auf-signal: #ffffff;
   --ph: #b0123a;
   --ph-hg: rgba(176, 18, 58, .07);

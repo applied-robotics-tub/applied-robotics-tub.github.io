@@ -32,12 +32,11 @@ steckbrief:
 fuer_wen:
   titel: "Für wen"
   text: |
-    Für Studierende der TU Berlin und anderer Berliner Hochschulen, die
-    Robotik ausprobieren wollen und nicht wissen, wo sie anfangen sollen.
+    Für Studierende der TU Berlin und anderer Berliner Hochschulen, die sich
+    für Robotik begeistern: von Anfängern ohne Vorwissen bis zu Erfahrenen,
+    die schon eigene Roboter gebaut haben.
 
-    Du musst weder löten noch programmieren können, und du musst nichts
-    Technisches studieren. Genau diese Grundlagen erarbeiten wir zusammen.
-    Wenn du dich fragst, ob du genug kannst: Die Gruppe ist für dich gedacht.
+    Alle sind willkommen.
 
 lernen:
   titel: "Was du lernst"

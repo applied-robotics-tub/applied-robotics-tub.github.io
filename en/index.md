@@ -30,13 +30,11 @@ steckbrief:
 fuer_wen:
   titel: "Who it's for"
   text: |
-    For students at TU Berlin and other Berlin universities who want to try
-    robotics and don't know where to start.
+    For students at TU Berlin and other Berlin universities who are into
+    robotics: from complete beginners to experienced makers who have already
+    built robots of their own.
 
-    You don't need to know how to solder or code, and you don't need to
-    study anything technical. Those are exactly the basics we work out
-    together. If you're wondering whether you know enough: this group is
-    meant for you.
+    Everyone is welcome.
 
 lernen:
   titel: "What you learn"
