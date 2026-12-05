@@ -826,3 +826,6 @@ body {
 .projekt > .projekt__technik { padding: .75rem 1.25rem 0; margin: .25rem 0 0; }
 .projekt__technik li { padding-left: 1.4em; text-indent: -1.4em; }
 .projekt__technik li::before { content: "-\00a0\00a0"; color: var(--text-leise); }
+
+/* Bildunterschrift 3D-Arm: Bedienhinweis und Anhalten-Knopf in eigener Zeile */
+.arm3d__bedienzeile { display: block; margin-top: .2rem; }
