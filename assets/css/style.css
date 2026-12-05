@@ -728,7 +728,7 @@ mark.ph { padding: 0 .2em; }
 }
 /* Marke über dem Titel: Punkt links, dünne lange Linie (wie ein Gelenk mit Glied) */
 .abschnitt__titel::before {
-  content: ""; display: block; width: 10rem; height: 9px; margin-bottom: 1rem;
+  content: ""; display: block; width: min(18rem, 70%); height: 9px; margin-bottom: 1rem;
   background:
     radial-gradient(circle at 4.5px 50%, var(--signal) 4px, transparent 4.6px),
     linear-gradient(var(--signal), var(--signal)) 0 50% / 100% 1.5px no-repeat;
@@ -768,3 +768,14 @@ mark.ph { padding: 0 .2em; }
 .abschnitt--mittig .projekte { text-align: left; justify-content: center; }
 @media (min-width: 40rem) { .abschnitt--mittig .projekte { grid-template-columns: repeat(auto-fit, minmax(16rem, 22rem)); } }
 .abschnitt--mittig .zeilen--kacheln { text-align: left; }
+
+/* Hintergrund (05.12.2026): feines Punktraster wie eine Lochrasterplatine,
+   dazu ein weicher roter Schein oben rechts und ein blauer links. Steht fest. */
+body {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 85% 10%, rgba(214, 40, 57, .10), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(80, 130, 220, .10), transparent 70%),
+    radial-gradient(rgba(167, 178, 196, .13) 1.1px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+  background-attachment: fixed;
+}
