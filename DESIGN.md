@@ -18,20 +18,22 @@ Dunkel ist das Standard-Design. Hell bleibt als umschaltbare Variante.
 
 | Rolle               | Dunkel (Standard) | Hell      | Verwendung |
 |---------------------|-------------------|-----------|------------|
-| Hintergrund         | `#141412`         | `#f4f4f1` | Seitenfläche. Leicht warm getönt, nie reines Schwarz/Weiß |
-| Fläche              | `#1d1c19`         | `#e9e8e2` | abgesetzte Zeilen, Fußbereich, Bildflächen |
-| Linie               | `#33322c`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
+| Hintergrund         | `#18243a`         | `#f4f4f1` | Seitenfläche. Nachtblau (seit 05.12.2026, vorher `#141412`) |
+| Fläche              | `#213049`         | `#e9e8e2` | abgesetzte Zeilen, Fußbereich, Bildflächen |
+| Linie               | `#33445f`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
 | Text                | `#ebeae3`         | `#171611` | Fließtext und Überschriften |
-| Text leise          | `#a29f93`         | `#5a584e` | Bezeichnungen, Metadaten |
-| Signal (Akzent)     | `#d62839`         | `#d62839` | Primär-Knopf, Fokusrahmen, Linkunterstreichung, aktiver Menüpunkt; in Zeichnungen Gelenke, Zielkreuz, Fahrspur, „läuft“ |
+| Text leise          | `#a7b2c4`         | `#5a584e` | Bezeichnungen, Metadaten |
+| Signal (Akzent)     | `#d62839`         | `#d62839` | Primär-Knopf, Fokusrahmen, Linkunterstreichung, aktiver Menüpunkt, Linie über Abschnittstiteln und Steckbrief; in Zeichnungen Gelenke, Zielkreuz, Fahrspur, „läuft“ |
+| Signal-Text         | `#ff6b78`         | –         | Rot für kleine Schrift: Projektstatus, Begriffe in „Was du lernst“ (5,6:1) |
 | Platzhalter         | `#ff7a93`         | `#b0123a` | gestrichelte Markierung fehlender Inhalte (verschwindet mit den Inhalten) |
 
 Das Signalrot nimmt das Rot des Logos auf, ist aber aufgehellt: Das
 Logo-Rot `#A90C18` hat auf dem dunklen Hintergrund nur 2,4:1 Kontrast und
-wäre als Unterstreichung kaum zu erkennen. `#d62839` kommt auf 3,7:1 gegen
+wäre als Unterstreichung kaum zu erkennen. `#d62839` kommt auf 3,1:1 gegen
 den Hintergrund und trägt weißen Text mit 5,0:1.
 
-Rot wird nie als Textfarbe verwendet. Links sind textfarben mit roter
+Rot wird als Textfarbe nur in der hellen Fassung `#ff6b78` und nur für
+kurze Auszeichnungen verwendet (Status, Begriffe). Links sind textfarben mit roter
 Unterstreichung, so funktionieren sie in beiden Modi. Text auf Rot ist
 immer Weiß.
 

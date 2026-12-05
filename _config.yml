@@ -78,3 +78,7 @@ exclude:
   - netlify.toml
   - vendor
   - .bundle
+
+# Welches Logo? "kopf" (Roboterkopf, bisher) oder "tu-arm" (Roboterarm um „TU“).
+# Dateien in assets/logo/: logo-96.png/logo-192.png bzw. logo-tu-arm-96.png/-192.png
+logo: "tu-arm"
