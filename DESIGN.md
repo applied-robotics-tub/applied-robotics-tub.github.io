@@ -19,13 +19,13 @@ Seit 05.12.2026 ist das Standard-Design hell (Hellblau), der 3D-Arm dunkel
 
 | Rolle               | Standard          | alt. Hell | Verwendung |
 |---------------------|-------------------|-----------|------------|
-| Hintergrund         | `#eef4fb`         | `#f4f4f1` | Seitenfläche. Hellblau (seit 05.12.2026; davor Nachtblau `#18243a`, davor `#141412`) |
-| Fläche              | `#dde9f6`         | `#e9e8e2` | abgesetzte Zeilen, Fußbereich, Bildflächen |
-| Linie               | `#c3d4e8`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
+| Hintergrund         | `#dbe9f8`         | `#f4f4f1` | Seitenfläche. Hellblau (seit 05.12.2026; zuerst `#eef4fb`, davor Nachtblau `#18243a`, davor `#141412`) |
+| Fläche              | `#c8dcf2`         | `#e9e8e2` | abgesetzte Zeilen, Fußbereich, Bildflächen |
+| Linie               | `#a9c4e2`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
 | Text                | `#12223a`         | `#171611` | Fließtext und Überschriften |
-| Text leise          | `#4c5d75`         | `#5a584e` | Bezeichnungen, Metadaten |
+| Text leise          | `#40546f`         | `#5a584e` | Bezeichnungen, Metadaten |
 | Signal (Akzent)     | `#d62839`         | `#d62839` | Primär-Knopf, Fokusrahmen, Linkunterstreichung, aktiver Menüpunkt, Linie über Abschnittstiteln und Steckbrief; in Zeichnungen Gelenke, Zielkreuz, Fahrspur, „läuft“ |
-| Signal-Text         | `#b81d2e`         | –         | Rot für kleine Schrift: Projektstatus, Begriffe in „Was du lernst“ (5,8:1) |
+| Signal-Text         | `#ad1a2b`         | –         | Rot für kleine Schrift: Projektstatus, Begriffe in „Was du lernst“ (5,8:1) |
 | Platzhalter         | `#ff7a93`         | `#b0123a` | gestrichelte Markierung fehlender Inhalte (verschwindet mit den Inhalten) |
 
 Das Signalrot nimmt das Rot des Logos auf, ist aber aufgehellt: Das
@@ -201,7 +201,7 @@ eigener Block am Ende von `assets/css/style.css`.
 
 ## Hell (05.12.2026)
 
-Rückmeldung: Dunkel gefiel nicht. Grund jetzt Hellblau `#eef4fb` mit
+Rückmeldung: Dunkel gefiel nicht. Grund jetzt Hellblau `#dbe9f8` (zuerst `#eef4fb`, war Oskar zu weiß) mit
 dunkelblauer Schrift, Rot bleibt Akzent. Der 3D-Arm steht dunkel (Carbon-Look),
 weil der weiße Arm auf hellem Grund verschwimmt. Das Logo hat eine dunkle
 Fassung: Die hellgrauen Teile („T“, Gelenke) sind dunkelblau.

@@ -53,7 +53,7 @@ export function baueBuehne(F, klein) {
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.setClearColor(0x000000, 0);
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = false;   // keine Schatten (05.12.2026, Wunsch: Bühne ohne Schatten)
   renderer.shadowMap.type = PCFSoftShadowMap;
 
   const szene = new Scene();
@@ -109,7 +109,7 @@ export function baueBuehne(F, klein) {
   kegel.position.set(0, 0, TISCH - 0.0004); kegel.renderOrder = -2; welt.add(kegel);
 
   const schatten = new Mesh(new PlaneGeometry(2.4, 2.4), new ShadowMaterial({ color: F.grund, opacity: 0.86, toneMapped: false, depthWrite: false }));
-  schatten.position.set(0, 0, TISCH - 0.0002); schatten.receiveShadow = true; schatten.renderOrder = -1; welt.add(schatten);
+  schatten.position.set(0, 0, TISCH - 0.0002); schatten.receiveShadow = true; schatten.renderOrder = -1;   // nicht mehr in der Szene: ohne Schatten
 
   /* ---------- Brett ---------- */
   const brett = new Group(); welt.add(brett);
