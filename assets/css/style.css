@@ -728,7 +728,7 @@ mark.ph { padding: 0 .2em; }
 }
 /* Marke über dem Titel: dünne lange rote Linie */
 .abschnitt__titel::before {
-  content: ""; display: block; width: min(18rem, 70%); height: 1.5px; margin-bottom: 1.25rem;
+  content: ""; display: block; width: min(18rem, 70%); height: 2px; margin-bottom: 1.25rem;
   background: var(--signal);
 }
 @media (min-width: 56rem) {
@@ -777,3 +777,22 @@ body {
   background-size: 100% 100%, 100% 100%, 28px 28px;
   background-attachment: fixed;
 }
+/* Um die 3D-Bühne kein Hintergrundraster: sonst läuft das schräge Bodenraster des
+   3D-Bilds durch das gerade Raster. Eigene Ebene unter Rahmen und 3D-Bild, mit
+   denselben Farbscheinen wie body (fest), nur ohne Punkte; Rand weich ausgeblendet. */
+.arm3d--buehne::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -2rem calc(-1 * var(--rand)) -5rem;
+  background-color: var(--hintergrund);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 85% 10%, rgba(214, 40, 57, .10), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(80, 130, 220, .10), transparent 70%);
+  background-attachment: fixed;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+}
+@media (min-width: 64rem) {
+  .arm3d--buehne::before { inset: -5.5rem calc(-1 * var(--rand)) -7rem -30%; }
+  .arm3d--projekt::before { inset: -2rem 0 -5rem; }
+}
+.arm3d--buehne { isolation: isolate; }
