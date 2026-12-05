@@ -1,8 +1,10 @@
 /* ==================================================================
    Hintergrund: langsam treibendes Netz aus Knoten und feinen Linien
-   (wie ein neuronales Netz). Liegt fest hinter der ganzen Seite.
+   (wie ein neuronales Netz). Das Netz gehört zur Seite und scrollt mit:
+   Die Knoten liegen über die ganze Seitenhöhe verteilt, gezeichnet wird
+   nur der sichtbare Ausschnitt (Leinwand in Fenstergröße, fest).
    - Farben aus den CSS-Variablen (--text, --signal)
-   - "Bewegung reduzieren": Netz steht still
+   - "Bewegung reduzieren": Netz treibt nicht, scrollt aber mit
    - Tab im Hintergrund: Animation pausiert
    Ein- und ausschalten: hintergrund_netz in _config.yml.
    ================================================================== */
@@ -31,46 +33,67 @@
   var HELLBLAU = "70,130,220";
 
   var REICHWEITE = 150;          // ab diesem Abstand keine Linie mehr (px)
-  var knoten = [], breite = 0, hoehe = 0, dpr = 1;
+  var DICHTE = 30000;            // ein Knoten je so viele Quadratpixel
+  var knoten = [], breite = 0, hoehe = 0, seite = 0, dpr = 1;
 
-  function baue() {
+  function neuerKnoten(y) {
+    var z = Math.random();
+    return {
+      x: Math.random() * breite, y: y,
+      vx: (Math.random() - 0.5) * 9, vy: (Math.random() - 0.5) * 9,   // px pro Sekunde
+      r: 1.2 + Math.random() * 1.6,
+      farbe: z < 0.08 ? ROT : z < 0.28 ? HELLBLAU : BLAU,
+      leuchtet: z < 0.28
+    };
+  }
+
+  function seitenhoehe() {
+    return Math.max(document.documentElement.scrollHeight, window.innerHeight);
+  }
+
+  // Leinwand an das Fenster anpassen; Knoten nur neu verteilen, wenn sich die Breite ändert
+  function baue(neu) {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     breite = window.innerWidth; hoehe = window.innerHeight;
     flaeche.width = Math.round(breite * dpr); flaeche.height = Math.round(hoehe * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var anzahl = Math.max(14, Math.min(45, Math.round(breite * hoehe / 30000)));
-    knoten = [];
-    for (var i = 0; i < anzahl; i++) {
-      var z = Math.random();
-      knoten.push({
-        x: Math.random() * breite, y: Math.random() * hoehe,
-        vx: (Math.random() - 0.5) * 9, vy: (Math.random() - 0.5) * 9,   // px pro Sekunde
-        r: 1.2 + Math.random() * 1.6,
-        farbe: z < 0.08 ? ROT : z < 0.28 ? HELLBLAU : BLAU,
-        leuchtet: z < 0.28
-      });
-    }
+    if (neu) knoten = [];
+    passeHoeheAn();
+  }
+
+  // Seite länger geworden (Bilder, 3D geladen): unten Knoten ergänzen, sonst überzählige entfernen
+  function passeHoeheAn() {
+    var h = seitenhoehe();
+    var soll = Math.round(breite * h / DICHTE);
+    if (h > seite) for (var i = knoten.length; i < soll; i++) knoten.push(neuerKnoten(seite + Math.random() * (h - seite)));
+    seite = h;
+    knoten = knoten.filter(function (k) { return k.y <= seite + 20; });
   }
 
   function zeichne() {
+    var oben = window.scrollY || window.pageYOffset || 0;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, breite, hoehe);
-    var i, j, a, b, dx, dy, d;
-    for (i = 0; i < knoten.length; i++) {
-      a = knoten[i];
-      for (j = i + 1; j < knoten.length; j++) {
-        b = knoten[j];
+    ctx.translate(0, -oben);
+    // nur Knoten im sichtbaren Ausschnitt (plus Linienreichweite)
+    var sicht = [], von = oben - REICHWEITE, bis = oben + hoehe + REICHWEITE, i, j, a, b, dx, dy, d;
+    for (i = 0; i < knoten.length; i++) if (knoten[i].y > von && knoten[i].y < bis) sicht.push(knoten[i]);
+    ctx.lineWidth = 1;
+    for (i = 0; i < sicht.length; i++) {
+      a = sicht[i];
+      for (j = i + 1; j < sicht.length; j++) {
+        b = sicht[j];
         dx = a.x - b.x; dy = a.y - b.y;
         if (dx > REICHWEITE || dx < -REICHWEITE || dy > REICHWEITE || dy < -REICHWEITE) continue;
         d = Math.sqrt(dx * dx + dy * dy);
         if (d < REICHWEITE) {
           ctx.strokeStyle = "rgba(" + BLAU + "," + (0.08 * (1 - d / REICHWEITE)).toFixed(3) + ")";
-          ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
     }
-    for (i = 0; i < knoten.length; i++) {
-      a = knoten[i];
+    for (i = 0; i < sicht.length; i++) {
+      a = sicht[i];
       if (a.leuchtet) {
         ctx.fillStyle = "rgba(" + a.farbe + ",0.06)";
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r * 3.2, 0, 6.2832); ctx.fill();
@@ -80,7 +103,7 @@
     }
   }
 
-  var zuletzt = 0, laeuft = false;
+  var zuletzt = 0, laeuft = false, angefordert = false;
   function schritt(t) {
     if (!laeuft) return;
     var dt = zuletzt ? Math.min(0.05, (t - zuletzt) / 1000) : 0;
@@ -89,7 +112,7 @@
       var k = knoten[i];
       k.x += k.vx * dt; k.y += k.vy * dt;
       if (k.x < -20) k.x = breite + 20; else if (k.x > breite + 20) k.x = -20;
-      if (k.y < -20) k.y = hoehe + 20; else if (k.y > hoehe + 20) k.y = -20;
+      if (k.y < -20) k.y = seite + 20; else if (k.y > seite + 20) k.y = -20;
     }
     zeichne();
     requestAnimationFrame(schritt);
@@ -97,14 +120,26 @@
   function start() { if (ruhig || laeuft) return; laeuft = true; zuletzt = 0; requestAnimationFrame(schritt); }
   function stopp() { laeuft = false; }
 
-  baue(); zeichne(); start();
+  // Ohne laufende Animation (Bewegung reduziert) beim Scrollen neu zeichnen
+  function spaeterZeichnen() {
+    if (laeuft || angefordert) return;
+    angefordert = true;
+    requestAnimationFrame(function () { angefordert = false; zeichne(); });
+  }
+
+  baue(true); zeichne(); start();
+  window.addEventListener("scroll", spaeterZeichnen, { passive: true });
   document.addEventListener("visibilitychange", function () { if (document.hidden) stopp(); else start(); });
   var warte;
   window.addEventListener("resize", function () {
     clearTimeout(warte);
     warte = setTimeout(function () {
-      // Nur bei echter Größenänderung neu verteilen (mobile Adressleiste ändert nur die Höhe wenig)
-      if (Math.abs(window.innerWidth - breite) > 40 || Math.abs(window.innerHeight - hoehe) > 160) { baue(); zeichne(); }
+      var breiter = Math.abs(window.innerWidth - breite) > 40;
+      if (breiter) seite = 0;
+      baue(breiter); zeichne();
     }, 200);
   });
+  // Seitenhöhe ändert sich nach dem Laden (Schrift, Bilder, 3D-Bühne)
+  if (window.ResizeObserver) new ResizeObserver(function () { passeHoeheAn(); spaeterZeichnen(); }).observe(document.body);
+  window.addEventListener("load", function () { passeHoeheAn(); spaeterZeichnen(); });
 })();
