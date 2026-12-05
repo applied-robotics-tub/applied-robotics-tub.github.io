@@ -21,10 +21,10 @@
   {%- if page.noindex %}
   <meta name="robots" content="noindex">
   {%- endif %}
-  <meta name="color-scheme" content="{% if site.farbschema_umschalter %}dark light{% else %}dark{% endif %}">
+  <meta name="color-scheme" content="{% if site.farbschema_umschalter %}light dark{% else %}light{% endif %}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="icon" href="{% if site.logo == 'tu-arm' %}{{ '/assets/logo/favicon-tu-arm.png' | relative_url }}{% else %}{{ '/assets/bilder/favicon.png' | relative_url }}{% endif %}" type="image/png">
-  <link rel="apple-touch-icon" href="{% if site.logo == 'tu-arm' %}{{ '/assets/logo/favicon-tu-arm.png' | relative_url }}{% else %}{{ '/assets/bilder/favicon.png' | relative_url }}{% endif %}">
+  <link rel="icon" href="{% if site.logo == 'tu-arm' %}{{ '/assets/logo/favicon-tu-arm-dunkel.png' | relative_url }}{% else %}{{ '/assets/bilder/favicon.png' | relative_url }}{% endif %}" type="image/png">
+  <link rel="apple-touch-icon" href="{% if site.logo == 'tu-arm' %}{{ '/assets/logo/favicon-tu-arm-dunkel.png' | relative_url }}{% else %}{{ '/assets/bilder/favicon.png' | relative_url }}{% endif %}">
 
   <!-- Vorschau beim Teilen (LinkedIn, WhatsApp, Mastodon …) -->
   <meta property="og:type" content="website">
@@ -58,6 +58,9 @@
   <script src="{{ '/assets/js/arm3d-vorab.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {%- endif %}{%- endif %}
   <script src="{{ '/assets/js/seite.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- if site.hintergrund_netz %}
+  <script src="{{ '/assets/js/netz.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- endif %}
 </head>
 <body>
   <a class="skip-link" href="#inhalt">{{ t.zum_inhalt }}</a>

@@ -31,7 +31,7 @@ arm_interaktiv: false
 arm_3d: true
 # Farbe des 3D-Arms: "hell" (helle Druckteile, hebt sich am besten ab)
 # oder "dunkel" (schwarz wie PETG-CF, mit feinen hellen Kanten).
-arm_3d_stil: "hell"
+arm_3d_stil: "dunkel"
 
 # Hauptsprache
 lang: de
@@ -82,3 +82,6 @@ exclude:
 # Welches Logo? "kopf" (Roboterkopf, bisher) oder "tu-arm" (Roboterarm um „TU“).
 # Dateien in assets/logo/: logo-96.png/logo-192.png bzw. logo-tu-arm-96.png/-192.png
 logo: "tu-arm"
+
+# Bewegtes Netz aus Knoten und Linien im Hintergrund (assets/js/netz.js)?
+hintergrund_netz: true

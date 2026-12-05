@@ -16,22 +16,23 @@
 :root {
   --schrift: "Archivo", "Helvetica Neue", Arial, sans-serif;
 
-  /* Nachtblau seit 05.12.2026 (vorher fast schwarz: #141412 / #1d1c19 / #33322c / #a29f93) */
-  --hintergrund: #18243a;
-  --flaeche: #213049;
-  --linie: #33445f;
-  --text: #ebeae3;
-  --text-leise: #a7b2c4;
+  /* Hellblau seit 05.12.2026 (davor Nachtblau #18243a / #213049 / #33445f / #ebeae3 / #a7b2c4,
+     davor fast schwarz #141412). Kontraste auf dem Grund: Text 14,4:1, leise 6,1:1, Rot-Text 5,8:1 */
+  --hintergrund: #eef4fb;
+  --flaeche: #dde9f6;
+  --linie: #c3d4e8;
+  --text: #12223a;
+  --text-leise: #4c5d75;
   --signal: #d62839;
-  --signal-text: #ff6b78;   /* Rot für kleine Schrift auf dem dunklen Grund (Kontrast 5,6:1) */
+  --signal-text: #b81d2e;   /* Rot für kleine Schrift */
   --auf-signal: #ffffff;
-  --ph: #ff7a93;
-  --ph-hg: rgba(255, 122, 147, .1);
+  --ph: #b0123a;
+  --ph-hg: rgba(176, 18, 58, .07);
 
   --rand: 1rem;
   --breite: 78rem;
   --abstand-abschnitt: 3.5rem;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 :root[data-theme="light"] {
@@ -83,7 +84,7 @@ h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; margin: 0 0 .25rem
 a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: rgba(235, 234, 227, .35);
+  text-decoration-color: rgba(18, 34, 58, .35);
   text-decoration-thickness: 1px;
   text-underline-offset: .28em;
   transition: color 120ms ease-out, text-decoration-color 120ms ease-out;
@@ -765,19 +766,18 @@ mark.ph { padding: 0 .2em; }
 .abschnitt--mittig .abschnitt__titel { text-align: center; }
 .abschnitt--mittig .abschnitt__titel::before { margin-left: auto; margin-right: auto; }
 .abschnitt--mittig .abschnitt__inhalt { text-align: center; }
-.abschnitt--mittig .fliesstext { margin-left: auto; margin-right: auto; }
+.abschnitt--mittig .fliesstext { margin-left: auto; margin-right: auto; max-width: 54rem; }
 .abschnitt--mittig .projekte { text-align: left; justify-content: center; }
 @media (min-width: 40rem) { .abschnitt--mittig .projekte { grid-template-columns: repeat(auto-fit, minmax(16rem, 22rem)); } }
 .abschnitt--mittig .zeilen--kacheln { text-align: left; }
 
-/* Hintergrund (05.12.2026): feines Punktraster wie eine Lochrasterplatine,
-   dazu ein weicher roter Schein oben rechts und ein blauer links. Steht fest. */
+/* Hintergrund (05.12.2026): weicher roter Schein oben rechts und ein blauer links,
+   steht fest. Darüber das bewegte Netz aus assets/js/netz.js (canvas.netz). */
 body {
   background-image:
-    radial-gradient(ellipse 60% 50% at 85% 10%, rgba(214, 40, 57, .10), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(80, 130, 220, .10), transparent 70%),
-    radial-gradient(rgba(167, 178, 196, .13) 1.1px, transparent 1.5px);
-  background-size: 100% 100%, 100% 100%, 28px 28px;
+    radial-gradient(ellipse 60% 50% at 85% 10%, rgba(214, 40, 57, .07), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(60, 120, 220, .12), transparent 70%);
+  background-size: 100% 100%, 100% 100%;
   background-attachment: fixed;
 }
 /* Um die 3D-Bühne kein Hintergrundraster: sonst läuft das schräge Bodenraster des
@@ -788,8 +788,8 @@ body {
   inset: -2rem calc(-1 * var(--rand)) -5rem;
   background-color: var(--hintergrund);
   background-image:
-    radial-gradient(ellipse 60% 50% at 85% 10%, rgba(214, 40, 57, .10), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(80, 130, 220, .10), transparent 70%);
+    radial-gradient(ellipse 60% 50% at 85% 10%, rgba(214, 40, 57, .07), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(60, 120, 220, .12), transparent 70%);
   background-attachment: fixed;
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
@@ -799,3 +799,7 @@ body {
   .arm3d--projekt::before { inset: -2rem 0 -5rem; }
 }
 .arm3d--buehne { isolation: isolate; }
+
+/* Bewegtes Netz im Hintergrund (assets/js/netz.js) */
+.netz { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+@media print { .netz { display: none; } }

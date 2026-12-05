@@ -12,19 +12,20 @@ Haarlinien statt Kästen, eine einzige Signalfarbe. Das Signalrot nimmt das
 Rot des Logos auf und kennt man von Not-Halt-Schaltern und Warnmarkierungen.
 Es ist die einzige Farbe auf der Seite, alles andere ist Graphit.
 
-Dunkel ist das Standard-Design. Hell bleibt als umschaltbare Variante.
+Seit 05.12.2026 ist das Standard-Design hell (Hellblau), der 3D-Arm dunkel
+(`arm_3d_stil: "dunkel"`), das Logo in der dunklen Fassung (`logo-tu-arm-dunkel-*.png`).
 
 ## Farben
 
-| Rolle               | Dunkel (Standard) | Hell      | Verwendung |
+| Rolle               | Standard          | alt. Hell | Verwendung |
 |---------------------|-------------------|-----------|------------|
-| Hintergrund         | `#18243a`         | `#f4f4f1` | Seitenfläche. Nachtblau (seit 05.12.2026, vorher `#141412`) |
-| Fläche              | `#213049`         | `#e9e8e2` | abgesetzte Zeilen, Fußbereich, Bildflächen |
-| Linie               | `#33445f`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
-| Text                | `#ebeae3`         | `#171611` | Fließtext und Überschriften |
-| Text leise          | `#a7b2c4`         | `#5a584e` | Bezeichnungen, Metadaten |
+| Hintergrund         | `#eef4fb`         | `#f4f4f1` | Seitenfläche. Hellblau (seit 05.12.2026; davor Nachtblau `#18243a`, davor `#141412`) |
+| Fläche              | `#dde9f6`         | `#e9e8e2` | abgesetzte Zeilen, Fußbereich, Bildflächen |
+| Linie               | `#c3d4e8`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
+| Text                | `#12223a`         | `#171611` | Fließtext und Überschriften |
+| Text leise          | `#4c5d75`         | `#5a584e` | Bezeichnungen, Metadaten |
 | Signal (Akzent)     | `#d62839`         | `#d62839` | Primär-Knopf, Fokusrahmen, Linkunterstreichung, aktiver Menüpunkt, Linie über Abschnittstiteln und Steckbrief; in Zeichnungen Gelenke, Zielkreuz, Fahrspur, „läuft“ |
-| Signal-Text         | `#ff6b78`         | –         | Rot für kleine Schrift: Projektstatus, Begriffe in „Was du lernst“ (5,6:1) |
+| Signal-Text         | `#b81d2e`         | –         | Rot für kleine Schrift: Projektstatus, Begriffe in „Was du lernst“ (5,8:1) |
 | Platzhalter         | `#ff7a93`         | `#b0123a` | gestrichelte Markierung fehlender Inhalte (verschwindet mit den Inhalten) |
 
 Das Signalrot nimmt das Rot des Logos auf, ist aber aufgehellt: Das
@@ -197,3 +198,19 @@ kurze rote Marke (2,5 rem × 3 px). Gliederung entsteht durch Abstand und
 Schriftgröße. Einzige Ausnahme: „Was du lernst“ steht als vier weiche Kacheln
 (Fläche, 18 px Radius), damit die Seite nicht gleichförmig wird. Umgesetzt als
 eigener Block am Ende von `assets/css/style.css`.
+
+## Hell (05.12.2026)
+
+Rückmeldung: Dunkel gefiel nicht. Grund jetzt Hellblau `#eef4fb` mit
+dunkelblauer Schrift, Rot bleibt Akzent. Der 3D-Arm steht dunkel (Carbon-Look),
+weil der weiße Arm auf hellem Grund verschwimmt. Das Logo hat eine dunkle
+Fassung: Die hellgrauen Teile („T“, Gelenke) sind dunkelblau.
+
+## Netz im Hintergrund (05.12.2026)
+
+Auf Wunsch (Vorbild robotum.info) treibt hinter der ganzen Seite ein blasses
+Netz aus Knoten und Linien (`assets/js/netz.js`, Schalter `hintergrund_netz`).
+Bewusste Ausnahme von „keine Partikelhintergründe“. Regeln: sehr blass, damit
+Text lesbar bleibt (erste Fassung war zu anstrengend); höchstens 45 Knoten;
+steht bei „Bewegung reduzieren“ still; pausiert im Hintergrund-Tab; hinter
+der 3D-Bühne ruhiger Grund.
