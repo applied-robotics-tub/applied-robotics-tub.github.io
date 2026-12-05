@@ -709,3 +709,40 @@ mark.ph { padding: 0 .2em; }
     mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 84%, transparent);
   }
 }
+
+/* ==================================================================
+   Offenes Layout (05.12.2026): weniger Kästen.
+   Keine Rahmen und Haarlinien mehr, Abschnittstitel groß über dem
+   Inhalt mit kurzer roter Marke. Zum Zurücknehmen diesen Block löschen.
+   ================================================================== */
+.zeichnung__rahmen { border: 0; background: transparent; }
+.zeichnung__rahmen::before, .zeichnung__rahmen::after { display: none; }
+.zeichnung__kopf { display: none; }
+.messwerte { border-bottom: 0; }
+.steckbrief, .steckbrief--leiste { border: 0; }
+.steckbrief div, .steckbrief--leiste div + div { border: 0; }
+.zeilen div, .liste li, .person, .eintrag, .projekt__technik, .fuss { border: 0; }
+.projekt__zeichnung { border: 0; }
+.abschnitt { padding-top: calc(var(--abstand-abschnitt) * 1.3); }
+.abschnitt--ohne-titel { padding-top: 0; }
+.abschnitt__titel {
+  border-top: 0; padding-top: 0; margin: 0 0 1.5rem;
+  font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.05;
+}
+.abschnitt__titel::before {
+  content: ""; display: block; width: 2.5rem; height: 3px;
+  background: var(--signal); margin-bottom: 1rem;
+}
+@media (min-width: 56rem) {
+  .abschnitt { display: block; }
+  .abschnitt__titel { margin-bottom: 2.25rem; }
+  .abschnitt__inhalt { border-top: 0; padding-top: 0; }
+}
+
+/* „Was du lernst“ als weiche Kacheln: bewusst die eine Stelle mit Flächen statt offener Zeilen */
+.zeilen--kacheln { display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .zeilen--kacheln { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 72rem) { .zeilen--kacheln { grid-template-columns: repeat(4, 1fr); } }
+.zeilen--kacheln div,
+.zeilen--kacheln div:first-child { display: block; padding: 1.5rem 1.375rem 1.625rem; background: var(--flaeche); border-radius: 18px; }
+.zeilen--kacheln dt { font-size: 1.125rem; margin-bottom: .5rem; }

@@ -87,7 +87,7 @@ layout: default
 <section class="rahmen abschnitt" aria-labelledby="lernen-titel">
   <h2 id="lernen-titel" class="abschnitt__titel">{{ page.lernen.titel }}</h2>
   <div class="abschnitt__inhalt">
-    <dl class="zeilen">
+    <dl class="zeilen zeilen--kacheln">
       {%- for bereich in page.lernen.bereiche %}
       <div><dt>{{ bereich.titel }}</dt><dd>{{ bereich.text }}</dd></div>
       {%- endfor %}

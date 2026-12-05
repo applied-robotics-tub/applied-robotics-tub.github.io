@@ -187,3 +187,13 @@ es zur Seite gehört und nicht wie ein eingebettetes Fremdteil wirkt:
 - **Rückfall.** Erst steht die 2D-Zeichnung da, dann blendet das 3D-Bild über.
   Ohne WebGL, ohne JavaScript oder im Datensparmodus bleibt die Zeichnung.
   Schalter: `arm_3d` und `arm_3d_stil` in `_config.yml`.
+
+## Offenes Layout (05.12.2026)
+
+Rückmeldung: Die Seite wirkte zu „kastenmäßig“. Seitdem gibt es keine Rahmen
+und Haarlinien mehr (auch nicht um den 3D-Arm und in der Steckbrief-Leiste).
+Abschnittstitel stehen groß über dem Inhalt statt links daneben, darüber eine
+kurze rote Marke (2,5 rem × 3 px). Gliederung entsteht durch Abstand und
+Schriftgröße. Einzige Ausnahme: „Was du lernst“ steht als vier weiche Kacheln
+(Fläche, 18 px Radius), damit die Seite nicht gleichförmig wird. Umgesetzt als
+eigener Block am Ende von `assets/css/style.css`.
