@@ -78,14 +78,17 @@ h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); }
 h2 { font-size: clamp(1.625rem, 3vw, 2.125rem); }
 h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; margin: 0 0 .25rem; }
 
+/* Links: dezente helle Unterstreichung mit Abstand; Rot erst beim Darüberfahren
+   (vorher dauerhaft rot – wirkte wie eine Rechtschreibmarkierung) */
 a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--signal);
-  text-decoration-thickness: 2px;
-  text-underline-offset: .2em;
+  text-decoration-color: rgba(235, 234, 227, .35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .28em;
+  transition: color 120ms ease-out, text-decoration-color 120ms ease-out;
 }
-a:hover { text-decoration-thickness: 4px; }
+a:hover { color: var(--signal-text); text-decoration-color: var(--signal-text); }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
 
 .sr-only {
