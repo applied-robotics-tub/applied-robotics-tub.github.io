@@ -85,4 +85,4 @@ exclude:
 logo: "kopf"
 
 # Bewegtes Netz aus Knoten und Linien im Hintergrund (assets/js/netz.js)?
-hintergrund_netz: true
+hintergrund_netz: false

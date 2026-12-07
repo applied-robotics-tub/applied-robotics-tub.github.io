@@ -19,9 +19,9 @@ Seit 05.12.2026 ist das Standard-Design hell (Hellblau), der 3D-Arm dunkel
 
 | Rolle               | Standard          | alt. Hell | Verwendung |
 |---------------------|-------------------|-----------|------------|
-| Hintergrund         | `#cecfd0`         | `#f4f4f1` | Seitenfläche. Neutralgrau (seit 05.12.2026; davor Hellblau `#dbe9f8`/`#eef4fb`, Nachtblau `#18243a`, `#141412`) |
-| Fläche              | `#bfc0c2`         | `#e9e8e2` | abgesetzte Zeilen, Fußbereich, Bildflächen |
-| Linie               | `#a7a8ab`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
+| Hintergrund         | `#d9dadb`         | `#f4f4f1` | Seitenfläche. Hellgrau, neutral (seit 07.12.2026; davor Neutralgrau `#cecfd0`, Hellblau `#dbe9f8`/`#eef4fb`, Nachtblau `#18243a`, `#141412`) |
+| Fläche              | `#cbcccf`         | `#e9e8e2` | abgesetzte Zeilen, Fußbereich, Bildflächen |
+| Linie               | `#b4b5b8`         | `#cfcdc3` | Haarlinien zwischen Zeilen und Abschnitten |
 | Text                | `#1b1d21`         | `#171611` | Fließtext und Überschriften |
 | Text leise          | `#3d4148`         | `#5a584e` | Bezeichnungen, Metadaten |
 | Signal (Akzent)     | `#d62839`         | `#d62839` | Primär-Knopf, Fokusrahmen, Linkunterstreichung, aktiver Menüpunkt, Linie über Abschnittstiteln und Steckbrief; in Zeichnungen Gelenke, Zielkreuz, Fahrspur, „läuft“ |
@@ -220,3 +220,10 @@ der 3D-Bühne ruhiger Grund.
 Hellblau wirkte Oskar zu bläulich. Grund jetzt neutrales Grau `#cecfd0` (zuerst `#e7e8ea`, dann `#dcdee1`, beides zu hell),
 Schrift fast schwarz `#1b1d21`, Netzknoten grau, blauer Farbschein durch einen
 weißen Lichtschein ersetzt, Logo-Dunkelteile `#1b1d21`. Projektkarten weiß.
+
+## Helleres Grau, ohne Netz (07.12.2026)
+
+Das bewegte Netz im Hintergrund ist aus (`hintergrund_netz: false`), am Handy hat es
+beim Scrollen gewackelt. Ein festes Leiterbahn-Muster war zu viel, darum kein Muster.
+Grund jetzt ein helleres neutrales Grau `#d9dadb` (Fläche `#cbcccf`, Linie `#b4b5b8`),
+luftiger als das dunklere `#cecfd0` (warmes Steingrau `#dad7d1` verworfen).
