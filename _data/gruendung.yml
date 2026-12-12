@@ -24,7 +24,7 @@ schritte:
   - datum: 2026-12-09
     titel: "Kenntnisnahme durch den Akademischen Senat"
     titel_en: "Acknowledgement by the Academic Senate"
-    erledigt: false
+    erledigt: true
 
   - datum: ""
     datum_text: "Dezember 2026"
