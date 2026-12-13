@@ -12,8 +12,14 @@ Haarlinien statt Kästen, eine einzige Signalfarbe. Das Signalrot nimmt das
 Rot des Logos auf und kennt man von Not-Halt-Schaltern und Warnmarkierungen.
 Es ist die einzige Farbe auf der Seite, alles andere ist Graphit.
 
-Seit 05.12.2026 ist das Standard-Design hell (Hellblau), der 3D-Arm dunkel
-(`arm_3d_stil: "dunkel"`), das Logo wieder der Roboterkopf (`logo: "kopf"`, seit 05.12.2026 abends; die TU-Arm-Fassung liegt weiter in assets/logo/).
+Seit 05.12.2026 ist das Standard-Design hell (Hellblau) und der 3D-Arm dunkel
+(`arm_3d_stil: "dunkel"`). Das Logo (`logo: "kopf"`) ist seit 13.12.2026 ein neu
+gezeichneter runder Roboterkopf mit Antenne und seitlichen Ohren: alles aus Kreisen,
+keine Kante, leicht geneigt, Augen unterschiedlich groß. Der vorherige kantige Kopf
+wurde ersetzt, weil er wie ein Wettkampf- oder E-Sport-Zeichen wirkte und damit das
+Gegenteil dessen aussagte, was die Gruppe ist. Alle Dateien entstehen aus einer
+Quelle: `python3 werkzeuge/logo/erzeuge.py` schreibt SVG, PNG und Favicon.
+Die TU-Arm-Fassung liegt weiter in assets/logo/.
 
 ## Farben
 

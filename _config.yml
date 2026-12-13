@@ -80,8 +80,9 @@ exclude:
   - vendor
   - .bundle
 
-# Welches Logo? "kopf" (Roboterkopf, bisher) oder "tu-arm" (Roboterarm um „TU“).
+# Welches Logo? "kopf" (runder Roboterkopf mit Antenne) oder "tu-arm" (Roboterarm um „TU“).
 # Dateien in assets/logo/: logo-96.png/logo-192.png bzw. logo-tu-arm-96.png/-192.png
+# Der Kopf wird aus einer Quelle erzeugt: python3 werkzeuge/logo/erzeuge.py
 logo: "kopf"
 
 # Bewegtes Netz aus Knoten und Linien im Hintergrund (assets/js/netz.js)?
