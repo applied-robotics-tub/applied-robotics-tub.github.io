@@ -4,8 +4,6 @@
 # ------------------------------------------------------------------
 
 de:
-  # Status der Vereinigung.
-  status: "registriert"
   status_text: "An der TU Berlin registrierte studentische Vereinigung."
   # Hinweis im Fußbereich jeder Seite. Bitte nicht entfernen.
   haftungshinweis: "Applied Robotics TU Berlin ist eine studentische Initiative und keine Einrichtung der Technischen Universität Berlin."
@@ -134,7 +132,6 @@ de:
   raum_unterschrift: "Mit unserer eigenen Kinematik gerechnet, noch nicht am echten Brett gemessen. Senkrecht von oben greift der Arm nur in einem Ring von {innen} bis {aussen} mm um die Drehachse. Weiter hinten muss sich der Greifer neigen, und je größer die Felder sind, desto flacher wird er."
 
 en:
-  status: "registered"
   status_text: "Student association registered at TU Berlin."
   haftungshinweis: "Applied Robotics TU Berlin is a student initiative and not an institution of Technische Universität Berlin."
 

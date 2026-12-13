@@ -33,9 +33,3 @@ schritte:
     titel_en: "Registration as a student association"
     erledigt: true
 
-  - datum: ""
-    datum_text: "Termin folgt"
-    datum_text_en: "date to follow"
-    titel: "Erstes offenes Treffen"
-    titel_en: "First open meeting"
-    erledigt: false
