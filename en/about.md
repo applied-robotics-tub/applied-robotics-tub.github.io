@@ -49,8 +49,8 @@ continuing it as an open group at TU Berlin.
 
 ## Organisation
 
-We are a student association in formation. Registration at TU Berlin is in
-progress. We are not an institution of Technische Universität Berlin.
+We are a student association registered at TU Berlin. We are not an
+institution of Technische Universität Berlin.
 
 - The group is based on statutes. Its highest body is the general meeting,
   which takes place once per semester.

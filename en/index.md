@@ -17,7 +17,7 @@ knopf_mail: "Write us an email"
 
 steckbrief:
   - bezeichnung: "Status"
-    wert: "Student association in formation"
+    wert: "Registered student association"
   - bezeichnung: "Founded"
     wert: "November 2026"
   - bezeichnung: "For"

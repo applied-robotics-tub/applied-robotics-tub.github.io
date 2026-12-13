@@ -19,7 +19,7 @@ titel: "Datenschutzerklärung"
 
 ## Verantwortliche Stelle
 
-Applied Robotics TU Berlin (studentische Vereinigung in Gründung)
+Applied Robotics TU Berlin (an der TU Berlin registrierte studentische Vereinigung)
 
 Vertreten durch Oskar Endres (1. Vorstand)\
 Landauer Straße 6\

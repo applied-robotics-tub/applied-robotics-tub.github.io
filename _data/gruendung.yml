@@ -31,7 +31,7 @@ schritte:
     datum_text_en: "December 2026"
     titel: "Registrierung als studentische Vereinigung"
     titel_en: "Registration as a student association"
-    erledigt: false
+    erledigt: true
 
   - datum: ""
     datum_text: "Termin folgt"

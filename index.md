@@ -19,7 +19,7 @@ knopf_mail: "Schreib uns eine Mail"
 # Kurzsteckbrief neben der Einleitung (Bezeichnung + Wert)
 steckbrief:
   - bezeichnung: "Status"
-    wert: "Studentische Vereinigung in Gründung"
+    wert: "Registrierte studentische Vereinigung"
   - bezeichnung: "Gegründet"
     wert: "November 2026"
   - bezeichnung: "Für"

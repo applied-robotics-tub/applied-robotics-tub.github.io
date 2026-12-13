@@ -13,7 +13,7 @@ titel: "Impressum"
 ## Angaben gemäß § 5 DDG
 
 Applied Robotics TU Berlin
-(studentische Vereinigung in Gründung, nicht eingetragener Verein)
+(an der TU Berlin registrierte studentische Vereinigung, kein eingetragener Verein)
 
 Landauer Straße 6\
 14197 Berlin

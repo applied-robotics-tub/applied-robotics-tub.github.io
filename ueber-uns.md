@@ -53,9 +53,8 @@ entstand die Idee, das als offene Gruppe an der TU Berlin weiterzuführen.
 
 ## Organisation
 
-Wir sind eine studentische Vereinigung in Gründung. Die Registrierung an
-der TU Berlin läuft. Wir sind keine Einrichtung der Technischen
-Universität Berlin.
+Wir sind eine an der TU Berlin registrierte studentische Vereinigung.
+Wir sind keine Einrichtung der Technischen Universität Berlin.
 
 - Grundlage der Gruppe ist eine Satzung. Höchstes Organ ist die
   Mitgliederversammlung, die einmal pro Semester zusammenkommt.

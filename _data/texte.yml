@@ -4,9 +4,9 @@
 # ------------------------------------------------------------------
 
 de:
-  # Status der Vereinigung. Erst nach der Eintragung bei der TU Berlin ändern!
-  status: "in Gründung"
-  status_text: "Studentische Vereinigung in Gründung. Die Registrierung an der TU Berlin läuft."
+  # Status der Vereinigung.
+  status: "registriert"
+  status_text: "An der TU Berlin registrierte studentische Vereinigung."
   # Hinweis im Fußbereich jeder Seite. Bitte nicht entfernen.
   haftungshinweis: "Applied Robotics TU Berlin ist eine studentische Initiative und keine Einrichtung der Technischen Universität Berlin."
 
@@ -62,7 +62,7 @@ de:
   baujournal: "Baujournal"
   aus_der_werkstatt: "Aus der Werkstatt"
   stand: "Stand"
-  stand_einleitung: "Gegründet am 13. November 2026. So weit ist die Registrierung an der TU Berlin:"
+  stand_einleitung: "Gegründet am 13. November 2026. Der Weg bis zur Registrierung an der TU Berlin:"
   erledigt: "erledigt"
   laeuft: "läuft"
   offen: "offen"
@@ -134,8 +134,8 @@ de:
   raum_unterschrift: "Mit unserer eigenen Kinematik gerechnet, noch nicht am echten Brett gemessen. Senkrecht von oben greift der Arm nur in einem Ring von {innen} bis {aussen} mm um die Drehachse. Weiter hinten muss sich der Greifer neigen, und je größer die Felder sind, desto flacher wird er."
 
 en:
-  status: "in formation"
-  status_text: "Student association in formation. Registration at TU Berlin is in progress."
+  status: "registered"
+  status_text: "Student association registered at TU Berlin."
   haftungshinweis: "Applied Robotics TU Berlin is a student initiative and not an institution of Technische Universität Berlin."
 
   mail_betreff: "Joining Applied Robotics"
@@ -188,7 +188,7 @@ en:
   baujournal: "Build log"
   aus_der_werkstatt: "From the workshop"
   stand: "Status"
-  stand_einleitung: "Founded on 13 November 2026. Where the registration at TU Berlin stands:"
+  stand_einleitung: "Founded on 13 November 2026. The path to registration at TU Berlin:"
   erledigt: "done"
   laeuft: "in progress"
   offen: "open"
