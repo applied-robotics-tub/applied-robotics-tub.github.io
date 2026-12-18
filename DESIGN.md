@@ -239,5 +239,5 @@ luftiger als das dunklere `#cecfd0` (warmes Steingrau `#dad7d1` verworfen).
 Nach Punkten und stehendem Netz als Vorschläge: blasses Platinenmuster
 (`assets/bilder/platine.svg`, Kachel 1600 × 1200 px, mittig). Bauteile und dichte
 Bahnbündel nur am Rand, damit die Textmitte frei bleibt; steht still (kein Wackeln am
-Handy), scrollt mit. Erzeugt per Skript (zufällige Bündel mit 45°-Knicken, nahtlos
+Handy), scrollt mit. Am Handy links statt mittig ausgerichtet, sonst sähe man nur die leere Mitte. Erzeugt per Skript (zufällige Bündel mit 45°-Knicken, nahtlos
 kachelbar). Die erste Leiterbahn-Fassung (07.12., 260-px-Kachel) war zu viel.

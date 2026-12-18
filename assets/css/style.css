@@ -785,6 +785,10 @@ body {
   background-position: 0 0, 0 0, center top;
   background-attachment: fixed, fixed, scroll;
 }
+/* Handy: Mitte der Kachel wäre leer, darum links ausrichten (Leiterbahnen vom Rand). */
+@media (max-width: 48rem) {
+  body { background-position: 0 0, 0 0, -20px 0; }
+}
 /* Um die 3D-Bühne kein Hintergrundraster: sonst läuft das schräge Bodenraster des
    3D-Bilds durch das gerade Raster. Eigene Ebene unter Rahmen und 3D-Bild, mit
    denselben Farbscheinen wie body (fest), nur ohne Punkte; Rand weich ausgeblendet. */
