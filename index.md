@@ -13,7 +13,7 @@ lang: de
 titel: "Start"
 
 titel_gross: "Wir bauen Roboter."
-einleitung: "Wir treffen uns regelmäßig und entwickeln zusammen robotische Systeme, für Anwendungen im Alltag und für spielerische Projekte. Was du dafür brauchst, lernst du bei uns am Projekt."
+einleitung: "Wir treffen uns regelmäßig und entwickeln zusammen robotische Systeme für Anwendungen im Alltag und für spielerische Projekte. Was du dafür brauchst, lernst du bei uns am Projekt."
 knopf_mail: "Schreib uns eine Mail"
 
 # Kurzsteckbrief neben der Einleitung (Bezeichnung + Wert)
