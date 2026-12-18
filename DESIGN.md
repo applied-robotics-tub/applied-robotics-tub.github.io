@@ -233,3 +233,11 @@ Das bewegte Netz im Hintergrund ist aus (`hintergrund_netz: false`), am Handy ha
 beim Scrollen gewackelt. Ein festes Leiterbahn-Muster war zu viel, darum kein Muster.
 Grund jetzt ein helleres neutrales Grau `#d9dadb` (Fläche `#cbcccf`, Linie `#b4b5b8`),
 luftiger als das dunklere `#cecfd0` (warmes Steingrau `#dad7d1` verworfen).
+
+## Platine im Hintergrund (18.12.2026)
+
+Nach Punkten und stehendem Netz als Vorschläge: blasses Platinenmuster
+(`assets/bilder/platine.svg`, Kachel 1600 × 1200 px, mittig). Bauteile und dichte
+Bahnbündel nur am Rand, damit die Textmitte frei bleibt; steht still (kein Wackeln am
+Handy), scrollt mit. Erzeugt per Skript (zufällige Bündel mit 45°-Knicken, nahtlos
+kachelbar). Die erste Leiterbahn-Fassung (07.12., 260-px-Kachel) war zu viel.

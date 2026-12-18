@@ -772,12 +772,18 @@ mark.ph { padding: 0 .2em; }
 
 /* Hintergrund (05.12.2026): weicher roter Schein oben rechts und ein blauer links,
    steht fest. Darüber das bewegte Netz aus assets/js/netz.js (canvas.netz). */
+/* Hintergrundmuster: blasse Platine (Leiterbahnen, Durchkontaktierungen, Chips),
+   Kachel 1600 × 1200 px aus assets/bilder/platine.svg, mittig ausgerichtet. Chips und
+   dichte Bahnen liegen am Kachelrand, die Textmitte bleibt frei. Steht still und
+   scrollt mit der Seite; die Farbscheine darüber bleiben fest. */
 body {
   background-image:
     radial-gradient(ellipse 60% 50% at 85% 10%, rgba(214, 40, 57, .07), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(255, 255, 255, .45), transparent 70%);
-  background-size: 100% 100%, 100% 100%;
-  background-attachment: fixed;
+    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(255, 255, 255, .45), transparent 70%),
+    url("../bilder/platine.svg");
+  background-size: 100% 100%, 100% 100%, 1600px 1200px;
+  background-position: 0 0, 0 0, center top;
+  background-attachment: fixed, fixed, scroll;
 }
 /* Um die 3D-Bühne kein Hintergrundraster: sonst läuft das schräge Bodenraster des
    3D-Bilds durch das gerade Raster. Eigene Ebene unter Rahmen und 3D-Bild, mit
